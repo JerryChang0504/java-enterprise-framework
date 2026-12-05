@@ -4,12 +4,23 @@
 
 ## 學習目標
 
-- TODO
+- 了解 Spring Boot 相較傳統 Spring 簡化了哪些設定
+- 熟悉 Spring Boot 專案結構與啟動流程
+- 能調整 properties/yml 設定與日誌輸出層級
 
 ## 課堂重點
 
-- TODO
+- Spring Boot 的核心理念是「約定優於配置」＋「可執行應用」：自動配置、內建嵌入式伺服器（Tomcat/Jetty），可直接包成可執行 JAR
+- 建立專案可用 Spring Initializr 選擇依賴後匯出，IDE（STS、IntelliJ）多半內建此功能
+- 專案結構：`src/main/java` 放 Controller／Service／Repository／設定類別與啟動類別；`src/main/resources` 放設定檔、靜態資源、模板、SQL 等非 Java 資源
+- `@SpringBootApplication` 是 `@SpringBootConfiguration` + `@EnableAutoConfiguration` + `@ComponentScan` 的組合註解；`SpringApplication.run()` 啟動並建立 IoC 容器
+- `@ComponentScan` 預設掃描啟動類別所在 package 及其子 package
+- `spring-boot-starter-parent` 統一管理依賴版本，宣告依賴通常不需手動指定版本號
+- 設定檔可用 `application.properties`（鍵值對）或 `application.yml`（縮排，需用空格不可用 Tab），常見設定包含埠號、資料庫、日誌層級
+- 日誌預設已包含 SLF4J + Logback，不需額外加套件；層級由高到低為 ERROR、WARN、INFO、DEBUG、TRACE，預設 INFO
+- 可用 `logging.level.[package]` 調整層級、`logging.file.name`／`logging.file.path` 設定輸出位置
+- DEBUG／TRACE 建議只在開發環境開啟，正式環境通常維持 INFO 以上；輸出參數建議用 `{}` 佔位符而非字串相加，例外物件放最後一個參數
 
 ## 常見問題
 
-- TODO
+- YAML 縮排務必使用空格，混用 Tab 容易造成解析錯誤
