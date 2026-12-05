@@ -61,4 +61,4 @@ java-enterprise-framework/
 - JDK 17+（Spring Boot 3.x / Spring 6 要求）
 - Maven 或 Gradle
 - Node.js（供期末專案前端使用）
-- IDE：IntelliJ IDEA 或 VS Code
+- IDE：**VS Code**（開發示範主力，含 Extension Pack for Java + Spring Boot Extension Pack）；另備 **Spring Tool Suite (STS)** 供 Eclipse 相容性示範，細節見 `docs/unit-00-env-setup/notes.md`
