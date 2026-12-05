@@ -11,7 +11,10 @@
 
 ```text
 java-enterprise-framework/
-├─ docs/           # 教學講義：逐單元說明文件（unit-00 ~ unit-10）
+├─ docs/
+│  ├─ unit-00-env-setup/ ~ unit-10-spring-batch/   # 教學講義：逐單元說明文件
+│  ├─ appendix/            # 附錄：DB 連線設定、MySQL／Oracle 安裝、Java 工具語法
+│  └─ supplementary/       # 補充教材：設計模式、Stream API、Logger 等進階主題
 ├─ examples/       # 課堂範例：老師 demo / 學生跟打的小程式
 ├─ exercises/      # 學員練習題與參考解答
 └─ capstone-project/
@@ -30,6 +33,28 @@ java-enterprise-framework/
 | 進階整合 | unit-08 ~ 10 | Transaction、AOP、Spring Batch |
 
 各單元對應的講義原始連結，請見 `docs/` 下各 `unit-NN/notes.md`。
+
+## 附錄（docs/appendix/）
+
+- DB 連線設定
+- 安裝 MySQL
+- 安裝 Oracle
+- Java 工具語法
+
+## 補充教材（docs/supplementary/）
+
+- 設計模式
+- 物件之間的關聯
+- Oracle 資料庫使用設定
+- 資料驗證
+- Java Stream API
+- BigDecimal 使用方式
+- Logger 日誌
+- 專案環境分工與打包
+- 圖片呈現方式
+- Spring Data JPA 關聯資料
+- Java HTTP 後端調用 API
+- EC
 
 ## 環境需求
 
