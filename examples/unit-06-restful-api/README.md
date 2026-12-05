@@ -26,6 +26,26 @@ Bean Validation（`@NotBlank`/`@Email`）、以及用 `@RestControllerAdvice`
    curl -i http://localhost:8080/api/members/999
    ```
 
+## 切換資料庫
+
+預設直接用 H2 記憶體資料庫執行，不需要另外安裝，Hibernate 會依
+`Member` entity 自動建表（等同 `src/main/resources/sql/h2/schema.sql`，
+測試資料在 `sql/h2/data.sql`，皆為參考用腳本，預設不會自動載入）。
+
+若要改接 MySQL 或 Oracle：
+
+1. 依 `docs/appendix/mysql-install` 或 `docs/appendix/oracle-install` 把資料庫裝好
+2. 分別用 `src/main/resources/sql/mysql/` 或 `sql/oracle/` 下的
+   `schema.sql`、`data.sql` 建表、灌測試資料
+3. 視自己的帳密調整 `application-mysql.yml` / `application-oracle.yml`
+4. 用對應 profile 啟動：
+   ```bash
+   mvn spring-boot:run -Dspring-boot.run.profiles=mysql
+   # 或
+   mvn spring-boot:run -Dspring-boot.run.profiles=oracle
+   ```
+   這兩個 profile 會自動用 `sql/mysql/` 或 `sql/oracle/` 下的腳本建表、灌資料。
+
 ## 對應講義
 
 [docs/unit-06-restful-api/notes.md](../../docs/unit-06-restful-api/notes.md)

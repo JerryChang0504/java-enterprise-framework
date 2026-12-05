@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/unit04db?useSSL=false&serverTimezone=Asia/Taipei&characterEncoding=utf8
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: root
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:sql/mysql/schema.sql
+      data-locations: classpath:sql/mysql/data.sql
+  jpa:
+    hibernate:
+      ddl-auto: none
+    defer-datasource-initialization: false

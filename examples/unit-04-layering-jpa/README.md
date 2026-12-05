@@ -18,6 +18,27 @@ H2 記憶體資料庫，不用另外安裝。
    ```
    再重新整理 `/products` 應該就能看到剛新增的資料
 
+## 切換資料庫
+
+預設直接用 H2 記憶體資料庫執行，不需要另外安裝，Hibernate 會依
+`Product` entity 自動建表（等同 `src/main/resources/sql/h2/schema.sql`，
+測試資料在 `sql/h2/data.sql`，皆為參考用腳本，預設不會自動載入）。
+
+若要改接 MySQL 或 Oracle：
+
+1. 依 `docs/appendix/mysql-install` 或 `docs/appendix/oracle-install` 把資料庫裝好
+2. 分別用 `src/main/resources/sql/mysql/` 或 `sql/oracle/` 下的
+   `schema.sql`、`data.sql` 建表、灌測試資料（或讓 Spring Boot 啟動時
+   自動執行，見下）
+3. 視自己的帳密調整 `application-mysql.yml` / `application-oracle.yml`
+4. 用對應 profile 啟動：
+   ```bash
+   mvn spring-boot:run -Dspring-boot.run.profiles=mysql
+   # 或
+   mvn spring-boot:run -Dspring-boot.run.profiles=oracle
+   ```
+   這兩個 profile 會自動用 `sql/mysql/` 或 `sql/oracle/` 下的腳本建表、灌資料。
+
 ## 對應講義
 
 [docs/unit-04-layering-jpa/notes.md](../../docs/unit-04-layering-jpa/notes.md)

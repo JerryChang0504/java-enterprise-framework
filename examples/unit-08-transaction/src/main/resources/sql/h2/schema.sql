@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS account (
+    owner VARCHAR(50) PRIMARY KEY,
+    balance INT NOT NULL
+);

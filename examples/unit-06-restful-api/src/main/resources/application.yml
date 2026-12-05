@@ -9,5 +9,11 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: never
+      schema-locations: classpath:sql/h2/schema.sql
+      data-locations: classpath:sql/h2/data.sql
 server:
   port: 8080

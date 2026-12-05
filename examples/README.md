@@ -20,6 +20,7 @@
 5. **每個範例的 README.md** 固定包含「這個範例示範什麼」「怎麼執行」「對應講義」三段，`對應講義` 連回 `docs/unit-NN-xxx/notes.md`。
 6. **資料庫型範例預設用 H2（in-memory）**，不要求學員先裝 MySQL/Oracle 才能跑範例；需要串接真實資料庫的教學另外在 `docs/appendix/` 說明。
 7. **不要把多個單元的程式碼混在同一個 Maven 專案裡**——每堂課獨立一個可執行專案，學員可以單獨 clone/複製其中一個資料夾出去用，不會抓到不相干的依賴。
+8. 有資料表的範例在 `src/main/resources/sql/{h2,mysql,oracle}/` 底下備有三種資料庫的 DDL/DML，預設跑 H2，`mysql`/`oracle` Spring profile 可切換。
 
 ## 新增範例時的檢查清單
 
