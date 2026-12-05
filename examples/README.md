@@ -1,0 +1,29 @@
+# Examples 建置規則
+
+本資料夾下每一個範例（`unit-NN-xxx/`、`unit-03-springmvc/exp-login-lab/`、`unit-05-thymeleaf/exp-book-lab/` 等）都必須是**獨立、可直接 clone 下來用 VS Code 打開並執行**的 Maven 專案，不依賴其他資料夾。
+
+## 固定規則
+
+1. **每個範例都是一個完整的 Maven 專案**，至少包含：
+   ```text
+   unit-NN-xxx/
+   ├─ pom.xml
+   ├─ src/main/java/com/juitlearn/example/unitNN/
+   │  └─ UnitNNApplication.java     # @SpringBootApplication 進入點
+   ├─ src/main/resources/
+   │  └─ application.yml
+   └─ README.md                      # 這個範例在示範什麼、怎麼執行
+   ```
+2. **版本基準統一**：JDK 17、Spring Boot 3.5.x（`spring-boot-starter-parent`）、Maven 3.6.3+。所有範例的 `pom.xml` 都從同一套版本基準出發，不同範例只差在加的 starter 依賴不同。
+3. **套件命名**：`com.juitlearn.example.<unitNN>`，與 `capstone-backend` 用的 `com.juitlearn.capstone` 區分開來，避免學員搞混「這是範例」還是「這是期末專案」。
+4. **用 VS Code 開啟即可執行**：裝好 Extension Pack for Java 後，開啟任一 `unit-NN-xxx/` 資料夾，VS Code 會自動偵測 `pom.xml` 並在 `UnitNNApplication.java` 上方顯示 `Run` / `Debug` 按鈕；或在終端機下 `mvn spring-boot:run` 也可以。
+5. **每個範例的 README.md** 固定包含「這個範例示範什麼」「怎麼執行」「對應講義」三段，`對應講義` 連回 `docs/unit-NN-xxx/notes.md`。
+6. **資料庫型範例預設用 H2（in-memory）**，不要求學員先裝 MySQL/Oracle 才能跑範例；需要串接真實資料庫的教學另外在 `docs/appendix/` 說明。
+7. **不要把多個單元的程式碼混在同一個 Maven 專案裡**——每堂課獨立一個可執行專案，學員可以單獨 clone/複製其中一個資料夾出去用，不會抓到不相干的依賴。
+
+## 新增範例時的檢查清單
+
+- [ ] `pom.xml` 可以單獨被識別為一個 Maven 專案（`groupId`/`artifactId`/`version` 都有填）
+- [ ] 有一個可以直接執行的 `@SpringBootApplication` 進入點
+- [ ] `README.md` 有寫「怎麼執行」
+- [ ] 沒有引用到 `examples/` 以外的程式碼

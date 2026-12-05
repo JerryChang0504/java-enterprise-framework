@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>書籍管理</title>
+</head>
+<body>
+    <h1>書籍管理</h1>
+
+    <form th:action="@{/books}" method="get">
+        <input type="text" name="keyword" th:value="${keyword}" placeholder="搜尋書名"/>
+        <button type="submit">搜尋</button>
+    </form>
+
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>書名</th><th>作者</th><th>操作</th>
+        </tr>
+        <tr th:each="book : ${books}">
+            <td th:text="${book.name}">書名</td>
+            <td th:text="${book.author}">作者</td>
+            <td>
+                <form th:action="@{'/books/' + ${book.id} + '/delete'}" method="post" style="display:inline">
+                    <button type="submit">刪除</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+
+    <h2>新增書籍</h2>
+    <form th:action="@{/books}" method="post">
+        <input type="text" name="name" placeholder="書名" required/>
+        <input type="text" name="author" placeholder="作者" required/>
+        <button type="submit">新增</button>
+    </form>
+</body>
+</html>

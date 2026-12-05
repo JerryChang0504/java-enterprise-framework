@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: unit-05-thymeleaf
+server:
+  port: 8080

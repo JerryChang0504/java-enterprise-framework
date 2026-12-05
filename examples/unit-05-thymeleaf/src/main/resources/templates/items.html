@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thymeleaf 迴圈與條件示範</title>
+</head>
+<body>
+    <h1>購物清單</h1>
+    <ul>
+        <li th:each="item : ${items}" th:text="${item}">項目</li>
+    </ul>
+
+    <p th:if="${items.size()} == 0">目前沒有任何項目</p>
+    <p th:unless="${items.size()} == 0" th:text="'共 ' + ${items.size()} + ' 項'">數量</p>
+</body>
+</html>

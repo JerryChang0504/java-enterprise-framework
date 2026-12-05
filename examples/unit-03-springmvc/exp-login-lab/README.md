@@ -2,24 +2,23 @@
 
 > 原始講義：https://hackmd.io/55dkut16QE6cqAbymyNU4g
 
-## 學習目標
+## 這個範例示範什麼
 
-- 練習以傳統 SpringMVC + JSP 實作登入／註冊流程
-- 熟悉 Controller / Service / Repository / Entity 的分層寫法
+一個最小化、原創重寫的登入／登出流程：Thymeleaf 登入表單 → Controller 用
+`LoginService`（示範用的寫死帳密判斷）驗證 → 驗證成功把使用者名稱放進
+`HttpSession` 並導向歡迎頁，驗證失敗則顯示錯誤訊息並留在登入頁；歡迎頁
+提供登出連結清除 Session。對應講義裡原本還有註冊、大頭貼上傳、連線真實
+MySQL 等內容，這裡先聚焦在登入／登出這條最核心的流程，其餘延伸功能可以
+當作練習自己加上去。
 
-## 範例重點
+## 怎麼執行
 
-- 設定：View 從 `/WEB-INF/views/` 解析、`.jsp` 後綴，連線本機 MySQL `course` 資料庫，開啟 SQL log，`ddl-auto` 設為 `none`
-- Controller：`/` 顯示登入頁；`POST /login` 交給 `LoginService.checkLogin` 判斷並導向成功或失敗頁面；`/registerPage` 顯示註冊表單
-- Service：`checkLogin` 是示範用的寫死帳密判斷（帳號 `aaa`／密碼 `111`）；`registeUser` 把表單資料複製進 Entity、保存上傳檔名，再呼叫 Repository 儲存
-- Repository：繼承 `JpaRepository` 取得基本 CRUD，並宣告 `findByUsername`（Spring Data 依方法名稱自動產生查詢）
-- Model／Entity：`UserVo` 承載表單資料（含大頭貼的 `MultipartFile`）；`UsersEntity` 對應 `users` 資料表，ID 自動產生
-- JSP：登入表單送出帳密；註冊表單使用 `multipart/form-data` 支援檔案上傳
-- SQL：提供測試用的 `users` 資料表種子資料
+1. 用 VS Code 開啟 `unit-03-springmvc/exp-login-lab/`（跟上層 `unit-03-springmvc/`
+   是兩個獨立專案，分開開啟）
+2. 執行 `ExpLoginLabApplication.java` 或 `mvn spring-boot:run`
+3. 瀏覽器打開 <http://localhost:8080/>，用帳號 `aaa` / 密碼 `111` 登入，
+   登入成功會導到歡迎頁，可以點登出回到登入頁
 
-## 練習時可以留意的地方
+## 對應講義
 
-- `/registerPage` 被對應了兩次，實際啟動會造成路由衝突
-- 表單送到 `/register`，但範例沒有對應的 POST 處理方法，需要自己補上
-- Service 裡用到的 `usersRepository` 並未宣告／注入，需要自行補齊
-- 帳密目前是明碼比對與明碼輸入框，正式環境應改用雜湊加鹽後比對
+[docs/unit-03-springmvc/notes.md](../../../docs/unit-03-springmvc/notes.md)

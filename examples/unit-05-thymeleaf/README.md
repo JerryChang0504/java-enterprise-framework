@@ -1,0 +1,19 @@
+# Unit 05 - Thymeleaf 樣板引擎
+
+## 這個範例示範什麼
+
+延續 Unit 03 的基礎，示範 Thymeleaf 常用的迴圈（`th:each`）與條件
+（`th:if` / `th:unless`）語法，用一個簡單的購物清單頁面呈現。
+
+子資料夾 `exp-book-lab/` 是另一個**獨立**的完整練習專案（書籍管理
+CRUD），不是本專案的一部分，請分開開啟執行。
+
+## 怎麼執行
+
+1. 用 VS Code 開啟 `unit-05-thymeleaf/`
+2. 執行 `Unit05Application.java` 或 `mvn spring-boot:run`
+3. 瀏覽器打開 <http://localhost:8080/items>
+
+## 對應講義
+
+[docs/unit-05-thymeleaf/notes.md](../../docs/unit-05-thymeleaf/notes.md)

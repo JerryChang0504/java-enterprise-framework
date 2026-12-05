@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: unit-03-springmvc
+server:
+  port: 8080
