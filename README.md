@@ -58,7 +58,7 @@ java-enterprise-framework/
 
 ## 環境需求
 
-- JDK 11+
+- JDK 17+（Spring Boot 3.x / Spring 6 要求）
 - Maven 或 Gradle
 - Node.js（供期末專案前端使用）
 - IDE：IntelliJ IDEA 或 VS Code
