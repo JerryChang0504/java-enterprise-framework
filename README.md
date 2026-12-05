@@ -1,0 +1,39 @@
+# Java 企業框架實務
+
+以 **Spring 技術棧**（Spring Framework、Spring Boot、Spring MVC、Spring Data JPA、MyBatis、AOP、Spring Batch）為主軸的企業級 Java 後端開發課程，總時數 **96 小時**。
+
+本 Repository 為課程教材 Repo，內含講義、課堂範例、練習題，以及期末實作專案的入口文件。期末實作專案的程式碼放在另外兩個獨立 Repo：
+
+- 後端：[capstone-backend](https://github.com/JerryChang0504/capstone-backend)
+- 前端：[capstone-frontend](https://github.com/JerryChang0504/capstone-frontend)
+
+## 目錄結構
+
+```text
+java-enterprise-framework/
+├─ docs/           # 教學講義：逐單元說明文件（unit-00 ~ unit-10）
+├─ examples/       # 課堂範例：老師 demo / 學生跟打的小程式
+├─ exercises/      # 學員練習題與參考解答
+└─ capstone-project/
+   ├─ README.md    # 連結到 capstone-backend / capstone-frontend
+   └─ docs/        # 專案規格、API 文件、ER 圖（前後端共用）
+```
+
+## 課程單元
+
+| 階段 | 單元 | 主題 |
+|---|---|---|
+| 環境與版控 | unit-00 | 環境設定、Git 介紹 |
+| Spring 核心與 Boot | unit-01 ~ 02 | Spring 框架介紹、SpringBoot 介紹 |
+| Web 層與樣板引擎 | unit-03 ~ 05 | SpringMVC、專案分層與 JPA 連線、Thymeleaf |
+| API 與資料存取 | unit-06 ~ 07 | RESTful API、JdbcTemplate／Spring Data JPA／MyBatis |
+| 進階整合 | unit-08 ~ 10 | Transaction、AOP、Spring Batch |
+
+各單元對應的講義原始連結，請見 `docs/` 下各 `unit-NN/notes.md`。
+
+## 環境需求
+
+- JDK 11+
+- Maven 或 Gradle
+- Node.js（供期末專案前端使用）
+- IDE：IntelliJ IDEA 或 VS Code
