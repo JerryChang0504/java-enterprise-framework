@@ -13,6 +13,11 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
 
+    /**
+     * 註冊 CORS 規則：開放 /api/** 路徑給本機的 Vite 開發伺服器來源存取。
+     *
+     * @param registry Spring MVC 提供的 CORS 註冊器
+     */
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")

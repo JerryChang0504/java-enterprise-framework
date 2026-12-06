@@ -24,12 +24,23 @@ import java.util.List;
 @RequestMapping("/api/tasks")
 public class TaskController {
 
+    /** 待辦事項業務邏輯服務（記憶體儲存，見 {@link com.juitlearn.example.unit06b.store.TaskStore}）。 */
     private final TaskService taskService;
 
+    /**
+     * 以建構子注入 {@link TaskService}。
+     *
+     * @param taskService 待辦事項服務
+     */
     public TaskController(TaskService taskService) {
         this.taskService = taskService;
     }
 
+    /**
+     * 查詢所有待辦事項。
+     *
+     * @return 所有待辦事項的回應 DTO 清單
+     */
     @Operation(summary = "查詢所有待辦事項", description = "依建立順序回傳目前記憶體中的所有待辦事項")
     @ApiResponse(responseCode = "200", description = "查詢成功")
     @GetMapping
@@ -37,6 +48,12 @@ public class TaskController {
         return taskService.listAll().stream().map(TaskResponse::from).toList();
     }
 
+    /**
+     * 依 id 查詢單一待辦事項。
+     *
+     * @param id 待辦事項流水號
+     * @return 對應的待辦事項回應 DTO
+     */
     @Operation(summary = "查詢單筆待辦事項", description = "依 id 查詢，查不到會回傳 404")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "查詢成功"),
@@ -48,6 +65,12 @@ public class TaskController {
         return TaskResponse.from(taskService.get(id));
     }
 
+    /**
+     * 新增一筆待辦事項。
+     *
+     * @param request 建立待辦事項所需的欄位（title／done）
+     * @return 建立成功後的待辦事項回應 DTO（含伺服器產生的 id）
+     */
     @Operation(summary = "新增待辦事項", description = "title 不可為空白，done 預設為 false")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "新增成功，回傳建立好的待辦事項（含伺服器產生的 id）"),
@@ -59,6 +82,13 @@ public class TaskController {
         return TaskResponse.from(taskService.create(request.title(), request.done()));
     }
 
+    /**
+     * 整筆覆蓋更新指定 id 的待辦事項。
+     *
+     * @param id      要更新的待辦事項流水號
+     * @param request 新的 title／done 欄位
+     * @return 更新後的待辦事項回應 DTO
+     */
     @Operation(summary = "更新待辦事項", description = "整筆覆蓋 title／done，查不到會回傳 404")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "更新成功"),
@@ -71,6 +101,11 @@ public class TaskController {
         return TaskResponse.from(taskService.update(id, request.title(), request.done()));
     }
 
+    /**
+     * 依 id 刪除待辦事項。
+     *
+     * @param id 要刪除的待辦事項流水號
+     */
     @Operation(summary = "刪除待辦事項", description = "依 id 刪除，查不到會回傳 404")
     @ApiResponses({
             @ApiResponse(responseCode = "204", description = "刪除成功，無回應內容"),

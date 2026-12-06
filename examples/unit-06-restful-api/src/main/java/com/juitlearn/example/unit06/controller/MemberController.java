@@ -30,12 +30,23 @@ import java.util.List;
 @RequestMapping("/api/members")
 public class MemberController {
 
+    /** 會員業務邏輯服務，實際的資料存取與規則驗證都委派給它。 */
     private final MemberService memberService;
 
+    /**
+     * 以建構子注入 {@link MemberService}。
+     *
+     * @param memberService 會員服務
+     */
     public MemberController(MemberService memberService) {
         this.memberService = memberService;
     }
 
+    /**
+     * 查詢所有會員。
+     *
+     * @return 所有會員的回應 DTO 清單
+     */
     @Operation(summary = "查詢所有會員", description = "回傳目前資料庫中的所有會員")
     @ApiResponse(responseCode = "200", description = "查詢成功")
     @GetMapping
@@ -43,6 +54,12 @@ public class MemberController {
         return memberService.listAll().stream().map(MemberResponse::from).toList();
     }
 
+    /**
+     * 依 id 查詢單一會員。
+     *
+     * @param id 會員 id
+     * @return 對應的會員回應 DTO
+     */
     @Operation(summary = "查詢單一會員", description = "依 id 查詢，查不到會回傳 404")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "查詢成功"),
@@ -54,6 +71,12 @@ public class MemberController {
         return MemberResponse.from(memberService.get(id));
     }
 
+    /**
+     * 新增一筆會員資料。
+     *
+     * @param request 建立會員所需的欄位（name／email）
+     * @return 建立成功後的會員回應 DTO（含伺服器產生的 id）
+     */
     @Operation(summary = "新增會員", description = "name／email 皆為必填，email 需符合 Email 格式")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "新增成功，回傳建立好的會員（含伺服器產生的 id）"),
@@ -65,6 +88,13 @@ public class MemberController {
         return MemberResponse.from(memberService.create(request.name(), request.email()));
     }
 
+    /**
+     * 整筆覆蓋更新指定 id 的會員資料。
+     *
+     * @param id      要更新的會員 id
+     * @param request 新的 name／email 欄位
+     * @return 更新後的會員回應 DTO
+     */
     @Operation(summary = "更新會員", description = "整筆覆蓋 name／email，查不到會回傳 404")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "更新成功"),
@@ -78,6 +108,11 @@ public class MemberController {
         return MemberResponse.from(memberService.update(id, request.name(), request.email()));
     }
 
+    /**
+     * 依 id 刪除會員。
+     *
+     * @param id 要刪除的會員 id
+     */
     @Operation(summary = "刪除會員", description = "依 id 刪除，查不到會回傳 404")
     @ApiResponses({
             @ApiResponse(responseCode = "204", description = "刪除成功，無回應內容"),

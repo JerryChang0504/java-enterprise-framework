@@ -29,6 +29,12 @@ import java.util.List;
 @Configuration
 public class BatchConfig {
 
+    /**
+     * 建立 CSV 檔案的 Reader：讀取 classpath 下的 members.csv，跳過第一行標題，
+     * 把每一行用逗號切開後對應成一個 {@link MemberRecord}。
+     *
+     * @return 設定好的 FlatFileItemReader
+     */
     @Bean
     public FlatFileItemReader<MemberRecord> memberReader() {
         DefaultLineMapper<MemberRecord> lineMapper = new DefaultLineMapper<>();
@@ -49,6 +55,12 @@ public class BatchConfig {
                 .build();
     }
 
+    /**
+     * 建立資料轉換用的 Processor：把姓名前後空白去掉、email 轉小寫，
+     * 示範批次處理中「清洗資料」的步驟。
+     *
+     * @return 設定好的 ItemProcessor
+     */
     @Bean
     public ItemProcessor<MemberRecord, MemberRecord> memberProcessor() {
         return member -> {
@@ -59,6 +71,12 @@ public class BatchConfig {
         };
     }
 
+    /**
+     * 建立輸出用的 Writer：這裡簡化成印到 Console，實務上通常會換成寫進
+     * 資料庫的 JdbcBatchItemWriter。
+     *
+     * @return 設定好的 ItemWriter
+     */
     @Bean
     public ItemWriter<MemberRecord> memberWriter() {
         List<MemberRecord> processed = new ArrayList<>();
@@ -69,6 +87,16 @@ public class BatchConfig {
         };
     }
 
+    /**
+     * 組裝一個 Step：以 chunk size = 2 的方式串起 Reader → Processor → Writer。
+     *
+     * @param jobRepository       Spring Batch 用來記錄 Job／Step 執行狀態的 Repository
+     * @param transactionManager  交易管理器，確保每個 chunk 是一個交易單位
+     * @param memberReader        CSV 讀取器
+     * @param memberProcessor     資料轉換器
+     * @param memberWriter        輸出器
+     * @return 設定好的 Step
+     */
     @Bean
     public Step importMembersStep(JobRepository jobRepository,
                                    PlatformTransactionManager transactionManager,
@@ -83,6 +111,13 @@ public class BatchConfig {
                 .build();
     }
 
+    /**
+     * 組裝整個批次 Job：目前只有一個 Step（importMembersStep）。
+     *
+     * @param jobRepository      Spring Batch 用來記錄 Job 執行狀態的 Repository
+     * @param importMembersStep  匯入會員的 Step
+     * @return 設定好的 Job
+     */
     @Bean
     public Job importMembersJob(JobRepository jobRepository, Step importMembersStep) {
         return new JobBuilder("importMembersJob", jobRepository)
