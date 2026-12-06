@@ -33,6 +33,8 @@ API 的說明並直接測試（對照 `docs/unit-06b-swagger/README.md`）。
 - <http://localhost:8080/web/customers>：客戶列表，可以刪除
 - <http://localhost:8080/web/customers/new>：新增客戶表單
 
+畫面套用了 `src/main/webapp/css/style.css`（卡片版面、按鈕、表格樣式），不是單純的瀏覽器預設樣式。
+
 **注意**：這個專案是 `war` packaging 才能支援 JSP，請用
 `mvn spring-boot:run` 或直接在 IDE 執行主程式，**不要**打包成
 jar/war 後用 `java -jar` 執行——JSP 在可執行 jar/war 中無法運作，

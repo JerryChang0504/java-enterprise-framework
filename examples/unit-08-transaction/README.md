@@ -37,6 +37,8 @@ API 的說明並直接測試（對照 `docs/unit-06b-swagger/README.md`）。
   「模擬轉帳中途失敗」送出後，可以直接在畫面上看到回滾訊息，以及
   下方餘額確實沒有變動
 
+畫面套用了 `src/main/webapp/css/style.css`（卡片版面、成功／失敗提示框、表單樣式），不是單純的瀏覽器預設樣式。
+
 **注意**：這個專案是 `war` packaging 才能支援 JSP，請用
 `mvn spring-boot:run` 或直接在 IDE 執行主程式，**不要**打包成
 jar/war 後用 `java -jar` 執行——JSP 在可執行 jar/war 中無法運作，

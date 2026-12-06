@@ -20,6 +20,7 @@ Maven 專案，請另外開啟、另外執行。
    jar/war 後用 `java -jar` 執行 —— JSP 在可執行 jar/war 裡無法運作，
    這是 Spring Boot 的已知限制）
 3. 瀏覽器打開 <http://localhost:8080/greeting?name=Jerry>，會看到渲染後的網頁
+   （畫面套用了 `src/main/webapp/css/style.css`，不是單純的瀏覽器預設樣式）
 
 ## 對應講義
 
