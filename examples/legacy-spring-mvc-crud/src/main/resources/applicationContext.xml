@@ -24,10 +24,20 @@
       base-package="com.juitlearn.example.legacyspring.service, com.juitlearn.example.legacyspring.dao"/>
 
   <!--
+    JdbcTemplate：取代 legacy-jsp-servlet-crud 手寫的「開連線→建 Statement→跑 SQL→關連線」樣板。
+    這個 Bean 不屬於任何 profile，因為它永遠存在，只是注入的 dataSource 依生效的 profile 而不同。
+    注意：Spring 的 XSD 規定巢狀的 <beans profile="..."> 必須放在檔案「最後」，
+    所以一般的 <bean> 都要寫在下面的 profile 區塊之前，否則容器啟動時 XML 驗證會失敗。
+  -->
+  <bean id="jdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+    <property name="dataSource" ref="dataSource"/>
+  </bean>
+
+  <!--
     資料來源（DataSource）用 Spring 的 Bean Profile 機制依 db.type 系統屬性切換
     （Main.java 啟動時會把 db.type 轉成 spring.profiles.active）。
     兩個 profile 都定義同一個 id="dataSource"，哪個 profile 生效，哪個定義就會被實際建立；
-    下面 jdbcTemplate 的 ref="dataSource" 永遠指向「目前生效的那一個」，不用跟著改。
+    上面 jdbcTemplate 的 ref="dataSource" 永遠指向「目前生效的那一個」，不用跟著改。
   -->
   <beans profile="default,h2">
     <!--
@@ -54,13 +64,5 @@
       <property name="password" value="1234"/>
     </bean>
   </beans>
-
-  <!--
-    JdbcTemplate：取代 legacy-jsp-servlet-crud 手寫的「開連線→建 Statement→跑 SQL→關連線」樣板。
-    這個 Bean 不屬於任何 profile，因為它永遠存在，只是注入的 dataSource 依生效的 profile 而不同。
-  -->
-  <bean id="jdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
-    <property name="dataSource" ref="dataSource"/>
-  </bean>
 
 </beans>

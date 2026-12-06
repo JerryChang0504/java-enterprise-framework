@@ -19,6 +19,15 @@
   <!-- 啟用 @RequestMapping／@GetMapping／@PostMapping 等註解驅動的 MVC 支援 -->
   <mvc:annotation-driven/>
 
+  <!--
+    靜態資源（CSS 等）：DispatcherServlet 映射到 "/" 後，會取代 Tomcat 內建負責
+    送靜態檔的 default servlet，所以 /css/style.css 這種請求也會先進 Spring MVC，
+    找不到對應的 Controller 就變 404。這行明確告訴 Spring：/css/** 直接去
+    webapp 根目錄下的 /css/ 資料夾找檔案。
+    （Spring Boot 預設就會自動把 /static 等資料夾對外開放，不用自己宣告。）
+  -->
+  <mvc:resources mapping="/css/**" location="/css/"/>
+
   <!-- 只掃描 Controller 套件：Service／Dao 已經在根容器掃描過，這裡不用重複 -->
   <context:component-scan base-package="com.juitlearn.example.legacyspring.controller"/>
 

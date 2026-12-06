@@ -7,13 +7,14 @@
 | 順序 | 內容 | 說明 |
 |---|---|---|
 | 1 | 這個範例示範什麼 | 跟前後兩個階段比較起來，這裡新增／拿掉了什麼 |
-| 2 | 專案架構 | 檔案、套件與各自職責；根容器／Web 容器的兩階層 |
-| 3 | 怎麼執行 | 兩種啟動方式、連接埠、預設資料庫 |
-| 4 | 程式流程 | 啟動流程、一次請求怎麼被處理 |
-| 5 | 核心概念 | XML 設定怎麼對應到 Spring Boot 的自動配置 |
-| 6 | 畫面與靜態資源 | JSP／CSS 放哪裡、為什麼 |
-| 7 | 延伸：改接 MySQL | 切換資料庫的步驟 |
-| 8 | 對應講義、接下來 | 連結到 notes.md 與下一步 |
+| 2 | 與 JSP & Servlet 版的差異對照 | 同一個 Product CRUD，兩種寫法逐項比較 |
+| 3 | 專案架構 | 檔案、套件與各自職責；根容器／Web 容器的兩階層 |
+| 4 | 怎麼執行 | 兩種啟動方式、連接埠、預設資料庫 |
+| 5 | 程式流程 | 啟動流程、一次請求怎麼被處理 |
+| 6 | 核心概念 | XML 設定怎麼對應到 Spring Boot 的自動配置 |
+| 7 | 畫面與靜態資源 | JSP／CSS 放哪裡、為什麼 |
+| 8 | 延伸：改接 MySQL | 切換資料庫的步驟 |
+| 9 | 對應講義、接下來 | 連結到 notes.md 與下一步 |
 
 ## 這個範例示範什麼
 
@@ -35,6 +36,59 @@
 - 沒有內嵌 Tomcat 自動配置：`Main.java` 仍然要像 `legacy-jsp-servlet-crud` 一樣，自己手動建立、設定 Tomcat。
 - 沒有 `spring.sql.init` 自動執行 SQL 腳本：`Main.java` 仍要自己用原始 JDBC 跑 `schema.sql`/`data.sql`。
 - 沒有 `application.yml`／`spring-boot-starter-parent`：每個 Spring 依賴的版本都要自己在 `pom.xml` 寫清楚。
+
+## 與 JSP & Servlet 版（legacy-jsp-servlet-crud）的差異對照
+
+兩個專案做的是**同一件事**（同一張 `product` 表、同樣的列表／新增／編輯／刪除畫面、同一份 `style.css`），差別只在「誰來負責這些工作」。
+
+### 一覽表
+
+| 面向 | `legacy-jsp-servlet-crud`（Servlet + JSP） | `legacy-spring-mvc-crud`（classic Spring，這裡） |
+|---|---|---|
+| 物件建立與依賴 | 手動 `new ProductDao()`，自己管理 | Spring IoC 容器建立 Bean，以建構子 DI 注入 |
+| 請求入口 | 一支 `ProductServlet`（在 `web.xml` 註冊） | `DispatcherServlet`（前端控制器），再分派給 `@Controller` |
+| 路由方式 | 讀 `action` 參數，用 `if / else if` 判斷：`?action=edit` | `@GetMapping("/edit")`、`@PostMapping("/delete")` 等，由 URL＋HTTP 方法宣告式比對 |
+| 取得請求參數 | `request.getParameter("price")` 再自己 `Double.valueOf(...)` | `@RequestParam Long id`、`@ModelAttribute Product product` 自動轉型與綁定 |
+| 傳資料給畫面 | `request.setAttribute(...)` | `Model.addAttribute(...)` |
+| 選擇畫面 | `request.getRequestDispatcher("/WEB-INF/views/x.jsp").forward(...)` | 回傳字串 `"productList"`，由 `InternalResourceViewResolver` 補上前後綴 |
+| 寫入後導回列表 | `response.sendRedirect(contextPath + "/products")` | `return "redirect:/products"` |
+| 資料存取 | 手寫 JDBC：開連線 → `PreparedStatement` → 解析 `ResultSet` → 關連線 | `JdbcTemplate` + `RowMapper`，連線與資源由 Spring 開關 |
+| 取得連線 | `JdbcUtil.getConnection()`（靜態工具類） | `DataSource` Bean，注入 `JdbcTemplate` |
+| 分層 | Servlet → Dao（兩層） | Controller → Service → Dao（三層，可再加 `@Transactional`） |
+| 切換 H2／MySQL | `JdbcUtil` 讀 `db.type` 切換連線字串 | Spring Bean Profile（`<beans profile="mysql">`），`Main.java` 把 `db.type` 轉成 `spring.profiles.active` |
+| 設定檔 | 只有 `web.xml` | `web.xml` + `applicationContext.xml` + `dispatcher-servlet.xml` |
+| 靜態資源（CSS） | Tomcat 內建 default servlet 直接處理，不用設定 | `DispatcherServlet` 映射 `/` 會蓋掉 default servlet，需宣告 `<mvc:resources>` |
+| 啟動方式 | `Main.java` 手動組裝內嵌 Tomcat、初始化資料庫 | **相同**——Spring Framework 不管容器怎麼跑起來 |
+
+### 同一個動作的程式碼對照（刪除商品）
+
+**Servlet 版**：自己判斷動作、自己取參數、自己導向。
+
+```java
+String action = request.getParameter("action");
+if ("delete".equals(action)) {
+    Long id = Long.valueOf(request.getParameter("id"));
+    productDao.deleteById(id);
+}
+response.sendRedirect(request.getContextPath() + "/products");
+```
+
+**Spring MVC 版**：路由、參數轉型、導向都用宣告取代。
+
+```java
+@PostMapping("/delete")
+public String delete(@RequestParam Long id) {
+    productService.delete(id);
+    return "redirect:/products";
+}
+```
+
+### 這個差異帶來什麼
+
+- **少寫的樣板**：`action` 的 `if / else`、參數轉型、`forward`／`sendRedirect`、JDBC 開關連線，全部由框架接手。
+- **更好擴充**：每個動作是獨立方法，新增功能不必改動一支越來越長的 `doGet`／`doPost`；Dao 與 Service 透過 DI 組裝，可以替換、測試。
+- **新增的學習成本**：多了 IoC 容器、兩層容器、XML 設定、`DispatcherServlet` 的行為（例如上述靜態資源問題）——這些是「框架幫你做事」的代價，也是往 Spring Boot 前進時會被進一步自動化的部分。
+- **沒有改變的**：HTTP、Servlet 容器（Tomcat）、JSP 與 JSTL 畫面、SQL 本身。`DispatcherServlet` 本質上就是一支 Servlet，Spring MVC 是建立在 Servlet 之上的，不是取代它。
 
 ## 專案架構
 
@@ -152,6 +206,8 @@ sequenceDiagram
 ## 畫面與靜態資源
 
 JSP 放在 `WEB-INF/views` 下（瀏覽器不能直接用 URL 存取，必須透過 `InternalResourceViewResolver` 轉發），CSS 放在 `WEB-INF` 外面（瀏覽器需要直接用 URL 載入）——跟 `legacy-jsp-servlet-crud` 的慣例完全相同，兩個專案也直接共用同一份 `style.css`。
+
+**差異：** 因為 `DispatcherServlet` 映射到 `/`，會取代 Tomcat 負責送靜態檔的 default servlet，CSS 請求也會先進 Spring MVC 而回 404。所以 `dispatcher-servlet.xml` 要明確宣告 `<mvc:resources mapping="/css/**" location="/css/"/>`；`legacy-jsp-servlet-crud` 沒有 DispatcherServlet，不需要這行，而 Spring Boot 則預設自動開放 `static` 資料夾。
 
 ## 延伸：改接 MySQL
 
