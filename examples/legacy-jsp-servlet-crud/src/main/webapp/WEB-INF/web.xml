@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  傳統 J2EE 的宣告式路由：Servlet 跟 URL 的對應關係寫在這份 XML 裡，
+  不像 Spring MVC 可以直接在 Controller 方法上用 @GetMapping 宣告。
+  版本對應 Jakarta EE 9+ / Servlet 6.0（跟 Tomcat 10.1.x 一致）。
+-->
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>legacy-jsp-servlet-crud</display-name>
+
+    <servlet>
+        <servlet-name>ProductServlet</servlet-name>
+        <servlet-class>com.juitlearn.example.legacy.servlet.ProductServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ProductServlet</servlet-name>
+        <url-pattern>/products</url-pattern>
+    </servlet-mapping>
+
+</web-app>
