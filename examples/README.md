@@ -23,6 +23,33 @@
 8. 有資料表的範例在 `src/main/resources/sql/{h2,mysql,oracle}/` 底下備有三種資料庫的 DDL/DML，預設跑 H2，`mysql`/`oracle` Spring profile 可切換。
 9. `unit-03-springmvc`（含 `exp-login-lab`）、`unit-04-layering-jpa`、`unit-06-restful-api`、`unit-07-db-access`、`unit-08-transaction` 這幾個範例除了 REST API，也各自提供一個 **JSP 前端畫面**（`war` packaging + JSP／JSTL），讓學員可以直接用瀏覽器操作，而不是只能呼叫 API。這幾個專案必須用 `mvn spring-boot:run` 或在 VS Code 直接執行主程式查看，**不能**用打包後的可執行 jar/war 直接跑——JSP 在可執行 jar/war 中無法運作，這是 Spring Boot 的已知限制。
 10. 如果這個範例有對外的 REST API（`@RestController`），**從 unit-06b-swagger 之後的範例都要加上 `springdoc-openapi-starter-webmvc-ui`** 並補上基本 Swagger 註解（至少 `@Tag` + 每個端點的 `@Operation`），讓範例啟動後都能直接開 `/swagger-ui.html` 查看與測試 API；純 JSP 畫面用的 `@Controller`（回傳 HTML，非 JSON）不需要加這些註解。目前已套用：`unit-06-restful-api`（完整示範，含 DTO 的 `@Schema`）、`unit-07-db-access`、`unit-08-transaction`、`unit-09-aop`。`unit-04-layering-jpa` 因早於 unit-06b，不在此規則範圍內。
+11. **程式碼註解規範**：每個類別（`Controller`／`Service`／`Repository`／`Entity`／DTO／`Config`／`@SpringBootApplication` 進入點等）最上方都要有 Javadoc 說明這個類別的用途；每個方法（含 `private`）都要有 Javadoc，說明功能，並視情況補上 `@param`、`@return`（`void` 方法不用寫 `@return`）；Entity／DTO 這類「使用物件」的每個欄位也要有一行註解說明代表什麼意思。例如：
+
+   ```java
+   /**
+    * 會員資料存取物件（Entity）。
+    * 對應資料庫的 member 資料表。
+    */
+   @Entity
+   public class Member {
+
+       /** 會員主鍵（自動遞增）。 */
+       @Id
+       @GeneratedValue(strategy = GenerationType.IDENTITY)
+       private Long id;
+
+       /** 會員姓名。 */
+       private String name;
+   }
+
+   /**
+    * 依 Email 查詢會員。
+    *
+    * @param email 要查詢的 Email
+    * @return 符合的會員；若找不到則回傳 Optional.empty()
+    */
+   public Optional<Member> findByEmail(String email) { ... }
+   ```
 
 ## 新增範例時的檢查清單（Maven／Spring Boot 範例）
 
@@ -31,6 +58,7 @@
 - [ ] `README.md` 有寫「怎麼執行」
 - [ ] 沒有引用到 `examples/` 以外的程式碼
 - [ ] 若有對外 REST API，從 unit-06b 之後的範例要加上 `springdoc-openapi-starter-webmvc-ui` 並補上基本 Swagger 註解
+- [ ] 每個類別、每個方法都有 Javadoc；Entity／DTO 的每個欄位都有一行註解說明
 
 ## React 範例建置規則（unit-11～18）
 
@@ -52,6 +80,24 @@
 4. **套件命名**：資料夾／`package.json` 的 `name` 統一用 `unit-NN-<slug>`（例如 `unit-13-react-state-events`），與 Maven 範例的 `com.juitlearn.example.<unitNN>` 命名精神一致，方便對照。
 5. **不要把多個單元的程式碼混在同一個 Vite 專案裡**——每堂課獨立一個可執行專案，沒有 `node_modules` 以外的共用程式碼，學員可以單獨複製其中一個資料夾出去用。
 6. 需要串接本課程後端 API 的範例（`unit-17-react-api-integration`）用 `.env` / `import.meta.env.VITE_API_BASE_URL` 管理後端網址，不寫死在程式碼中；對應的後端範例已開放 CORS（見 `unit-06-restful-api` 的 `WebConfig`）。
+7. **程式碼註解規範**：與 Java 範例精神一致。每個元件（Component）、自訂 Hook、工具函式最上方都要有 JSDoc 說明用途；函式／Hook 要補上 `@param`、`@returns`；重要的「使用物件」（props 的形狀、state 物件、Context 的 value 物件）也要用 JSDoc 或行內註解說明欄位意義。例如：
+
+   ```jsx
+   /**
+    * 待辦事項卡片元件。
+    * @param {Object} props
+    * @param {{id: number, title: string, done: boolean}} props.todo - 單筆待辦事項物件
+    * @param {(id: number) => void} props.onToggle - 切換完成狀態的 callback
+    */
+   function TodoItem({ todo, onToggle }) { ... }
+
+   /**
+    * 自訂 Hook：封裝 API 呼叫的 loading／error／data 狀態。
+    * @param {string} url - 要呼叫的 API 路徑
+    * @returns {{data: any, loading: boolean, error: Error|null}}
+    */
+   function useFetch(url) { ... }
+   ```
 
 ### 新增範例時的檢查清單（React 範例）
 
@@ -59,3 +105,4 @@
 - [ ] 有一個可以直接 `npm run dev` 看到畫面的進入點
 - [ ] `README.md` 有寫「怎麼執行」
 - [ ] 沒有引用到 `examples/` 以外的程式碼或共用 `node_modules`
+- [ ] 每個元件／Hook／工具函式都有 JSDoc；重要的 props／state／Context 物件都有欄位說明
