@@ -63,6 +63,7 @@ java-enterprise-framework/
 - 安裝 MySQL
 - 安裝 Oracle
 - Java 工具語法
+- application.yml 與 application.properties 對照
 
 ## 補充教材（docs/supplementary/）
 

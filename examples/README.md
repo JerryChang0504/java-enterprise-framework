@@ -61,6 +61,7 @@
    public Optional<Member> findByEmail(String email) { ... }
    ```
 12. **從 `unit-03b-lombok` 開始，範例裡的 Entity／DTO／POJO 都要用 Lombok 註解撰寫**（`@Getter`/`@Setter`/`@NoArgsConstructor`/`@AllArgsConstructor`，DTO／純 POJO 可視需要加 `@Builder`／`@Data`），不要再手寫樣板的 getter/setter/建構子。JPA Entity 避免直接用 `@Data`——它一併產生的 `equals()`/`hashCode()`/`toString()` 在關聯延遲載入（lazy loading）下容易誤判或意外觸發查詢，改用 `@Getter`+`@Setter`+`@NoArgsConstructor`+`@AllArgsConstructor` 組合。目前已套用：`unit-04-layering-jpa`（`Product`）、`unit-05-thymeleaf/exp-book-lab`（`Book`）、`unit-06-restful-api`（`Member`）、`unit-06b-swagger`（`Task`）、`unit-07-db-access`（`Customer`）、`unit-08-transaction`（`Account`）、`unit-10-spring-batch`（`MemberRecord`）。`unit-01`～`unit-03` 因早於 unit-03b，不在此規則範圍內（可自由練習改寫，非強制）。
+13. **每個 Spring Boot 範例的 `application.yml` 都要有對應的 `application.properties`**（含 `application-mysql.yml`→`application-mysql.properties`、`application-oracle.yml`→`application-oracle.properties` 等 profile 檔），兩邊設定值要完全對等。Spring Boot 同一位置同時讀到兩種格式時，**`.properties` 蓋過 `.yml` 的同名設定**，所以 `.properties` 才是實際生效的檔案，`.yml` 保留下來是格式教學對照用，不是被忽略的廢棄檔。完整對照表與維護注意事項見 `docs/appendix/yaml-vs-properties/notes.md`。前置參考專案（`legacy-jsp-servlet-crud`、`legacy-spring-mvc-crud`）不是 Spring Boot 專案，沒有 `application.yml`，不適用這條規則。
 
 ## 新增範例時的檢查清單（Maven／Spring Boot 範例）
 
@@ -71,6 +72,7 @@
 - [ ] 若有對外 REST API，從 unit-06b 之後的範例要加上 `springdoc-openapi-starter-webmvc-ui` 並補上基本 Swagger 註解
 - [ ] 每個類別、每個方法都有 Javadoc；Entity／DTO 的每個欄位都有一行註解說明
 - [ ] 若有 Entity／DTO／POJO，從 unit-03b 之後的範例要用 Lombok 註解撰寫，不手寫樣板 getter/setter/建構子
+- [ ] `application.yml`（含 profile 檔）都有對應的 `application.properties`，兩邊設定值一致
 
 ## React 範例建置規則（unit-11～18）
 
