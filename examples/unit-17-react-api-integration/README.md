@@ -37,4 +37,4 @@ npm run dev
 
 ## 對應講義
 
-`docs/unit-17-react-api-integration/README.md`
+[docs/unit-17-react-api-integration/README.md](../../docs/unit-17-react-api-integration/README.md)

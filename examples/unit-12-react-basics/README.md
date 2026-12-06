@@ -25,4 +25,4 @@ npm run dev
 
 ## 對應講義
 
-`docs/unit-12-react-basics/README.md`
+[docs/unit-12-react-basics/README.md](../../docs/unit-12-react-basics/README.md)
