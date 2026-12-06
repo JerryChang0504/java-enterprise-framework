@@ -1,6 +1,6 @@
 # Java 企業框架實務
 
-以 **Spring 技術棧**（Spring Framework、Spring Boot、Spring MVC、Spring Data JPA、MyBatis、AOP、Spring Batch）為主軸的企業級 Java 後端開發課程，總時數 **96 小時**。
+以 **Spring 技術棧**（Spring Framework、Spring Boot、Spring MVC、Spring Data JPA、MyBatis、AOP、Spring Batch）＋ **React 前端**為主軸的全端企業級開發課程，總時數 **96 小時**（32 堂，每堂 3 小時）。
 
 本 Repository 為課程教材 Repo，內含講義、課堂範例、練習題，以及期末實作專案的入口文件。期末實作專案的程式碼放在另外兩個獨立 Repo：
 
@@ -12,10 +12,10 @@
 ```text
 java-enterprise-framework/
 ├─ docs/
-│  ├─ unit-00-env-setup/ ~ unit-10-spring-batch/   # 教學講義：逐單元說明文件
+│  ├─ unit-00-env-setup/ ~ unit-18-react-build-deploy/   # 教學講義：逐單元說明文件（含 unit-03b-lombok、unit-06b-swagger）
 │  ├─ appendix/            # 附錄：DB 連線設定、MySQL／Oracle 安裝、Java 工具語法
 │  └─ supplementary/       # 補充教材：設計模式、Stream API、Logger 等進階主題
-├─ examples/       # 課堂範例：老師 demo / 學生跟打的小程式
+├─ examples/       # 課堂範例：每個單元一個獨立、可直接 clone 執行的 Maven 或 Vite 專案，規則見 examples/README.md
 ├─ exercises/      # 學員練習題與參考解答
 └─ capstone-project/
    ├─ README.md    # 連結到 capstone-backend / capstone-frontend
@@ -24,15 +24,29 @@ java-enterprise-framework/
 
 ## 課程單元
 
-| 階段 | 單元 | 主題 |
-|---|---|---|
-| 環境與版控 | unit-00 | 環境設定、Git 介紹 |
-| Spring 核心與 Boot | unit-01 ~ 02 | Spring 框架介紹、SpringBoot 介紹 |
-| Web 層與樣板引擎 | unit-03 ~ 05 | SpringMVC、專案分層與 JPA 連線、Thymeleaf |
-| API 與資料存取 | unit-06 ~ 07 | RESTful API、JdbcTemplate／Spring Data JPA／MyBatis |
-| 進階整合 | unit-08 ~ 10 | Transaction、AOP、Spring Batch |
+| 階段 | 單元 | 主題 | 預估時數 |
+|---|---|---|---|
+| 環境與版控 | unit-00 | 環境設定、Git 介紹 | 6 小時（2 堂） |
+| Spring 核心與 Boot | unit-01 ~ 02 | Spring 框架介紹、SpringBoot 介紹 | 6 小時（2 堂） |
+| Web 層與模板引擎 | unit-03、unit-03b、unit-04 ~ 05 | SpringMVC（JSP）、**Lombok 安裝與實務應用**、專案分層與 JPA 連線、Thymeleaf | 18 小時（6 堂） |
+| API 與資料存取 | unit-06、unit-06b、unit-07 | RESTful API、**API 文件化（Swagger／OpenAPI）**、資料庫操作技術（JdbcTemplate／Spring Data JPA／MyBatis 概覽） | 15 小時（5 堂） |
+| 進階整合 | unit-08 ~ 10 | Transaction、AOP、Spring Batch（精簡版） | 9 小時（3 堂） |
+| React 基礎與環境 | unit-11 ~ 13 | React 開發環境建置、JSX 與元件化思維、State／事件處理與表單 | 9 小時（3 堂） |
+| Hooks 與路由 | unit-14 ~ 15 | Hooks 進階、React Router 路由管理 | 6 小時（2 堂） |
+| 狀態管理與前後端整合 | unit-16 ~ 18 | Context API、串接後端 RESTful API、專案架構與部署基礎 | 12 小時（4 堂） |
+| 前後端整合實作 | capstone | 需求確認、API 規格設計、前後端串接開發、部署與 Demo | 15 小時（5 堂） |
+| **總計** | — | — | **96 小時（32 堂）** |
 
 各單元對應的講義原始連結，請見 `docs/` 下各 `unit-NN/notes.md`。
+
+### 本課程的幾個貫穿規則
+
+- **從 unit-03b 開始**：所有範例的 Entity／DTO／POJO 都改用 **Lombok**（`@Getter`/`@Setter`/`@NoArgsConstructor`/`@AllArgsConstructor`，視需要加 `@Builder`/`@Data`）撰寫，不再手寫樣板 getter/setter/建構子。
+- **從 unit-06b 開始**：所有有對外 REST API 的範例都加上 `springdoc-openapi`，啟動後可直接開 `/swagger-ui.html` 測試 API。
+- **unit-03（含 exp-login-lab）、unit-04、unit-06、unit-07、unit-08**：除了 REST API，也各自提供一個 **JSP 前端畫面**（`war` 打包 + JSTL），讓學員能直接用瀏覽器操作，不是只能呼叫 API。
+- **所有範例**：每個類別都有 Javadoc／JSDoc 說明用途，每個方法都有標準註解，Entity／DTO／props／state 等「使用物件」也都有欄位說明，詳見 `examples/README.md` 的程式碼註解規範。
+
+以上規則、每個範例的獨立專案結構與檢查清單，詳見 [`examples/README.md`](examples/README.md)。
 
 ## 附錄（docs/appendix/）
 
@@ -60,5 +74,5 @@ java-enterprise-framework/
 
 - JDK 17+（Spring Boot 3.x / Spring 6 要求）
 - Maven 或 Gradle
-- Node.js（供期末專案前端使用）
-- IDE：**VS Code**（開發示範主力，含 Extension Pack for Java + Spring Boot Extension Pack）；另備 **Spring Tool Suite (STS)** 供 Eclipse 相容性示範，細節見 `docs/unit-00-env-setup/notes.md`
+- Node.js 20 LTS（供 unit-11 ~ 18 React 範例與期末前端專案使用，套件管理工具用 npm，建置工具用 Vite）
+- IDE：**VS Code**（開發示範主力，含 Extension Pack for Java、Spring Boot Extension Pack、Lombok Annotations Support、原生 React/JS 支援）；另備 **Spring Tool Suite (STS)** 供 Eclipse 相容性示範，細節見 `docs/unit-00-env-setup/notes.md`
