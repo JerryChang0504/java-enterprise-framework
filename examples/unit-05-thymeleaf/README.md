@@ -8,6 +8,18 @@
 子資料夾 `exp-book-lab/` 是另一個**獨立**的完整練習專案（書籍管理
 CRUD），不是本專案的一部分，請分開開啟執行。
 
+## 專案結構
+
+```
+com.juitlearn.example.unit05
+├── Unit05Application.java          應用程式進入點（@SpringBootApplication）
+├── controller/ItemsController      GET /items，把清單放進 Model（@Controller）
+├── service/ItemService             提供品項清單（資料寫死，不連資料庫）
+└── config/StartupLinkPrinter       啟動完成後在 terminal 印出入口頁面連結
+
+src/main/resources/templates/items.html   Thymeleaf 樣板（th:each／th:if／th:unless）
+```
+
 ## 怎麼執行
 
 1. 用 VS Code 開啟 `unit-05-thymeleaf/`

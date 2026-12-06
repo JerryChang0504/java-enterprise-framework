@@ -10,6 +10,19 @@
 
 練習重點是「拆分思維」——同一個 `ProfileCard` 元件，只要換傳進去的 props，就能顯示不同人的簡介。
 
+## 專案結構
+
+```
+src/
+├── main.jsx                  進入點，把 <App /> 掛到 #root
+├── App.jsx                   組合畫面的根元件
+├── index.css                 全域樣式
+└── components/               可重用的 UI 元件
+    ├── Header.jsx            頁首
+    ├── ProfileCard.jsx       接收 props 的個人資料卡
+    └── Footer.jsx            頁尾
+```
+
 ## 怎麼執行
 
 ```bash

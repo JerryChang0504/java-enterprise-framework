@@ -13,6 +13,21 @@
 因為 `spring.batch.job.enabled=true`，程式一啟動就會自動執行這個
 Job，不需要額外呼叫任何 API。
 
+## 專案結構
+
+```
+com.juitlearn.example.unit10
+├── Unit10Application.java            應用程式進入點（@SpringBootApplication）
+├── config/BatchConfig                定義 Job／Step／Reader／Processor／Writer
+└── entity/MemberRecord               批次處理的資料模型
+
+src/main/resources
+├── application.properties            設定
+└── members.csv                       批次讀取的來源檔
+```
+
+純 console 範例，沒有 Web 端點；執行結果看 terminal 輸出。
+
 ## 怎麼執行
 
 1. 用 VS Code 開啟 `unit-10-spring-batch/`

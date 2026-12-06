@@ -8,6 +8,32 @@ DTO（`MemberRequest`/`MemberResponse`，避免直接暴露 Entity）、
 Bean Validation（`@NotBlank`/`@Email`）、以及用 `@RestControllerAdvice`
 做統一例外處理（找不到資源回 404、驗證失敗回 400，格式一致）。
 
+## 專案結構
+
+```
+com.juitlearn.example.unit06
+├── Unit06Application.java            應用程式進入點（@SpringBootApplication）
+├── controller/
+│   ├── MemberController              REST API：/api/members（@RestController）
+│   └── MemberViewController          JSP 畫面：/web/members（@Controller）
+├── service/MemberService             業務邏輯（@Service）
+├── repository/MemberRepository       資料存取，繼承 JpaRepository
+├── entity/Member                     對應 member 資料表的 JPA Entity
+├── dto/                              MemberRequest（請求）、MemberResponse（回應）
+├── exception/                        MemberNotFoundException、GlobalExceptionHandler（統一錯誤回應）
+└── config/                           WebConfig（開放 CORS 給 React 開發伺服器）、StartupLinkPrinter（啟動後印出入口連結）
+
+src/main/resources
+├── application.properties            預設設定（H2）；另有 application-mysql／oracle.properties
+└── sql/{h2,mysql,oracle}/            三種資料庫的 schema.sql／data.sql
+
+src/main/webapp
+├── WEB-INF/views/                    memberList.jsp、memberForm.jsp
+└── css/style.css                     畫面樣式
+```
+
+依賴方向：`controller` → `service` → `repository` → `entity`；`dto` 隔開對外格式與內部 Entity。
+
 ## 怎麼執行
 
 1. 用 VS Code 開啟 `unit-06-restful-api/`

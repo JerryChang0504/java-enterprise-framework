@@ -7,6 +7,30 @@
 用一個簡單的 `Product` 示範「查全部」「新增一筆」兩個動作，資料庫用
 H2 記憶體資料庫，不用另外安裝。
 
+## 專案結構
+
+```
+com.juitlearn.example.unit04
+├── Unit04Application.java            應用程式進入點（@SpringBootApplication）
+├── controller/
+│   ├── ProductController             REST API：/products（@RestController）
+│   └── ProductViewController         JSP 畫面：/web/products（@Controller）
+├── service/ProductService            業務邏輯（@Service）
+├── repository/ProductRepository      資料存取，繼承 JpaRepository
+├── entity/Product                    對應 product 資料表的 JPA Entity
+└── config/StartupLinkPrinter         啟動完成後在 terminal 印出入口頁面連結
+
+src/main/resources
+├── application.properties            預設設定（H2）；另有 application-mysql／oracle.properties
+└── sql/{h2,mysql,oracle}/            三種資料庫的 schema.sql／data.sql
+
+src/main/webapp
+├── WEB-INF/views/                    productList.jsp、productForm.jsp
+└── css/style.css                     畫面樣式
+```
+
+依賴方向：`controller` → `service` → `repository` → `entity`，上層只依賴下層。
+
 ## 怎麼執行
 
 1. 用 VS Code 開啟 `unit-04-layering-jpa/`

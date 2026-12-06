@@ -10,6 +10,24 @@
 - `Layout` + `<Outlet />`：巢狀路由共用版面（NavBar 一直都在）
 - `RequireAuth`：簡易路由保護，未登入會被導回 `/login`（登入狀態用 `localStorage` 模擬，還沒有真正的後端驗證）
 
+## 專案結構
+
+```
+src/
+├── main.jsx                  進入點，掛上 RouterProvider
+├── router.jsx                路由表（路徑與頁面、受保護路由的對應）
+├── index.css                 全域樣式
+├── pages/                    對應網址的頁面
+│   ├── LoginPage.jsx         登入頁
+│   ├── TodoListPage.jsx      待辦清單頁
+│   └── TodoDetailPage.jsx    單筆待辦詳情頁（動態路由參數）
+├── components/               跨頁面共用元件
+│   ├── Layout.jsx            共用版型（含 <Outlet />）
+│   ├── NavBar.jsx            導覽列
+│   └── RequireAuth.jsx       未登入時導向登入頁的守門元件
+└── data/todoStore.js         以 localStorage 存放待辦資料
+```
+
 ## 怎麼執行
 
 ```bash

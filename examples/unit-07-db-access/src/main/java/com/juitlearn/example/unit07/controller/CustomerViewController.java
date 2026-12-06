@@ -1,6 +1,6 @@
 package com.juitlearn.example.unit07.controller;
 
-import com.juitlearn.example.unit07.repository.CustomerRepository;
+import com.juitlearn.example.unit07.service.CustomerService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,21 +10,21 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 /**
  * 瀏覽器可直接操作的 JSP 畫面，跟 {@link CustomerController}（REST API，
- * 路徑 /customers）並存，共用同一個以 JdbcTemplate 實作的 CustomerRepository。
+ * 路徑 /customers）並存，共用同一個 CustomerService（底層是 JdbcTemplate 實作的 CustomerRepository）。
  */
 @Controller
 public class CustomerViewController {
 
-    /** 客戶資料存取物件，與 {@link CustomerController} 共用同一份實例。 */
-    private final CustomerRepository customerRepository;
+    /** 客戶業務邏輯，與 {@link CustomerController} 共用同一份實例。 */
+    private final CustomerService customerService;
 
     /**
-     * 以建構子注入 {@link CustomerRepository}。
+     * 以建構子注入 {@link CustomerService}。
      *
-     * @param customerRepository 客戶資料存取物件
+     * @param customerService 客戶業務邏輯
      */
-    public CustomerViewController(CustomerRepository customerRepository) {
-        this.customerRepository = customerRepository;
+    public CustomerViewController(CustomerService customerService) {
+        this.customerService = customerService;
     }
 
     /**
@@ -35,7 +35,7 @@ public class CustomerViewController {
      */
     @GetMapping("/web/customers")
     String list(Model model) {
-        model.addAttribute("customers", customerRepository.findAll());
+        model.addAttribute("customers", customerService.findAll());
         return "customerList";
     }
 
@@ -58,7 +58,7 @@ public class CustomerViewController {
      */
     @PostMapping("/web/customers")
     String create(@RequestParam String name, @RequestParam String phone) {
-        customerRepository.insert(name, phone);
+        customerService.create(name, phone);
         return "redirect:/web/customers";
     }
 
@@ -70,7 +70,7 @@ public class CustomerViewController {
      */
     @PostMapping("/web/customers/{id}/delete")
     String delete(@PathVariable Long id) {
-        customerRepository.deleteById(id);
+        customerService.delete(id);
         return "redirect:/web/customers";
     }
 }

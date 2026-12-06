@@ -9,6 +9,21 @@
 
 並在兩個不同層級的元件（`Toolbar`、`UserBadge`）裡透過 `useTheme()` / `useAuth()` 讀取、修改這些全域狀態，示範不需要把資料一層層透過 props 往下傳（prop drilling）。
 
+## 專案結構
+
+```
+src/
+├── main.jsx                  進入點，把 <App /> 掛到 #root
+├── App.jsx                   根元件，在這裡用 ThemeProvider／AuthProvider 包住子元件
+├── index.css                 全域樣式
+├── context/                  Context 與對應的 Provider／Hook
+│   ├── AuthContext.jsx       登入狀態
+│   └── ThemeContext.jsx      主題（亮／暗）
+└── components/               透過 useContext 取用全域狀態的元件
+    ├── Toolbar.jsx
+    └── UserBadge.jsx
+```
+
 ## 怎麼執行
 
 ```bash

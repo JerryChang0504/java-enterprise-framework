@@ -11,6 +11,19 @@
 本資料夾下的 `exp-login-lab/` 子資料夾是延伸的登入功能練習，是獨立的
 Maven 專案，請另外開啟、另外執行。
 
+## 專案結構
+
+```
+com.juitlearn.example.unit03
+├── Unit03Application.java          應用程式進入點（@SpringBootApplication）
+├── controller/GreetingController   GET /greeting，回傳 view 名稱（@Controller）
+└── config/StartupLinkPrinter       啟動完成後在 terminal 印出入口頁面連結
+
+src/main/webapp
+├── WEB-INF/views/greeting.jsp      Controller 回傳的 view（放 WEB-INF 下不能被網址直接存取）
+└── css/style.css                   畫面樣式（放 WEB-INF 外，可由網址直接載入）
+```
+
 ## 怎麼執行
 
 1. 用 VS Code 開啟 `unit-03-springmvc/`

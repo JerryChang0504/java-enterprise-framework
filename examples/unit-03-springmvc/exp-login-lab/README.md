@@ -12,6 +12,21 @@ MySQL 等內容，這裡先聚焦在登入／登出這條最核心的流程，�
 當作練習自己加上去。視圖技術採用傳統 JSP + JSTL，跟上層 `unit-03-springmvc/`
 一致。
 
+## 專案結構
+
+```
+com.juitlearn.example.explogin
+├── ExpLoginLabApplication.java     應用程式進入點（@SpringBootApplication）
+├── controller/LoginController      登入／歡迎／登出頁面的請求處理（@Controller）
+├── service/LoginService            帳號密碼驗證邏輯（@Service）
+└── config/StartupLinkPrinter       啟動完成後在 terminal 印出入口頁面連結
+
+src/main/webapp
+├── WEB-INF/views/login.jsp         登入畫面
+├── WEB-INF/views/welcome.jsp       登入成功後的歡迎畫面
+└── css/style.css                   畫面樣式
+```
+
 ## 怎麼執行
 
 1. 用 VS Code 開啟 `unit-03-springmvc/exp-login-lab/`（跟上層 `unit-03-springmvc/`

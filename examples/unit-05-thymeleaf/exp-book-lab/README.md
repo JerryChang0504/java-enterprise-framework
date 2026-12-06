@@ -11,6 +11,25 @@ CRUD 核心邏輯，方便對照講義學習。
 > 原始講義：https://hackmd.io/2gpVVQFhQXStnnc8mtLNlw
 > （原講義標題誤植為「exp-login-lab」，內容其實是書籍管理 CRUD）
 
+## 專案結構
+
+```
+com.juitlearn.example.expbook
+├── ExpBookLabApplication.java        應用程式進入點（@SpringBootApplication）
+├── controller/BookController         /books 列表與新增／修改／刪除（@Controller）
+├── service/BookService               業務邏輯（@Service）
+├── repository/BookRepository         資料存取，繼承 JpaRepository
+├── entity/Book                       對應 book 資料表的 JPA Entity
+└── config/StartupLinkPrinter         啟動完成後在 terminal 印出入口頁面連結
+
+src/main/resources
+├── application.properties            預設設定（H2）；另有 application-mysql／oracle.properties
+├── sql/{h2,mysql,oracle}/            三種資料庫的 schema.sql／data.sql
+└── templates/books.html              Thymeleaf 樣板
+```
+
+依賴方向：`controller` → `service` → `repository` → `entity`。
+
 ## 怎麼執行
 
 1. 用 VS Code 開啟 `unit-05-thymeleaf/exp-book-lab/`（跟同層的

@@ -8,6 +8,20 @@
 （`TaskRequest`／`TaskResponse`）則示範了 `@Schema` 怎麼幫每個欄位加上
 說明與範例值。
 
+## 專案結構
+
+```
+com.juitlearn.example.unit06b
+├── Unit06bApplication.java           應用程式進入點（@SpringBootApplication）
+├── controller/TaskController         REST API：/api/tasks，帶 @Tag／@Operation
+├── service/TaskService               業務邏輯（@Service）
+├── store/TaskStore                   記憶體內的資料儲存（不連資料庫）
+├── entity/Task                       任務資料模型
+├── dto/                              TaskRequest（請求）、TaskResponse（回應）
+├── exception/                        TaskNotFoundException、GlobalExceptionHandler
+└── config/StartupLinkPrinter         啟動完成後在 terminal 印出入口頁面連結
+```
+
 ## 怎麼執行
 
 1. 用 VS Code 開啟 `unit-06b-swagger/`

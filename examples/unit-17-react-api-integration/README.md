@@ -10,6 +10,21 @@
 - 統一的 loading／error 狀態處理（`src/hooks/useMembers.js`）
 - 用 `.env` / `import.meta.env.VITE_API_BASE_URL` 管理後端網址，不寫死在程式碼中
 
+## 專案結構
+
+```
+src/
+├── main.jsx                  進入點，把 <App /> 掛到 #root
+├── App.jsx                   組合 MemberForm 與 MemberList
+├── index.css                 全域樣式
+├── services/apiClient.js     封裝對後端 /api/members 的 HTTP 呼叫
+├── hooks/useMembers.js       自訂 Hook：管理會員資料、loading／error 與新增／刪除
+└── components/
+    ├── MemberForm.jsx        新增會員表單
+    └── MemberList.jsx        會員列表
+.env.example                  後端網址等環境變數範本
+```
+
 ## 怎麼執行
 
 **步驟 1：先啟動後端**

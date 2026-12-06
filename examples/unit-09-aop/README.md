@@ -7,6 +7,19 @@
 寫任何跟「記錄日誌」有關的程式碼——這就是 AOP（切面導向程式設計）
 「把橫切關注點（logging、計時、權限檢查等）抽出來」的核心概念。
 
+## 專案結構
+
+```
+com.juitlearn.example.unit09
+├── Unit09Application.java            應用程式進入點（@SpringBootApplication）
+├── controller/ReportController      GET /report（@RestController）
+├── service/ReportService            被 AOP 攔截的業務邏輯（@Service）
+├── aspect/LoggingAspect             切面：在 Service 方法前後記錄日誌（@Aspect）
+└── config/StartupLinkPrinter        啟動完成後在 terminal 印出入口頁面連結
+```
+
+`LoggingAspect` 不被任何類別呼叫，由 Spring AOP 在執行期間自動織入 `service` 的方法。
+
 ## 怎麼執行
 
 1. 用 VS Code 開啟 `unit-09-aop/`

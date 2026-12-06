@@ -5,6 +5,17 @@
 第一個 Spring Boot Web 專案：不用另外安裝 Tomcat，`spring-boot-starter-web`
 會內嵌一個 Web 伺服器，啟動後就能直接用瀏覽器打一支 REST API。
 
+## 專案結構
+
+```
+com.juitlearn.example.unit02
+├── Unit02Application.java        應用程式進入點（@SpringBootApplication）
+├── controller/HelloController    REST 端點 GET /hello（@RestController）
+└── config/StartupLinkPrinter     啟動完成後在 terminal 印出入口頁面連結
+```
+
+只有「進入點 + 一個 Controller」，是最小的 Spring Boot Web 專案；設定在 `src/main/resources/application.properties`。
+
 ## 怎麼執行
 
 1. 用 VS Code 開啟 `unit-02-springboot-intro/`

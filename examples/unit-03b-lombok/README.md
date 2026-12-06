@@ -14,6 +14,17 @@
 一筆資料並回傳，JSON 內容應該完全一樣（Jackson 靠 getter 序列化，不是
 靠 `toString()`）。
 
+## 專案結構
+
+```
+com.juitlearn.example.unit03b
+├── Unit03bApplication.java         應用程式進入點（@SpringBootApplication）
+├── before/Student                  手寫 getter/setter/建構子的版本（對照組）
+├── after/Student                   改用 Lombok 註解的版本
+├── controller/StudentController    GET /students/compare，並排顯示兩種寫法
+└── config/StartupLinkPrinter       啟動完成後在 terminal 印出入口頁面連結
+```
+
 ## 怎麼執行
 
 1. 用 VS Code 開啟這個資料夾（裝好 Extension Pack for Java 跟 Lombok

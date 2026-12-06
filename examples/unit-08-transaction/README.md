@@ -8,6 +8,32 @@
 回滾，讓資料庫回到轉帳前的狀態——這就是交易管理「要嘛全部成功、
 要嘛全部不生效」的意義。
 
+## 專案結構
+
+```
+com.juitlearn.example.unit08
+├── Unit08Application.java            應用程式進入點（@SpringBootApplication）
+├── controller/
+│   ├── TransferController            REST API：/accounts、/transfer（@RestController）
+│   └── TransferViewController        JSP 畫面：/web/accounts（@Controller）
+├── service/
+│   ├── TransferService               轉帳邏輯，用 @Transactional 管理交易
+│   └── TransferException             轉帳失敗時丟出的例外（觸發 rollback）
+├── repository/AccountRepository      資料存取，繼承 JpaRepository
+├── entity/Account                    對應 account 資料表的 JPA Entity
+└── config/
+    ├── DataInitializer               啟動時塞入 alice／bob 兩個示範帳戶
+    └── StartupLinkPrinter            啟動完成後在 terminal 印出入口頁面連結
+
+src/main/resources
+├── application.properties            預設設定（H2）；另有 application-mysql／oracle.properties
+└── sql/{h2,mysql,oracle}/            三種資料庫的 schema.sql／data.sql
+
+src/main/webapp/WEB-INF/views/        accountList.jsp（樣式在 webapp/css/style.css）
+```
+
+依賴方向：`controller` → `service` → `repository` → `entity`。
+
 ## 怎麼執行
 
 1. 用 VS Code 開啟 `unit-08-transaction/`

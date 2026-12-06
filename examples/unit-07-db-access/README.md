@@ -10,6 +10,28 @@ Data JPA 自動產生 SQL 的寫法，體會兩種存取方式的差異。
 > 原講義另涵蓋 Spring Data JPA 與 MyBatis 的資料庫存取方式，這裡先
 > 聚焦在 JdbcTemplate 最基礎的用法；JPA 的部分可對照 Unit 04。
 
+## 專案結構
+
+```
+com.juitlearn.example.unit07
+├── Unit07Application.java            應用程式進入點（@SpringBootApplication）
+├── controller/
+│   ├── CustomerController            REST API：/customers（@RestController）
+│   └── CustomerViewController        JSP 畫面：/web/customers（@Controller）
+├── service/CustomerService           業務邏輯，REST 與 JSP 兩組 Controller 共用（@Service）
+├── repository/CustomerRepository     用 JdbcTemplate 手寫 SQL 的資料存取
+├── entity/Customer                   客戶資料模型
+└── config/StartupLinkPrinter         啟動完成後在 terminal 印出入口頁面連結
+
+src/main/resources
+├── application.properties            預設設定（H2）；另有 application-mysql／oracle.properties
+└── sql/{h2,mysql,oracle}/            三種資料庫的 schema.sql／data.sql
+
+src/main/webapp/WEB-INF/views/        customerList.jsp、customerForm.jsp（樣式在 webapp/css/style.css）
+```
+
+依賴方向：`controller` → `service` → `repository` → `entity`。
+
 ## 怎麼執行
 
 1. 用 VS Code 開啟 `unit-07-db-access/`
@@ -28,7 +50,7 @@ API 的說明並直接測試（對照 `docs/unit-06b-swagger/README.md`）。
 ## 瀏覽器畫面（JSP）
 
 除了上面的 REST API，這個範例也加了一個可以直接用瀏覽器操作的 JSP 畫面，
-共用同一個 `CustomerRepository`：
+共用同一個 `CustomerService`（底層是 `CustomerRepository`）：
 
 - <http://localhost:8080/web/customers>：客戶列表，可以刪除
 - <http://localhost:8080/web/customers/new>：新增客戶表單

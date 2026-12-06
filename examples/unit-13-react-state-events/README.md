@@ -10,6 +10,17 @@
 - 列表渲染與正確使用 `key`（用 `todo.id` 而不是陣列 index）
 - 新增／刪除／切換完成狀態都是「建立新陣列」而不是直接改動原本的 `todos`
 
+## 專案結構
+
+```
+src/
+├── main.jsx                  進入點，把 <App /> 掛到 #root
+├── App.jsx                   持有待辦清單的 state 與事件處理
+├── index.css                 全域樣式
+└── components/
+    └── TodoItem.jsx          單一待辦項目，透過 props 接收資料與事件
+```
+
 ## 怎麼執行
 
 ```bash

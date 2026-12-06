@@ -62,6 +62,7 @@
    ```
 12. **從 `unit-03b-lombok` 開始，範例裡的 Entity／DTO／POJO 都要用 Lombok 註解撰寫**（`@Getter`/`@Setter`/`@NoArgsConstructor`/`@AllArgsConstructor`，DTO／純 POJO 可視需要加 `@Builder`／`@Data`），不要再手寫樣板的 getter/setter/建構子。JPA Entity 避免直接用 `@Data`——它一併產生的 `equals()`/`hashCode()`/`toString()` 在關聯延遲載入（lazy loading）下容易誤判或意外觸發查詢，改用 `@Getter`+`@Setter`+`@NoArgsConstructor`+`@AllArgsConstructor` 組合。目前已套用：`unit-04-layering-jpa`（`Product`）、`unit-05-thymeleaf/exp-book-lab`（`Book`）、`unit-06-restful-api`（`Member`）、`unit-06b-swagger`（`Task`）、`unit-07-db-access`（`Customer`）、`unit-08-transaction`（`Account`）、`unit-10-spring-batch`（`MemberRecord`）。`unit-01`～`unit-03` 因早於 unit-03b，不在此規則範圍內（可自由練習改寫，非強制）。
 13. **每個 Spring Boot 範例只用 `application.properties`**（含 `application-mysql.properties`／`application-oracle.properties` 等 profile 檔），**不要再附 `application.yml`**。本課程原本每個範例同時維護 `.yml` 與 `.properties` 兩份（Spring Boot 同一位置同時讀到兩種格式時 `.properties` 會蓋過 `.yml` 的同名設定），但兩份檔案各自獨立、沒有單一事實來源，容易長期不同步，所以後來把 `.yml` 全部拿掉，只留下實際生效的 `.properties`。YAML／Properties 的語法對照教材仍保留在 `docs/appendix/yaml-vs-properties/README.md`，純作參考用。前置參考專案（`legacy-jsp-servlet-crud`、`legacy-spring-mvc-crud`）不是 Spring Boot 專案，從一開始就沒有 `application.yml`，不適用這條規則。
+14. **每個有 Web 畫面／端點的 Spring Boot 範例，啟動完成後要在 terminal 印出入口頁面連結**：在 `config/` 套件下放一個 `StartupLinkPrinter`（`@Component`，實作 `ApplicationListener<WebServerInitializedEvent>`），用事件取得內嵌 Tomcat 實際的連接埠，印出 `http://localhost:<port><入口路徑>`（有 springdoc 的範例多印一行 Swagger UI），學員在 VS Code／終端機直接點擊即可開啟。純 console 範例（`unit-01-spring-intro`、`unit-10-spring-batch`）沒有 Web，不需要。兩個前置參考專案（`legacy-jsp-servlet-crud`、`legacy-spring-mvc-crud`）本來就在 `Main.java` 啟動後自行印出連結；React 範例由 Vite（`npm run dev`／`npm run preview`）自己印出 Local 網址，不用另外處理。
 
 ## 新增範例時的檢查清單（Maven／Spring Boot 範例）
 
@@ -73,6 +74,7 @@
 - [ ] 每個類別、每個方法都有 Javadoc；Entity／DTO 的每個欄位都有一行註解說明
 - [ ] 若有 Entity／DTO／POJO，從 unit-03b 之後的範例要用 Lombok 註解撰寫，不手寫樣板 getter/setter/建構子
 - [ ] 只有 `application.properties`（含 profile 檔），沒有 `application.yml`
+- [ ] 有 Web 端點的範例有 `StartupLinkPrinter`，啟動後會在 terminal 印出入口頁面連結
 - [ ] 已加進 `.github/workflows/examples-smoke-test.yml` 的 Maven matrix 清單（`maven-examples` job），讓 CI 自動跑 `mvn compile` + 啟動 smoke test
 
 ## React 範例建置規則（unit-11～18）
