@@ -26,6 +26,13 @@ Bean Validation（`@NotBlank`/`@Email`）、以及用 `@RestControllerAdvice`
    curl -i http://localhost:8080/api/members/999
    ```
 
+## API 文件（Swagger）
+
+`MemberController` 已經加上完整的 Swagger 註解，啟動後打開
+<http://localhost:8080/swagger-ui.html> 可以看到 `Member` 這組 API 的
+完整說明，並直接在網頁上測試每一支端點。這是 unit-06b-swagger 的練習
+案例，詳見 `docs/unit-06b-swagger/notes.md`。
+
 ## 瀏覽器畫面（JSP）
 
 除了上面的 REST API，這個範例也加了一個可以直接用瀏覽器操作的 JSP 畫面，

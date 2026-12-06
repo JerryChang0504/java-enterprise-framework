@@ -32,3 +32,9 @@
 ## 常見問題
 
 - 同一類別內部方法互相呼叫時，AOP 不會生效，這是 Proxy 機制的限制，設計時要特別留意
+
+## 範例對應
+
+`examples/unit-09-aop` 的 `ReportController` 依 unit-06b 的規則加上了
+`springdoc-openapi`，可開 `/swagger-ui.html` 查看 `Report` 這組 API 的
+文件並測試。

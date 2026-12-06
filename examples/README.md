@@ -22,6 +22,7 @@
 7. **不要把多個單元的程式碼混在同一個 Maven 專案裡**——每堂課獨立一個可執行專案，學員可以單獨 clone/複製其中一個資料夾出去用，不會抓到不相干的依賴。
 8. 有資料表的範例在 `src/main/resources/sql/{h2,mysql,oracle}/` 底下備有三種資料庫的 DDL/DML，預設跑 H2，`mysql`/`oracle` Spring profile 可切換。
 9. `unit-03-springmvc`（含 `exp-login-lab`）、`unit-04-layering-jpa`、`unit-06-restful-api`、`unit-07-db-access`、`unit-08-transaction` 這幾個範例除了 REST API，也各自提供一個 **JSP 前端畫面**（`war` packaging + JSP／JSTL），讓學員可以直接用瀏覽器操作，而不是只能呼叫 API。這幾個專案必須用 `mvn spring-boot:run` 或在 VS Code 直接執行主程式查看，**不能**用打包後的可執行 jar/war 直接跑——JSP 在可執行 jar/war 中無法運作，這是 Spring Boot 的已知限制。
+10. 如果這個範例有對外的 REST API（`@RestController`），**從 unit-06b-swagger 之後的範例都要加上 `springdoc-openapi-starter-webmvc-ui`** 並補上基本 Swagger 註解（至少 `@Tag` + 每個端點的 `@Operation`），讓範例啟動後都能直接開 `/swagger-ui.html` 查看與測試 API；純 JSP 畫面用的 `@Controller`（回傳 HTML，非 JSON）不需要加這些註解。目前已套用：`unit-06-restful-api`（完整示範，含 DTO 的 `@Schema`）、`unit-07-db-access`、`unit-08-transaction`、`unit-09-aop`。`unit-04-layering-jpa` 因早於 unit-06b，不在此規則範圍內。
 
 ## 新增範例時的檢查清單（Maven／Spring Boot 範例）
 
@@ -29,6 +30,7 @@
 - [ ] 有一個可以直接執行的 `@SpringBootApplication` 進入點
 - [ ] `README.md` 有寫「怎麼執行」
 - [ ] 沒有引用到 `examples/` 以外的程式碼
+- [ ] 若有對外 REST API，從 unit-06b 之後的範例要加上 `springdoc-openapi-starter-webmvc-ui` 並補上基本 Swagger 註解
 
 ## React 範例建置規則（unit-11～18）
 

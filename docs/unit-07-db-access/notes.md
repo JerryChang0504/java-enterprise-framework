@@ -27,4 +27,5 @@
 
 `examples/unit-07-db-access` 除了原本的 REST API（`/customers`），也加了
 一組瀏覽器可直接操作的 JSP 畫面（`/web/customers`），共用同一個以
-JdbcTemplate 手寫 SQL 實作的 `CustomerRepository`。
+JdbcTemplate 手寫 SQL 實作的 `CustomerRepository`。REST API 也依
+unit-06b 的規則加上了 `springdoc-openapi`，可開 `/swagger-ui.html` 查看。

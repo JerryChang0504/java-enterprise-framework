@@ -16,6 +16,11 @@
    `[AOP] 呼叫後...花費 3xxms` 兩行，印證 Aspect 確實包住了
    `ReportService.generate()` 的執行
 
+## API 文件（Swagger）
+
+打開 <http://localhost:8080/swagger-ui.html> 可以看到 `Report` 這組
+API 的說明並直接測試（對照 `docs/unit-06b-swagger/notes.md`）。
+
 ## 對應講義
 
 [docs/unit-09-aop/notes.md](../../docs/unit-09-aop/notes.md)

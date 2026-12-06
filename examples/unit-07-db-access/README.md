@@ -20,6 +20,11 @@ Data JPA 自動產生 SQL 的寫法，體會兩種存取方式的差異。
    curl -X POST "http://localhost:8080/customers?name=林小美&phone=0933-333-333"
    ```
 
+## API 文件（Swagger）
+
+打開 <http://localhost:8080/swagger-ui.html> 可以看到 `Customer` 這組
+API 的說明並直接測試（對照 `docs/unit-06b-swagger/notes.md`）。
+
 ## 瀏覽器畫面（JSP）
 
 除了上面的 REST API，這個範例也加了一個可以直接用瀏覽器操作的 JSP 畫面，
