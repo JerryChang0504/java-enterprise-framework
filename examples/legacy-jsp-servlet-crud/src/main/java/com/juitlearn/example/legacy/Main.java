@@ -66,6 +66,11 @@ public final class Main {
         // （也就是 Maven／IDE 已經幫我們準備好的 H2、JSTL 等相依套件），
         // 不然 Tomcat 預設只會去 WEB-INF/lib 找，而我們沒有把 jar 複製到那裡。
         ((StandardContext) context).setDelegate(true);
+        // 明確指定「父 class loader」就是載入 Main 的那一個：
+        // 用 mvn exec:java 啟動時，Tomcat／H2／JSTL 的 jar 都在 Maven 建立的 class loader 裡，
+        // 而不是 JVM 預設的 system class loader；不指定的話 webapp 會找不到 Tomcat 自己的類別
+        // （例如解析 web.xml 時的 ServletDef），整個 webapp 啟動失敗，所有網址都回 404。
+        context.setParentClassLoader(Main.class.getClassLoader());
 
         tomcat.start();
         System.out.println("legacy-jsp-servlet-crud 啟動完成：http://localhost:" + PORT + "/products");
