@@ -68,6 +68,17 @@
       <version>2.2.224</version>
     </dependency>
 
+    <!--
+      MySQL 驅動：只在把 JdbcUtil 的 db.type 旗標切成 mysql 時才會用到，
+      預設仍連 H2，不需要安裝 MySQL。runtime 範圍＝編譯時不依賴它、執行時才載入。
+    -->
+    <dependency>
+      <groupId>com.mysql</groupId>
+      <artifactId>mysql-connector-j</artifactId>
+      <version>8.4.0</version>
+      <scope>runtime</scope>
+    </dependency>
+
     <!-- Lombok：本課程從 unit-03b-lombok 起的慣例，這裡提前套用在 Product 這個「使用物件」上 -->
     <dependency>
       <groupId>org.projectlombok</groupId>

@@ -1,9 +1,9 @@
 package com.juitlearn.example.legacy.dao;
 
 import com.juitlearn.example.legacy.model.Product;
+import com.juitlearn.example.legacy.util.JdbcUtil;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -19,25 +19,6 @@ import java.util.List;
  */
 public class ProductDao {
 
-    /** H2 in-memory 資料庫連線字串；DB_CLOSE_DELAY=-1 讓資料庫在 JVM 存活期間都不會被關閉。 */
-    private static final String JDBC_URL = "jdbc:h2:mem:legacydb;DB_CLOSE_DELAY=-1";
-
-    /** H2 預設帳號。 */
-    private static final String JDBC_USER = "sa";
-
-    /** H2 預設密碼（空字串）。 */
-    private static final String JDBC_PASSWORD = "";
-
-    /**
-     * 開啟一個新的資料庫連線。
-     *
-     * @return 新建立的 JDBC 連線，使用完畢須由呼叫端自行關閉（配合 try-with-resources）
-     * @throws SQLException 連線失敗時拋出
-     */
-    private Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(JDBC_URL, JDBC_USER, JDBC_PASSWORD);
-    }
-
     /**
      * 查詢所有商品，依 id 排序。
      *
@@ -47,7 +28,7 @@ public class ProductDao {
     public List<Product> findAll() throws SQLException {
         String sql = "SELECT id, name, price FROM product ORDER BY id";
         List<Product> result = new ArrayList<>();
-        try (Connection conn = getConnection();
+        try (Connection conn = JdbcUtil.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
@@ -66,7 +47,7 @@ public class ProductDao {
      */
     public Product findById(Long id) throws SQLException {
         String sql = "SELECT id, name, price FROM product WHERE id = ?";
-        try (Connection conn = getConnection();
+        try (Connection conn = JdbcUtil.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setLong(1, id);
             try (ResultSet rs = ps.executeQuery()) {
@@ -83,7 +64,7 @@ public class ProductDao {
      */
     public void insert(Product product) throws SQLException {
         String sql = "INSERT INTO product (name, price) VALUES (?, ?)";
-        try (Connection conn = getConnection();
+        try (Connection conn = JdbcUtil.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, product.getName());
             ps.setDouble(2, product.getPrice());
@@ -99,7 +80,7 @@ public class ProductDao {
      */
     public void update(Product product) throws SQLException {
         String sql = "UPDATE product SET name = ?, price = ? WHERE id = ?";
-        try (Connection conn = getConnection();
+        try (Connection conn = JdbcUtil.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, product.getName());
             ps.setDouble(2, product.getPrice());
@@ -116,7 +97,7 @@ public class ProductDao {
      */
     public void deleteById(Long id) throws SQLException {
         String sql = "DELETE FROM product WHERE id = ?";
-        try (Connection conn = getConnection();
+        try (Connection conn = JdbcUtil.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setLong(1, id);
             ps.executeUpdate();

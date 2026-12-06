@@ -1,5 +1,7 @@
 package com.juitlearn.example.legacy;
 
+import com.juitlearn.example.legacy.util.JdbcUtil;
+
 import org.apache.catalina.Context;
 import org.apache.catalina.WebResourceRoot;
 import org.apache.catalina.core.StandardContext;
@@ -11,7 +13,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.Connection;
-import java.sql.DriverManager;
+import java.sql.ResultSet;
 import java.sql.Statement;
 
 /**
@@ -78,16 +80,36 @@ public final class Main {
     }
 
     /**
-     * 用最原始的 JDBC 連線，依序執行 H2 的建表（schema.sql）與測試資料
-     * （data.sql）腳本，讓應用程式一啟動就有資料可以看。
+     * 用最原始的 JDBC 連線，依序執行建表（schema.sql）與測試資料（data.sql）腳本，
+     * 讓應用程式一啟動就有資料可以看。腳本資料夾（H2 或 MySQL）由 {@link JdbcUtil} 的旗標決定。
+     *
+     * <p>MySQL 的資料在重啟後仍會保留，所以測試資料只在 {@code product} 資料表是空的時候才灌，
+     * 避免每次啟動都重複新增。H2 是 in-memory，啟動時一定是空的，行為與原本相同。</p>
      *
      * @throws Exception 連線或執行 SQL 腳本失敗時拋出
      */
     private static void initDatabase() throws Exception {
-        String url = "jdbc:h2:mem:legacydb;DB_CLOSE_DELAY=-1";
-        try (Connection conn = DriverManager.getConnection(url, "sa", "")) {
-            runScript(conn, Paths.get("src/main/resources/sql/h2/schema.sql"));
-            runScript(conn, Paths.get("src/main/resources/sql/h2/data.sql"));
+        Path scriptDir = Paths.get(JdbcUtil.getScriptDir());
+        try (Connection conn = JdbcUtil.getConnection()) {
+            runScript(conn, scriptDir.resolve("schema.sql"));
+            if (isProductTableEmpty(conn)) {
+                runScript(conn, scriptDir.resolve("data.sql"));
+            }
+        }
+    }
+
+    /**
+     * 檢查 {@code product} 資料表是否沒有任何資料。
+     *
+     * @param conn 資料庫連線
+     * @return 沒有任何商品時回傳 {@code true}
+     * @throws Exception 查詢失敗時拋出
+     */
+    private static boolean isProductTableEmpty(Connection conn) throws Exception {
+        try (Statement statement = conn.createStatement();
+             ResultSet rs = statement.executeQuery("SELECT COUNT(*) FROM product")) {
+            rs.next();
+            return rs.getLong(1) == 0;
         }
     }
 
