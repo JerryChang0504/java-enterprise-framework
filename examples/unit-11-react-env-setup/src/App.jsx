@@ -1,8 +1,12 @@
 import { useState } from 'react';
 
-// 這是 Vite 預設模板的最小示範：
-// 目的只是確認「環境裝好了、npm run dev 跑得起來」，
-// 內容刻意保持簡單，重點是練習從 0 建立一個 Vite + React 專案。
+/**
+ * 根元件：Vite 預設模板的最小示範。
+ * 目的只是確認「環境裝好了、npm run dev 跑得起來」，
+ * 內容刻意保持簡單，重點是練習從 0 建立一個 Vite + React 專案。
+ * 內部用 useState 管理一個簡單的點擊次數計數器，驗證元件能正常重新渲染。
+ * @returns {JSX.Element} 顯示歡迎訊息與點擊計數器的畫面
+ */
 function App() {
   const [count, setCount] = useState(0);
 

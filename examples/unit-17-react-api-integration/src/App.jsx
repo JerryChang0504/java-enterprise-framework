@@ -2,6 +2,11 @@ import { useMembers } from './hooks/useMembers.js';
 import MemberForm from './components/MemberForm.jsx';
 import MemberList from './components/MemberList.jsx';
 
+/**
+ * 根元件：示範前端串接真實後端 RESTful API。
+ * 透過 useMembers() 取得會員清單狀態與新增／刪除方法，組合 MemberForm 與 MemberList。
+ * @returns {JSX.Element} 會員管理頁面
+ */
 function App() {
   const { members, loading, error, addMember, deleteMember } = useMembers();
 

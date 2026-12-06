@@ -1,12 +1,22 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-// 簡易登入頁：這裡沒有真正的後端驗證，只是把帳號存進 localStorage
-// 模擬「登入成功」，搭配 RequireAuth 做路由保護的練習。
+/**
+ * 簡易登入頁面元件。
+ * 這裡沒有真正的後端驗證，只是把帳號存進 localStorage 模擬「登入成功」，
+ * 搭配 RequireAuth 做路由保護的練習。
+ * @returns {JSX.Element} 包含帳號輸入框與登入按鈕的表單頁面
+ */
 function LoginPage() {
+  /** username 是受控輸入框目前輸入的帳號文字。 */
   const [username, setUsername] = useState('');
   const navigate = useNavigate();
 
+  /**
+   * 處理登入表單送出：將帳號寫入 localStorage 模擬登入成功，並導回首頁。
+   * @param {React.FormEvent<HTMLFormElement>} e - 表單送出事件
+   * @returns {void}
+   */
   function handleSubmit(e) {
     e.preventDefault();
     if (!username.trim()) return;

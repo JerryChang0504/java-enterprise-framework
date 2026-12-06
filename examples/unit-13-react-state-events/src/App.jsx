@@ -1,17 +1,31 @@
 import { useState } from 'react';
 import TodoItem from './components/TodoItem.jsx';
 
+/** 用來產生待辦事項唯一 id 的流水號計數器（模組層級變數，重新整理頁面會重置）。 */
 let nextId = 1;
 
+/**
+ * 根元件：Todo List 範例。
+ * 示範 useState 管理陣列狀態、受控表單輸入，以及新增／切換完成／刪除三種事件處理。
+ * @returns {JSX.Element} 包含輸入表單與待辦清單的畫面
+ */
 function App() {
-  // todos 是這個應用程式最核心的 State：一個物件陣列
+  /**
+   * todos 是這個應用程式最核心的 State：一個待辦事項物件陣列。
+   * 每個待辦事項物件的形狀為 {id: number, text: string, completed: boolean}。
+   */
   const [todos, setTodos] = useState([
     { id: nextId++, text: '學習 useState', completed: true },
     { id: nextId++, text: '學習受控表單', completed: false },
   ]);
-  // text 是受控輸入框目前的值
+  /** text 是受控輸入框目前的值。 */
   const [text, setText] = useState('');
 
+  /**
+   * 處理新增待辦事項的表單送出事件。
+   * @param {React.FormEvent<HTMLFormElement>} e - 表單送出事件
+   * @returns {void}
+   */
   function handleAdd(e) {
     e.preventDefault(); // 表單送出預設會整頁重新整理，這裡要阻止
     const trimmed = text.trim();
@@ -21,6 +35,11 @@ function App() {
     setText('');
   }
 
+  /**
+   * 切換指定待辦事項的完成狀態。
+   * @param {number} id - 要切換的待辦事項 id
+   * @returns {void}
+   */
   function handleToggle(id) {
     setTodos(
       todos.map((todo) =>
@@ -29,6 +48,11 @@ function App() {
     );
   }
 
+  /**
+   * 刪除指定的待辦事項。
+   * @param {number} id - 要刪除的待辦事項 id
+   * @returns {void}
+   */
   function handleDelete(id) {
     setTodos(todos.filter((todo) => todo.id !== id));
   }

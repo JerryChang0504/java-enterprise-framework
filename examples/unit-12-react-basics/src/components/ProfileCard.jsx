@@ -1,6 +1,14 @@
-// ProfileCard 透過 Props 接收資料，而不是把姓名、頭銜寫死在元件內部，
-// 這樣同一個元件就可以重複用來顯示不同的人。
-// 解構寫法 function ProfileCard({ name, title, bio, skills }) 比 props.name 更易讀。
+/**
+ * 個人簡介卡片元件。
+ * 透過 Props 接收資料，而不是把姓名、頭銜寫死在元件內部，
+ * 這樣同一個元件就可以重複用來顯示不同的人。
+ * @param {Object} props
+ * @param {string} props.name - 顯示的姓名
+ * @param {string} props.title - 顯示的職稱／頭銜
+ * @param {string} props.bio - 一段自我介紹文字
+ * @param {string[]} props.skills - 技能清單，會以項目符號列表渲染
+ * @returns {JSX.Element} 包含姓名、頭銜、簡介與技能列表的卡片
+ */
 function ProfileCard({ name, title, bio, skills }) {
   return (
     <section

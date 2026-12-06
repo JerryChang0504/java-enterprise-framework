@@ -1,8 +1,12 @@
 import { useTheme } from '../context/ThemeContext.jsx';
 import UserBadge from './UserBadge.jsx';
 
-// Toolbar 本身不需要知道 theme 是怎麼算出來的，只要呼叫 useTheme() 就能拿到，
-// 不需要父層一路把 theme props 傳下來（這就是 Context 解決的「prop drilling」問題）。
+/**
+ * 工具列元件。
+ * 本身不需要知道 theme 是怎麼算出來的，只要呼叫 useTheme() 就能拿到，
+ * 不需要父層一路把 theme props 傳下來（這就是 Context 解決的「prop drilling」問題）。
+ * @returns {JSX.Element} 顯示使用者徽章與主題切換按鈕的工具列
+ */
 function Toolbar() {
   const { theme, toggleTheme } = useTheme();
 

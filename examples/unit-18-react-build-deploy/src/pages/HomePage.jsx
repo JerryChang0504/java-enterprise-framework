@@ -1,9 +1,12 @@
 import { useMembers } from '../hooks/useMembers.js';
 import StatusBanner from '../components/StatusBanner.jsx';
 
-// pages/ 放的是「對應一個畫面／路由」的頁面元件，
-// 內部會組合 components/ 的零件、呼叫 hooks/ 的邏輯，
-// 這一層只負責「排版組裝」，實際邏輯都下放到 hooks 與 services。
+/**
+ * 首頁頁面元件。
+ * pages/ 放的是「對應一個畫面／路由」的頁面元件，內部會組合 components/ 的零件、
+ * 呼叫 hooks/ 的邏輯，這一層只負責「排版組裝」，實際邏輯都下放到 hooks 與 services。
+ * @returns {JSX.Element} 顯示會員清單（含載入中／錯誤狀態）的首頁
+ */
 function HomePage() {
   const { members, loading, error } = useMembers();
 

@@ -7,6 +7,9 @@ import { useEffect, useState } from 'react';
  * 相依陣列只放 [url]：url 改變時才重新打一次 API。
  * 清除函式（return 的那個函式）避免元件已經卸載、或 url 已經換了之後，
  * 還用「過期」的那次請求結果去呼叫 setData/setError，造成 React 的警告或錯誤畫面。
+ *
+ * @param {string} url - 要呼叫的 API 路徑
+ * @returns {{data: any, loading: boolean, error: Error|null}} 目前的請求資料、是否載入中、錯誤物件
  */
 export function useFetch(url) {
   const [data, setData] = useState(null);
