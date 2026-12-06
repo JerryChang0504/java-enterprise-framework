@@ -31,4 +31,4 @@
 
 ## 對應講義
 
-[docs/unit-06b-swagger/notes.md](../../docs/unit-06b-swagger/notes.md)
+[docs/unit-06b-swagger/README.md](../../docs/unit-06b-swagger/README.md)

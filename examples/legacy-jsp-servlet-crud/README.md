@@ -281,7 +281,7 @@ JSP 放在 `src/main/webapp/WEB-INF/views/` 底下，而不是 `webapp/` 根目�
 
 ## 對應講義
 
-`docs/legacy-jsp-servlet-crud/notes.md`
+`docs/legacy-jsp-servlet-crud/README.md`
 
 ## 接下來
 

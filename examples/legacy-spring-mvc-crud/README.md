@@ -14,7 +14,7 @@
 | 6 | 核心概念 | XML 設定怎麼對應到 Spring Boot 的自動配置 |
 | 7 | 畫面與靜態資源 | JSP／CSS 放哪裡、為什麼 |
 | 8 | 延伸：改接 MySQL | 切換資料庫的步驟 |
-| 9 | 對應講義、接下來 | 連結到 notes.md 與下一步 |
+| 9 | 對應講義、接下來 | 連結到 README.md 與下一步 |
 
 ## 這個範例示範什麼
 
@@ -197,7 +197,7 @@ sequenceDiagram
 
 ### Bean Profile 切換資料庫
 
-`applicationContext.xml` 用兩個 `<beans profile="...">` 區塊分別定義 H2／MySQL 的 `dataSource`，`Main.java` 啟動時把 `-Ddb.type=mysql` 轉成 `spring.profiles.active=mysql`，兩邊共用同一個旗標——這是 Spring Framework 本身（不需要 Boot）就有的 Profile 機制，Spring Boot 的 `application-{profile}.yml` 是同一套機制的延伸用法。
+`applicationContext.xml` 用兩個 `<beans profile="...">` 區塊分別定義 H2／MySQL 的 `dataSource`，`Main.java` 啟動時把 `-Ddb.type=mysql` 轉成 `spring.profiles.active=mysql`，兩邊共用同一個旗標——這是 Spring Framework 本身（不需要 Boot）就有的 Profile 機制，Spring Boot 的 `application-{profile}.properties` 是同一套機制的延伸用法。
 
 ### 為什麼還需要 Service 層
 
@@ -219,7 +219,7 @@ JSP 放在 `WEB-INF/views` 下（瀏覽器不能直接用 URL 存取，必須透
 
 ## 對應講義
 
-延伸閱讀與課堂練習建議，請見 [`docs/legacy-spring-mvc-crud/notes.md`](../../docs/legacy-spring-mvc-crud/notes.md)。
+延伸閱讀與課堂練習建議，請見 [`docs/legacy-spring-mvc-crud/README.md`](../../docs/legacy-spring-mvc-crud/README.md)。
 
 ## 接下來
 

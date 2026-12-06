@@ -25,4 +25,4 @@ npm run dev
 
 ## 對應講義
 
-`docs/unit-14-react-hooks/notes.md`
+`docs/unit-14-react-hooks/README.md`

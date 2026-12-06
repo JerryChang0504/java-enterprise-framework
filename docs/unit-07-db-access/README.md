@@ -30,4 +30,4 @@
 JdbcTemplate 手寫 SQL 實作的 `CustomerRepository`。REST API 也依
 unit-06b 的規則加上了 `springdoc-openapi`，可開 `/swagger-ui.html` 查看。
 
-`Customer` 已改用 Lombok（`@Getter` + `@NoArgsConstructor`/`@AllArgsConstructor`）撰寫，詳見 `docs/unit-03b-lombok/notes.md`。
+`Customer` 已改用 Lombok（`@Getter` + `@NoArgsConstructor`/`@AllArgsConstructor`）撰寫，詳見 `docs/unit-03b-lombok/README.md`。

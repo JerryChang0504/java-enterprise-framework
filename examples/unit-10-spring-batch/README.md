@@ -23,4 +23,4 @@ Job，不需要額外呼叫任何 API。
 
 ## 對應講義
 
-[docs/unit-10-spring-batch/notes.md](../../docs/unit-10-spring-batch/notes.md)
+[docs/unit-10-spring-batch/README.md](../../docs/unit-10-spring-batch/README.md)

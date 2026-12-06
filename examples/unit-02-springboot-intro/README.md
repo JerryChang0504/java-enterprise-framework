@@ -17,4 +17,4 @@
 
 ## 對應講義
 
-[docs/unit-02-springboot-intro/notes.md](../../docs/unit-02-springboot-intro/notes.md)
+[docs/unit-02-springboot-intro/README.md](../../docs/unit-02-springboot-intro/README.md)

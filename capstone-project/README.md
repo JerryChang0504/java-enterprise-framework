@@ -15,4 +15,4 @@
 
 ## 技術棧備註
 
-延續 `examples/` 的規則（見 `docs/unit-06b-swagger/notes.md`），`capstone-backend` 從建立起就應該加入 `springdoc-openapi-starter-webmvc-ui`，讓期末專案的 API 也能直接提供 Swagger UI 文件，不要等到後期才補。
+延續 `examples/` 的規則（見 `docs/unit-06b-swagger/README.md`），`capstone-backend` 從建立起就應該加入 `springdoc-openapi-starter-webmvc-ui`，讓期末專案的 API 也能直接提供 Swagger UI 文件，不要等到後期才補。

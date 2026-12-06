@@ -40,4 +40,4 @@
 REST API 也依 unit-06b 的規則加上了 `springdoc-openapi`，可開
 `/swagger-ui.html` 查看。
 
-`Account` Entity 已改用 Lombok（`@Getter` 類別層級 + `balance` 欄位層級 `@Setter`）撰寫，詳見 `docs/unit-03b-lombok/notes.md`。
+`Account` Entity 已改用 Lombok（`@Getter` 類別層級 + `balance` 欄位層級 `@Setter`）撰寫，詳見 `docs/unit-03b-lombok/README.md`。

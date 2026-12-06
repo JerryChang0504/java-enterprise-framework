@@ -39,7 +39,7 @@ java-enterprise-framework/
 | 前後端整合實作 | capstone | 需求確認、API 規格設計、前後端串接開發、部署與 Demo | 15 小時（5 堂） |
 | **總計** | — | — | **96 小時（32 堂）** |
 
-各單元對應的講義原始連結，請見 `docs/` 下各 `unit-NN/notes.md`。
+各單元對應的講義原始連結，請見 `docs/` 下各 `unit-NN/README.md`。
 
 ### 前置參考專案（不計入時數）
 
@@ -69,7 +69,7 @@ java-enterprise-framework/
 - 安裝 MySQL
 - 安裝 Oracle
 - Java 工具語法
-- application.yml 與 application.properties 對照
+- YAML 與 Properties 設定檔語法對照（範例現已只用 `.properties`，此文件純作語法參考）
 
 ## 補充教材（docs/supplementary/）
 
@@ -91,4 +91,4 @@ java-enterprise-framework/
 - JDK 17+（Spring Boot 3.x / Spring 6 要求）
 - Maven 或 Gradle
 - Node.js 20 LTS（供 unit-11 ~ 18 React 範例與期末前端專案使用，套件管理工具用 npm，建置工具用 Vite）
-- IDE：**VS Code**（開發示範主力，含 Extension Pack for Java、Spring Boot Extension Pack、Lombok Annotations Support、原生 React/JS 支援）；另備 **Spring Tool Suite (STS)** 供 Eclipse 相容性示範，細節見 `docs/unit-00-env-setup/notes.md`
+- IDE：**VS Code**（開發示範主力，含 Extension Pack for Java、Spring Boot Extension Pack、Lombok Annotations Support、原生 React/JS 支援）；另備 **Spring Tool Suite (STS)** 供 Eclipse 相容性示範，細節見 `docs/unit-00-env-setup/README.md`

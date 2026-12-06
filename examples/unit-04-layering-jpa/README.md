@@ -43,7 +43,7 @@ jar/war 後用 `java -jar` 執行——JSP 在可執行 jar/war 中無法運作�
 2. 分別用 `src/main/resources/sql/mysql/` 或 `sql/oracle/` 下的
    `schema.sql`、`data.sql` 建表、灌測試資料（或讓 Spring Boot 啟動時
    自動執行，見下）
-3. 視自己的帳密調整 `application-mysql.yml` / `application-oracle.yml`
+3. 視自己的帳密調整 `application-mysql.properties` / `application-oracle.properties`
 4. 用對應 profile 啟動：
    ```bash
    mvn spring-boot:run -Dspring-boot.run.profiles=mysql
@@ -54,4 +54,4 @@ jar/war 後用 `java -jar` 執行——JSP 在可執行 jar/war 中無法運作�
 
 ## 對應講義
 
-[docs/unit-04-layering-jpa/notes.md](../../docs/unit-04-layering-jpa/notes.md)
+[docs/unit-04-layering-jpa/README.md](../../docs/unit-04-layering-jpa/README.md)

@@ -20,4 +20,4 @@ npm run dev
 
 ## 對應講義
 
-`docs/unit-16-react-context/notes.md`
+`docs/unit-16-react-context/README.md`

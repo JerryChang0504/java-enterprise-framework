@@ -105,7 +105,7 @@ public final class Main {
      * （容器要等 Tomcat 載入 web.xml 的 ContextLoaderListener 才會啟動）。連線參數
      * 因此需要跟 applicationContext.xml 裡對應 profile 的 {@code dataSource} 設定
      * 手動保持一致；這正是「沒有 Spring Boot 自動初始化資料庫」所需付出的代價，
-     * 也是 notes.md 會特別點出的限制。</p>
+     * 也是 README.md 會特別點出的限制。</p>
      *
      * @param dbType 資料庫類型（{@code "h2"} 或 {@code "mysql"}）
      * @throws Exception 連線或執行 SQL 腳本失敗時拋出

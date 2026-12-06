@@ -31,4 +31,4 @@ com.juitlearn.example.unit01
 
 ## 對應講義
 
-[docs/unit-01-spring-intro/notes.md](../../docs/unit-01-spring-intro/notes.md)
+[docs/unit-01-spring-intro/README.md](../../docs/unit-01-spring-intro/README.md)

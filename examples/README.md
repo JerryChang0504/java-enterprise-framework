@@ -21,13 +21,13 @@
    ├─ src/main/java/com/juitlearn/example/unitNN/
    │  └─ UnitNNApplication.java     # @SpringBootApplication 進入點
    ├─ src/main/resources/
-   │  └─ application.yml
+   │  └─ application.properties
    └─ README.md                      # 這個範例在示範什麼、怎麼執行
    ```
 2. **版本基準統一**：JDK 17、Spring Boot 3.5.x（`spring-boot-starter-parent`）、Maven 3.6.3+。所有範例的 `pom.xml` 都從同一套版本基準出發，不同範例只差在加的 starter 依賴不同。
 3. **套件命名**：`com.juitlearn.example.<unitNN>`，與 `capstone-backend` 用的 `com.juitlearn.capstone` 區分開來，避免學員搞混「這是範例」還是「這是期末專案」。
 4. **用 VS Code 開啟即可執行**：裝好 Extension Pack for Java 後，開啟任一 `unit-NN-xxx/` 資料夾，VS Code 會自動偵測 `pom.xml` 並在 `UnitNNApplication.java` 上方顯示 `Run` / `Debug` 按鈕；或在終端機下 `mvn spring-boot:run` 也可以。
-5. **每個範例的 README.md** 固定包含「這個範例示範什麼」「怎麼執行」「對應講義」三段，`對應講義` 連回 `docs/unit-NN-xxx/notes.md`。
+5. **每個範例的 README.md** 固定包含「這個範例示範什麼」「怎麼執行」「對應講義」三段，`對應講義` 連回 `docs/unit-NN-xxx/README.md`。
 6. **資料庫型範例預設用 H2（in-memory）**，不要求學員先裝 MySQL/Oracle 才能跑範例；需要串接真實資料庫的教學另外在 `docs/appendix/` 說明。
 7. **不要把多個單元的程式碼混在同一個 Maven 專案裡**——每堂課獨立一個可執行專案，學員可以單獨 clone/複製其中一個資料夾出去用，不會抓到不相干的依賴。
 8. 有資料表的範例在 `src/main/resources/sql/{h2,mysql,oracle}/` 底下備有三種資料庫的 DDL/DML，預設跑 H2，`mysql`/`oracle` Spring profile 可切換。
@@ -61,7 +61,7 @@
    public Optional<Member> findByEmail(String email) { ... }
    ```
 12. **從 `unit-03b-lombok` 開始，範例裡的 Entity／DTO／POJO 都要用 Lombok 註解撰寫**（`@Getter`/`@Setter`/`@NoArgsConstructor`/`@AllArgsConstructor`，DTO／純 POJO 可視需要加 `@Builder`／`@Data`），不要再手寫樣板的 getter/setter/建構子。JPA Entity 避免直接用 `@Data`——它一併產生的 `equals()`/`hashCode()`/`toString()` 在關聯延遲載入（lazy loading）下容易誤判或意外觸發查詢，改用 `@Getter`+`@Setter`+`@NoArgsConstructor`+`@AllArgsConstructor` 組合。目前已套用：`unit-04-layering-jpa`（`Product`）、`unit-05-thymeleaf/exp-book-lab`（`Book`）、`unit-06-restful-api`（`Member`）、`unit-06b-swagger`（`Task`）、`unit-07-db-access`（`Customer`）、`unit-08-transaction`（`Account`）、`unit-10-spring-batch`（`MemberRecord`）。`unit-01`～`unit-03` 因早於 unit-03b，不在此規則範圍內（可自由練習改寫，非強制）。
-13. **每個 Spring Boot 範例的 `application.yml` 都要有對應的 `application.properties`**（含 `application-mysql.yml`→`application-mysql.properties`、`application-oracle.yml`→`application-oracle.properties` 等 profile 檔），兩邊設定值要完全對等。Spring Boot 同一位置同時讀到兩種格式時，**`.properties` 蓋過 `.yml` 的同名設定**，所以 `.properties` 才是實際生效的檔案，`.yml` 保留下來是格式教學對照用，不是被忽略的廢棄檔。完整對照表與維護注意事項見 `docs/appendix/yaml-vs-properties/notes.md`。前置參考專案（`legacy-jsp-servlet-crud`、`legacy-spring-mvc-crud`）不是 Spring Boot 專案，沒有 `application.yml`，不適用這條規則。
+13. **每個 Spring Boot 範例只用 `application.properties`**（含 `application-mysql.properties`／`application-oracle.properties` 等 profile 檔），**不要再附 `application.yml`**。本課程原本每個範例同時維護 `.yml` 與 `.properties` 兩份（Spring Boot 同一位置同時讀到兩種格式時 `.properties` 會蓋過 `.yml` 的同名設定），但兩份檔案各自獨立、沒有單一事實來源，容易長期不同步，所以後來把 `.yml` 全部拿掉，只留下實際生效的 `.properties`。YAML／Properties 的語法對照教材仍保留在 `docs/appendix/yaml-vs-properties/README.md`，純作參考用。前置參考專案（`legacy-jsp-servlet-crud`、`legacy-spring-mvc-crud`）不是 Spring Boot 專案，從一開始就沒有 `application.yml`，不適用這條規則。
 
 ## 新增範例時的檢查清單（Maven／Spring Boot 範例）
 
@@ -72,7 +72,7 @@
 - [ ] 若有對外 REST API，從 unit-06b 之後的範例要加上 `springdoc-openapi-starter-webmvc-ui` 並補上基本 Swagger 註解
 - [ ] 每個類別、每個方法都有 Javadoc；Entity／DTO 的每個欄位都有一行註解說明
 - [ ] 若有 Entity／DTO／POJO，從 unit-03b 之後的範例要用 Lombok 註解撰寫，不手寫樣板 getter/setter/建構子
-- [ ] `application.yml`（含 profile 檔）都有對應的 `application.properties`，兩邊設定值一致
+- [ ] 只有 `application.properties`（含 profile 檔），沒有 `application.yml`
 - [ ] 已加進 `.github/workflows/examples-smoke-test.yml` 的 Maven matrix 清單（`maven-examples` job），讓 CI 自動跑 `mvn compile` + 啟動 smoke test
 
 ## React 範例建置規則（unit-11～18）

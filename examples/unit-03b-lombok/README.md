@@ -26,4 +26,4 @@
 
 ## 對應講義
 
-`docs/unit-03b-lombok/notes.md`
+`docs/unit-03b-lombok/README.md`

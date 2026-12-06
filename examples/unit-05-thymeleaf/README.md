@@ -16,4 +16,4 @@ CRUD），不是本專案的一部分，請分開開啟執行。
 
 ## 對應講義
 
-[docs/unit-05-thymeleaf/notes.md](../../docs/unit-05-thymeleaf/notes.md)
+[docs/unit-05-thymeleaf/README.md](../../docs/unit-05-thymeleaf/README.md)

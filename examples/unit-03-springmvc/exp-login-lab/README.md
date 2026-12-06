@@ -25,4 +25,4 @@ MySQL 等內容，這裡先聚焦在登入／登出這條最核心的流程，�
 
 ## 對應講義
 
-[docs/unit-03-springmvc/notes.md](../../../docs/unit-03-springmvc/notes.md)
+[docs/unit-03-springmvc/README.md](../../../docs/unit-03-springmvc/README.md)

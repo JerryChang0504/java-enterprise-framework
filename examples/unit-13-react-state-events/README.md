@@ -21,4 +21,4 @@ npm run dev
 
 ## 對應講義
 
-`docs/unit-13-react-state-events/notes.md`
+`docs/unit-13-react-state-events/README.md`

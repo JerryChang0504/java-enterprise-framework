@@ -33,5 +33,5 @@
 
 ## 延伸閱讀
 
-- `docs/unit-03-springmvc/notes.md`——Spring MVC 的 `@Controller`、路由解析方式
+- `docs/unit-03-springmvc/README.md`——Spring MVC 的 `@Controller`、路由解析方式
 - `examples/unit-04-layering-jpa`——同一個 Product CRUD 的 Spring MVC + Spring Data JPA 版本

@@ -19,8 +19,8 @@
 ## API 文件（Swagger）
 
 打開 <http://localhost:8080/swagger-ui.html> 可以看到 `Report` 這組
-API 的說明並直接測試（對照 `docs/unit-06b-swagger/notes.md`）。
+API 的說明並直接測試（對照 `docs/unit-06b-swagger/README.md`）。
 
 ## 對應講義
 
-[docs/unit-09-aop/notes.md](../../docs/unit-09-aop/notes.md)
+[docs/unit-09-aop/README.md](../../docs/unit-09-aop/README.md)

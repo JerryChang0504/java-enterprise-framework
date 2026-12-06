@@ -27,4 +27,4 @@
 `ProductService`，可以對照「同一份商業邏輯，Controller 回傳 JSON 或回傳
 畫面都行」這個分層設計的重點。
 
-`Product` Entity 已改用 Lombok（`@Getter` + `@NoArgsConstructor`）撰寫，詳見 `docs/unit-03b-lombok/notes.md`。
+`Product` Entity 已改用 Lombok（`@Getter` + `@NoArgsConstructor`）撰寫，詳見 `docs/unit-03b-lombok/README.md`。

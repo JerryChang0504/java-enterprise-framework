@@ -40,4 +40,4 @@ npm run build
 
 ## 對應講義
 
-`docs/unit-18-react-build-deploy/notes.md`
+`docs/unit-18-react-build-deploy/README.md`

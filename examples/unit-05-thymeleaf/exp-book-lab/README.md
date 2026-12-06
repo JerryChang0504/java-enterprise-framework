@@ -29,7 +29,7 @@ CRUD 核心邏輯，方便對照講義學習。
 1. 依 `docs/appendix/mysql-install` 或 `docs/appendix/oracle-install` 把資料庫裝好
 2. 分別用 `src/main/resources/sql/mysql/` 或 `sql/oracle/` 下的
    `schema.sql`、`data.sql` 建表、灌測試資料
-3. 視自己的帳密調整 `application-mysql.yml` / `application-oracle.yml`
+3. 視自己的帳密調整 `application-mysql.properties` / `application-oracle.properties`
 4. 用對應 profile 啟動：
    ```bash
    mvn spring-boot:run -Dspring-boot.run.profiles=mysql
@@ -40,4 +40,4 @@ CRUD 核心邏輯，方便對照講義學習。
 
 ## 對應講義
 
-[docs/unit-05-thymeleaf/notes.md](../../../docs/unit-05-thymeleaf/notes.md)
+[docs/unit-05-thymeleaf/README.md](../../../docs/unit-05-thymeleaf/README.md)

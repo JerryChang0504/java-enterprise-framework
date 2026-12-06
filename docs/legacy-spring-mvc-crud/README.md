@@ -31,7 +31,7 @@
 1. 先重新看一次 `legacy-jsp-servlet-crud` 的 `ProductDao`，請學員指出「如果用 JdbcTemplate 改寫，可以省掉哪幾行」。
 2. 對照 `legacy-spring-mvc-crud` 的 `ProductDao`，確認學員的猜測。
 3. 請學員在 `ProductService` 新增一個簡單的驗證規則（例如價格不可為負數），體會「商業邏輯該放在 Service，不是 Controller 或 Dao」。
-4. 對照 `applicationContext.xml` 的兩個 `<beans profile="...">` 區塊，請學員手動切換 `db.type` 啟動一次 MySQL（若環境允許），觀察 Bean Profile 跟後面 Spring Boot 的 `application-mysql.yml` 有什麼異同。
+4. 對照 `applicationContext.xml` 的兩個 `<beans profile="...">` 區塊，請學員手動切換 `db.type` 啟動一次 MySQL（若環境允許），觀察 Bean Profile 跟後面 Spring Boot 的 `application-mysql.properties` 有什麼異同。
 5. 最後銜接到 `unit-04-layering-jpa`：請學員先猜「如果換成 Spring Boot，`web.xml`、`dispatcher-servlet.xml`、`Main.java` 裡手動組裝內嵌 Tomcat 的那段還需要嗎？」，再實際打開 `unit-04-layering-jpa` 驗證答案。
 
 ## 延伸閱讀
@@ -39,4 +39,4 @@
 - [Spring Framework 官方文件 — Container Overview](https://docs.spring.io/spring-framework/reference/core/beans/basics.html)
 - [Spring Framework 官方文件 — Environment and Profiles](https://docs.spring.io/spring-framework/reference/core/beans/environment.html)
 - [Spring Framework 官方文件 — Data Access with JdbcTemplate](https://docs.spring.io/spring-framework/reference/data-access/jdbc/core.html)
-- 回頭對照：[`docs/legacy-jsp-servlet-crud/notes.md`](../legacy-jsp-servlet-crud/notes.md)
+- 回頭對照：[`docs/legacy-jsp-servlet-crud/README.md`](../legacy-jsp-servlet-crud/README.md)

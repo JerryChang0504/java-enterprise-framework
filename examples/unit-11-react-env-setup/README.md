@@ -32,4 +32,4 @@ npm run preview
 
 ## 對應講義
 
-`docs/unit-11-react-env-setup/notes.md`
+`docs/unit-11-react-env-setup/README.md`

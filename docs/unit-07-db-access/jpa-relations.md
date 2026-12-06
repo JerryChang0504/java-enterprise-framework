@@ -21,4 +21,4 @@
 
 ## 常見問題
 
-- 與 `docs/supplementary/jpa-relations/notes.md` 同源，本篇聚焦在 unit-07 資料存取技術的脈絡下介紹
+- 與 `docs/supplementary/jpa-relations/README.md` 同源，本篇聚焦在 unit-07 資料存取技術的脈絡下介紹

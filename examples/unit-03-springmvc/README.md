@@ -23,4 +23,4 @@ Maven 專案，請另外開啟、另外執行。
 
 ## 對應講義
 
-[docs/unit-03-springmvc/notes.md](../../docs/unit-03-springmvc/notes.md)
+[docs/unit-03-springmvc/README.md](../../docs/unit-03-springmvc/README.md)

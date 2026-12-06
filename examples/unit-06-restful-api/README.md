@@ -31,7 +31,7 @@ Bean Validation（`@NotBlank`/`@Email`）、以及用 `@RestControllerAdvice`
 `MemberController` 已經加上完整的 Swagger 註解，啟動後打開
 <http://localhost:8080/swagger-ui.html> 可以看到 `Member` 這組 API 的
 完整說明，並直接在網頁上測試每一支端點。這是 unit-06b-swagger 的練習
-案例，詳見 `docs/unit-06b-swagger/notes.md`。
+案例，詳見 `docs/unit-06b-swagger/README.md`。
 
 ## 瀏覽器畫面（JSP）
 
@@ -57,7 +57,7 @@ jar/war 後用 `java -jar` 執行——JSP 在可執行 jar/war 中無法運作�
 1. 依 `docs/appendix/mysql-install` 或 `docs/appendix/oracle-install` 把資料庫裝好
 2. 分別用 `src/main/resources/sql/mysql/` 或 `sql/oracle/` 下的
    `schema.sql`、`data.sql` 建表、灌測試資料
-3. 視自己的帳密調整 `application-mysql.yml` / `application-oracle.yml`
+3. 視自己的帳密調整 `application-mysql.properties` / `application-oracle.properties`
 4. 用對應 profile 啟動：
    ```bash
    mvn spring-boot:run -Dspring-boot.run.profiles=mysql
@@ -68,4 +68,4 @@ jar/war 後用 `java -jar` 執行——JSP 在可執行 jar/war 中無法運作�
 
 ## 對應講義
 
-[docs/unit-06-restful-api/notes.md](../../docs/unit-06-restful-api/notes.md)
+[docs/unit-06-restful-api/README.md](../../docs/unit-06-restful-api/README.md)

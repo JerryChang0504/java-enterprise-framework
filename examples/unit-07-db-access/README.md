@@ -23,7 +23,7 @@ Data JPA 自動產生 SQL 的寫法，體會兩種存取方式的差異。
 ## API 文件（Swagger）
 
 打開 <http://localhost:8080/swagger-ui.html> 可以看到 `Customer` 這組
-API 的說明並直接測試（對照 `docs/unit-06b-swagger/notes.md`）。
+API 的說明並直接測試（對照 `docs/unit-06b-swagger/README.md`）。
 
 ## 瀏覽器畫面（JSP）
 
@@ -48,7 +48,7 @@ jar/war 後用 `java -jar` 執行——JSP 在可執行 jar/war 中無法運作�
 若要改接 MySQL 或 Oracle：
 
 1. 依 `docs/appendix/mysql-install` 或 `docs/appendix/oracle-install` 把資料庫裝好
-2. 視自己的帳密調整 `application-mysql.yml` / `application-oracle.yml`
+2. 視自己的帳密調整 `application-mysql.properties` / `application-oracle.properties`
 3. 用對應 profile 啟動：
    ```bash
    mvn spring-boot:run -Dspring-boot.run.profiles=mysql
@@ -59,4 +59,4 @@ jar/war 後用 `java -jar` 執行——JSP 在可執行 jar/war 中無法運作�
 
 ## 對應講義
 
-[docs/unit-07-db-access/notes.md](../../docs/unit-07-db-access/notes.md)
+[docs/unit-07-db-access/README.md](../../docs/unit-07-db-access/README.md)
