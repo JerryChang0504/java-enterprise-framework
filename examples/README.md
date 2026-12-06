@@ -22,9 +22,37 @@
 7. **不要把多個單元的程式碼混在同一個 Maven 專案裡**——每堂課獨立一個可執行專案，學員可以單獨 clone/複製其中一個資料夾出去用，不會抓到不相干的依賴。
 8. 有資料表的範例在 `src/main/resources/sql/{h2,mysql,oracle}/` 底下備有三種資料庫的 DDL/DML，預設跑 H2，`mysql`/`oracle` Spring profile 可切換。
 
-## 新增範例時的檢查清單
+## 新增範例時的檢查清單（Maven／Spring Boot 範例）
 
 - [ ] `pom.xml` 可以單獨被識別為一個 Maven 專案（`groupId`/`artifactId`/`version` 都有填）
 - [ ] 有一個可以直接執行的 `@SpringBootApplication` 進入點
 - [ ] `README.md` 有寫「怎麼執行」
 - [ ] 沒有引用到 `examples/` 以外的程式碼
+
+## React 範例建置規則（unit-11～18）
+
+本資料夾下 `unit-11-react-env-setup/` 到 `unit-18-react-build-deploy/` 是 React 前端課程的範例，規則與上面的 Maven 範例平行、精神一致：**每個範例都是一個獨立、可直接 clone 下來執行的 Vite + React 專案**，不依賴其他資料夾。
+
+1. **版本基準統一**：Node.js 20 LTS、套件管理工具用 npm、建置工具用 Vite，React 18（函式型元件 + Hooks，不使用 Class Component）。
+2. **每個範例都是一個完整的 Vite 專案**，至少包含：
+   ```text
+   unit-NN-xxx/
+   ├─ package.json       # scripts: dev / build / preview
+   ├─ vite.config.js
+   ├─ index.html
+   ├─ src/
+   │  ├─ main.jsx
+   │  └─ App.jsx
+   └─ README.md           # 這個範例在示範什麼、怎麼執行、對應講義
+   ```
+3. **安裝與執行**：`npm install && npm run dev`（開發伺服器，預設 `http://localhost:5173`）；需要打包驗證時用 `npm run build && npm run preview`。
+4. **套件命名**：資料夾／`package.json` 的 `name` 統一用 `unit-NN-<slug>`（例如 `unit-13-react-state-events`），與 Maven 範例的 `com.juitlearn.example.<unitNN>` 命名精神一致，方便對照。
+5. **不要把多個單元的程式碼混在同一個 Vite 專案裡**——每堂課獨立一個可執行專案，沒有 `node_modules` 以外的共用程式碼，學員可以單獨複製其中一個資料夾出去用。
+6. 需要串接本課程後端 API 的範例（`unit-17-react-api-integration`）用 `.env` / `import.meta.env.VITE_API_BASE_URL` 管理後端網址，不寫死在程式碼中；對應的後端範例已開放 CORS（見 `unit-06-restful-api` 的 `WebConfig`）。
+
+### 新增範例時的檢查清單（React 範例）
+
+- [ ] `package.json` 的 `name` 與資料夾名稱一致，`dev`/`build`/`preview` 腳本齊全
+- [ ] 有一個可以直接 `npm run dev` 看到畫面的進入點
+- [ ] `README.md` 有寫「怎麼執行」
+- [ ] 沒有引用到 `examples/` 以外的程式碼或共用 `node_modules`

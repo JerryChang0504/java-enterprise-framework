@@ -1,0 +1,15 @@
+body {
+  margin: 0;
+  background-color: #fafafa;
+  color: #2d3436;
+}
+
+input,
+button {
+  font-size: 1rem;
+  padding: 0.4rem 0.6rem;
+}
+
+button {
+  cursor: pointer;
+}
