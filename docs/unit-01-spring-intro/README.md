@@ -17,10 +17,11 @@
 - 註解 `@Controller`、`@Service`、`@Repository` 是 `@Component` 的特化版本，用來標示元件角色
 - 依賴注入三種方式：建構子注入（必要依賴首選）、Setter 注入（可選依賴）、欄位注入（最簡潔但不利單元測試）
 - **`@Autowired` 什麼時候可以省略、什麼時候一定要寫**：
-  - 可以省略：類別「只有唯一一個建構子」時，Spring 4.3 起會自動把這個建構子當成注入點，不需要額外標註 `@Autowired`（這是 Spring Framework 本身的行為，跟是不是 Spring Boot 專案無關）。本課程從 `unit-01-spring-intro` 開始，所有服務類別都只寫一個建構子，所以都沒有 `@Autowired`
+  - 可以省略：類別「只有唯一一個建構子」時，Spring 4.3 起會自動把這個建構子當成注入點，不需要額外標註 `@Autowired`（這是 Spring Framework 本身的行為，跟是不是 Spring Boot 專案無關）。本課程從 `unit-01-spring-intro` 開始，所有服務類別都只寫一個建構子，所以都沒有 `@Autowired`——**這條規則看的是「建構子的數量」，不是「依賴的數量」**：一個建構子裡同時注入兩、三個 Service，只要還是唯一一個建構子，一樣可以省略
   - 一定要寫：
     1. 類別裡寫了「兩個以上建構子」，Spring 不知道該用哪一個做注入時，必須在想要注入的那個建構子上加 `@Autowired` 明確指定
     2. 用「欄位注入」（直接在欄位上標註）或「Setter 注入」時，一定要加 `@Autowired`——這兩種注入方式沒有「唯一建構子自動偵測」這種特例可以省略
+  - 這三種「一定要寫」的情境各自的程式碼範例，見 [`examples/unit-01-spring-intro/README.md`](../../examples/unit-01-spring-intro/README.md)「為什麼 `GreetingService` 的建構子上沒有 `@Autowired`」一節
   - 省略不等於「比較隨便」：建構子注入＋`private final` 欄位是目前業界主流寫法，比欄位注入更利於寫單元測試（可以直接 `new` 物件塞假物件進去），也能在編譯期就強制依賴一定要被設定，不必等執行期才發現漏注入
   - 傳統／較舊的 Spring 專案風格裡，即使只有一個建構子，有些團隊仍習慣明確寫上 `@Autowired`（純粹風格選擇，不是語法要求）；本課程 `legacy-spring-mvc-crud` 範例刻意保留這個寫法，對照 Spring Boot 範例的省略寫法
 - 多個候選 Bean 時可用 `@Primary` 指定預設、`@Qualifier` 依名稱選擇、`@Resource` 依名稱注入
