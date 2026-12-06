@@ -16,17 +16,35 @@ import java.util.List;
 @RestController
 public class ProductController {
 
+    /** 商品的業務邏輯層，由容器注入。 */
     private final ProductService productService;
 
+    /**
+     * 建構子注入：{@link ProductService} 由 Spring 容器建立並傳入。
+     *
+     * @param productService 商品的業務邏輯層
+     */
     public ProductController(ProductService productService) {
         this.productService = productService;
     }
 
+    /**
+     * 查詢所有商品（JSON）。
+     *
+     * @return 商品清單
+     */
     @GetMapping("/products")
     List<Product> list() {
         return productService.listAll();
     }
 
+    /**
+     * 新增一筆商品（JSON）。
+     *
+     * @param name  商品名稱
+     * @param price 商品價格
+     * @return 新增後的商品
+     */
     @PostMapping("/products")
     Product create(@RequestParam String name, @RequestParam Double price) {
         return productService.create(name, price);

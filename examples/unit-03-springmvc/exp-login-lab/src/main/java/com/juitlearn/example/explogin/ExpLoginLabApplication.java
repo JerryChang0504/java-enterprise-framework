@@ -8,6 +8,11 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  */
 @SpringBootApplication
 public class ExpLoginLabApplication {
+    /**
+     * 應用程式進入點，啟動內嵌 Tomcat 與 Spring Boot 容器。
+     *
+     * @param args 命令列參數
+     */
     public static void main(String[] args) {
         SpringApplication.run(ExpLoginLabApplication.class, args);
     }

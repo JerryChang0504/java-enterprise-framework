@@ -8,6 +8,13 @@ import org.springframework.stereotype.Service;
 @Service
 public class LoginService {
 
+    /**
+     * 檢查帳號密碼是否正確（示範用，寫死比對值）。
+     *
+     * @param username 使用者輸入的帳號
+     * @param password 使用者輸入的密碼
+     * @return 帳密都正確時回傳 true，否則回傳 false
+     */
     public boolean checkLogin(String username, String password) {
         return "aaa".equals(username) && "111".equals(password);
     }
