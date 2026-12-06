@@ -285,4 +285,4 @@ JSP 放在 `src/main/webapp/WEB-INF/views/` 底下，而不是 `webapp/` 根目�
 
 ## 接下來
 
-這個專案就是「以前」。接下來上課會直接拿 [`examples/unit-04-layering-jpa`](../unit-04-layering-jpa) 做同樣的 Product CRUD，但改用 Spring MVC + Spring Data JPA——可以現場對照：少寫了哪些程式碼（連線管理、SQL、路由設定）、哪些事框架自動幫你做掉了。
+這個專案就是「以前」。接下來上課會先看 [`examples/legacy-spring-mvc-crud`](../legacy-spring-mvc-crud)，一樣是這個 `Product` CRUD，但換成 classic Spring Framework（IoC 容器、`@Controller`、`JdbcTemplate`）——不過還沒有 Spring Boot，容器組裝、內嵌伺服器啟動仍然是手動的，可以先看「Spring 框架本身解決了什麼」。之後再進到 [`examples/unit-04-layering-jpa`](../unit-04-layering-jpa)，改用 Spring Boot + Spring Data JPA 寫同一個 CRUD——這時候可以現場對照：少寫了哪些程式碼（連線管理、SQL、路由設定、容器組裝、伺服器啟動），哪些事框架（或 Spring Boot）自動幫你做掉了。

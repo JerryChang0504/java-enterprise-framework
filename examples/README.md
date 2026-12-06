@@ -4,7 +4,13 @@
 
 ### 前置參考專案（非課程單元）
 
-`legacy-jsp-servlet-crud/` 是給從 J2EE 背景過來的學員的**前置暖身對照**，不是編號的課程單元，**不計入 96 小時的時數表**。它刻意是本資料夾下**唯一一個不使用 Spring Boot** 的範例——純 Servlet + JSP + 手寫 JDBC（`web.xml` 宣告式路由、內嵌 Tomcat 啟動），用跟 `unit-04-layering-jpa` 完全相同的 `Product` domain，目的是讓學員先看到「以前怎麼寫」，之後進到 Spring MVC 時才有東西可以對照。因此下面大部分規則（Spring Boot 版本基準、`com.juitlearn.example.<unitNN>` 套件命名等）**不適用**於這個資料夾，這是刻意的例外，不是遺漏。
+給從 J2EE 背景過來的學員準備了**兩個前置暖身對照專案**，都不是編號的課程單元，**不計入 96 小時的時數表**，用的都是跟 `unit-04-layering-jpa` 完全相同的 `Product` domain，組成一個三階段的教學階梯：
+
+1. **`legacy-jsp-servlet-crud/`**：純 Servlet + JSP + 手寫 JDBC（`web.xml` 宣告式路由、內嵌 Tomcat 啟動），完全沒有 Spring。
+2. **`legacy-spring-mvc-crud/`**：classic Spring Framework（IoC 容器、DI、`@Controller`、`JdbcTemplate`、XML 設定），**但不使用 Spring Boot**——容器組裝、內嵌伺服器啟動、資料庫初始化都還是手動的。
+3. **`unit-04-layering-jpa`**：Spring Boot + Spring Data JPA，容器與內嵌伺服器都被自動配置掉。
+
+這三個專案刻意讓學員能依序對照：「完全手寫」→「Spring 框架解決了 DI／MVC／JdbcTemplate，但容器組裝與伺服器啟動還是手動」→「Spring Boot 連容器組裝、伺服器啟動、資料庫初始化都自動化」。因此下面大部分規則（Spring Boot 版本基準、`com.juitlearn.example.<unitNN>` 套件命名等）**不適用**於這兩個前置專案的資料夾，這是刻意的例外，不是遺漏。
 
 ## 固定規則
 

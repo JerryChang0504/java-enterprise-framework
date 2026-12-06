@@ -1,0 +1,143 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <!--
+    這個專案故意不繼承 spring-boot-starter-parent，也不使用 @SpringBootApplication：
+    目的是示範「有 Spring 框架、但沒有 Spring Boot」的中間狀態——
+    Spring 的 IoC 容器、DI、MVC、JdbcTemplate 都在，但容器要自己用 XML 組裝，
+    內嵌伺服器、自動配置、schema.sql 自動執行都要自己手動處理。
+    每個依賴（包含 Spring 本身）都要自己寫版本號，沒有 Spring Boot 的父 POM 幫忙管理。
+  -->
+  <groupId>com.juitlearn.example</groupId>
+  <artifactId>legacy-spring-mvc-crud</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <packaging>jar</packaging>
+  <name>legacy-spring-mvc-crud</name>
+  <description>前置參考專案：classic Spring Framework（XML 設定、非 Spring Boot）的 Product CRUD，銜接 legacy-jsp-servlet-crud（純 Servlet）與 unit-04-layering-jpa（Spring Boot + Spring Data JPA）之間的教學階梯</description>
+
+  <properties>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!--
+      Spring Framework 版本：6.2.11（2025 年內發布的真實版本，Spring Boot 3.5.x
+      這條線所管理的 Spring Framework 大版本系列是 6.2.x；這裡獨立手動指定版本號，
+      刻意不透過任何 Spring Boot BOM，呼應本專案「沒有 Spring Boot」的定位）。
+    -->
+    <spring.version>6.2.11</spring.version>
+    <!-- 對齊 legacy-jsp-servlet-crud／本課程其他範例透過 Spring Boot 3.5.16 間接使用的 Tomcat 10.1.x 版本線 -->
+    <tomcat.version>10.1.31</tomcat.version>
+  </properties>
+
+  <dependencies>
+    <!-- Spring MVC：@Controller、@RequestMapping、DispatcherServlet 等 Web 層 API -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-webmvc</artifactId>
+      <version>${spring.version}</version>
+    </dependency>
+
+    <!-- Spring JDBC：JdbcTemplate、RowMapper，取代手寫 JDBC 的樣板程式碼 -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-jdbc</artifactId>
+      <version>${spring.version}</version>
+    </dependency>
+
+    <!--
+      Spring Context：IoC 容器本體（ApplicationContext）、@Component/@Service/@Repository
+      掃描、Environment／Profile 支援。spring-webmvc 雖然會遞移帶進來，
+      這裡刻意明列出來，讓學員清楚看到「Spring 框架」實際上是哪幾個 jar 組成的，
+      不像 Spring Boot 只看到一個 starter。
+    -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-context</artifactId>
+      <version>${spring.version}</version>
+    </dependency>
+
+    <!-- Servlet API：只在編譯期需要，執行期由 tomcat-embed-core 內附的實作提供 -->
+    <dependency>
+      <groupId>jakarta.servlet</groupId>
+      <artifactId>jakarta.servlet-api</artifactId>
+      <version>6.0.0</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- 內嵌 Tomcat：跟 legacy-jsp-servlet-crud 一樣，不需要另外安裝、設定外部 Tomcat -->
+    <dependency>
+      <groupId>org.apache.tomcat.embed</groupId>
+      <artifactId>tomcat-embed-core</artifactId>
+      <version>${tomcat.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.tomcat.embed</groupId>
+      <artifactId>tomcat-embed-jasper</artifactId>
+      <version>${tomcat.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.tomcat.embed</groupId>
+      <artifactId>tomcat-embed-el</artifactId>
+      <version>${tomcat.version}</version>
+    </dependency>
+
+    <!-- JSTL（與其他範例使用同一組座標） -->
+    <dependency>
+      <groupId>jakarta.servlet.jsp.jstl</groupId>
+      <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+      <version>3.0.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.glassfish.web</groupId>
+      <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+      <version>3.0.1</version>
+    </dependency>
+
+    <!-- H2：預設用 in-memory 資料庫，不用先裝資料庫 -->
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <version>2.2.224</version>
+    </dependency>
+
+    <!-- MySQL 驅動：只有在切成 mysql 設定檔（Spring Profile）時才會用到，預設仍連 H2 -->
+    <dependency>
+      <groupId>com.mysql</groupId>
+      <artifactId>mysql-connector-j</artifactId>
+      <version>8.4.0</version>
+      <scope>runtime</scope>
+    </dependency>
+
+    <!-- Lombok：延續本課程從 unit-03b-lombok 起的慣例 -->
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <version>1.18.34</version>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <release>17</release>
+        </configuration>
+      </plugin>
+      <!-- 用 exec:java 直接啟動 Main，不用另外打包／部署到外部 Tomcat -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.2.0</version>
+        <configuration>
+          <mainClass>com.juitlearn.example.legacyspring.Main</mainClass>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

@@ -39,6 +39,15 @@ java-enterprise-framework/
 
 各單元對應的講義原始連結，請見 `docs/` 下各 `unit-NN/notes.md`。
 
+### 前置參考專案（不計入時數）
+
+給 J2EE 背景學員的暖身對照，在正式進入 unit-03 SpringMVC 之前先看：
+
+1. [`examples/legacy-jsp-servlet-crud`](examples/legacy-jsp-servlet-crud)：純 Servlet + JSP + 手寫 JDBC，完全沒有 Spring。
+2. [`examples/legacy-spring-mvc-crud`](examples/legacy-spring-mvc-crud)：classic Spring Framework（IoC／DI／`@Controller`／`JdbcTemplate`），但不使用 Spring Boot。
+
+兩者接續到 `unit-04-layering-jpa`（Spring Boot + Spring Data JPA），組成「手寫 → Spring 框架 → Spring Boot」的三階段教學階梯，細節見 [`examples/README.md`](examples/README.md)。
+
 ### 本課程的幾個貫穿規則
 
 - **從 unit-03b 開始**：所有範例的 Entity／DTO／POJO 都改用 **Lombok**（`@Getter`/`@Setter`/`@NoArgsConstructor`/`@AllArgsConstructor`，視需要加 `@Builder`/`@Data`）撰寫，不再手寫樣板 getter/setter/建構子。

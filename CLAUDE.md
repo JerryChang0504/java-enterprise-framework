@@ -18,6 +18,7 @@ Run from inside a single example directory (never from the repo root):
 - Spring Boot examples (`unit-01` … `unit-10`): `mvn spring-boot:run`; tests/compile via `mvn test` / `mvn compile`. Single test: `mvn test -Dtest=ClassName#method`.
 - React examples (`unit-11` … `unit-18`): `npm install && npm run dev` (http://localhost:5173); verify build with `npm run build && npm run preview`.
 - `legacy-jsp-servlet-crud` (not Spring Boot, no `spring-boot:run`): `mvn compile exec:java` (embedded Tomcat on 8080, H2 in-memory).
+- `legacy-spring-mvc-crud` (classic Spring Framework, XML-configured, not Spring Boot, no `spring-boot:run`): `mvn compile exec:java` (embedded Tomcat on 8080, H2 in-memory; `-Ddb.type=mysql` switches both the raw JDBC init and the active Spring profile).
 
 ## Before every commit (mandatory)
 
@@ -27,7 +28,7 @@ Do not run `git commit` until this check is done. Report the result to the user 
 2. **Decide whether the architecture changed**: new/removed/renamed classes, packages, files or folders; changed responsibilities between layers; new dependencies; changed startup/config/DB-switching behavior; changed run commands, ports or URLs.
 3. **Update every document the change affects**, in the same commit as the code:
    - the example's `README.md` (what it demonstrates, architecture/structure, how to run, flow diagrams, config tables);
-   - the matching `docs/<unit>/notes.md` (for `legacy-jsp-servlet-crud`: `docs/legacy-jsp-servlet-crud/notes.md`);
+   - the matching `docs/<unit>/notes.md` (for `legacy-jsp-servlet-crud`: `docs/legacy-jsp-servlet-crud/notes.md`; for `legacy-spring-mvc-crud`: `docs/legacy-spring-mvc-crud/notes.md`);
    - the root `README.md` curriculum table and this `CLAUDE.md` when an example is added/renamed or a rule/command changes.
    Search the docs for the old class, file or command names so no stale statement is left behind.
 4. **Keep the docs in teaching order**: README and notes are read top to bottom by students, so arrange sections in the order a learner needs them — goal → overall architecture → how to run → flow → core concepts → extensions → next steps — and place new content where it fits that order, not simply appended at the end. Readability for learning comes before brevity.
@@ -41,5 +42,5 @@ Do not run `git commit` until this check is done. Report the result to the user 
 - **Databases**: H2 in-memory by default; DDL/DML in `src/main/resources/sql/{h2,mysql,oracle}/`, switched with `mysql`/`oracle` Spring profiles.
 - **Progressive rules by unit**: from `unit-03b` on, Entities/DTOs/POJOs use Lombok (JPA entities: `@Getter/@Setter/@NoArgsConstructor/@AllArgsConstructor`, never `@Data`); from `unit-06b` on, any `@RestController` example needs `springdoc-openapi-starter-webmvc-ui` plus `@Tag`/`@Operation` (JSP-only `@Controller`s exempt). Earlier units are exempt.
 - **Comment rule (mandatory)**: every class, every method (including private) has Javadoc (`@param`/`@return` as needed), every Entity/DTO field has a one-line comment; React components/hooks/utilities need JSDoc.
-- **Exception**: `legacy-jsp-servlet-crud` is deliberately Spring-free (Servlet + JSP + hand-written JDBC, embedded Tomcat) and uses the same `Product` domain as `unit-04-layering-jpa` for side-by-side comparison; the Spring Boot rules above don't apply to it and it isn't counted in the 96 hours.
+- **Exception**: `legacy-jsp-servlet-crud` (deliberately Spring-free: Servlet + JSP + hand-written JDBC, embedded Tomcat) and `legacy-spring-mvc-crud` (classic Spring Framework — IoC/DI, `@Controller`, `JdbcTemplate`, XML config — but deliberately not Spring Boot: container wiring, embedded-server bootstrap and DB init are still manual in `Main.java`) both use the same `Product` domain as `unit-04-layering-jpa`, forming a "raw Servlet → classic Spring → Spring Boot" progression; the Spring Boot rules above don't apply to either and neither is counted in the 96 hours.
 - Each example needs its own `README.md` with three sections: what it demonstrates, how to run, and the matching `docs/unit-NN/notes.md`. Adding/renaming an example usually also means updating the root `README.md` curriculum table and the matching docs.

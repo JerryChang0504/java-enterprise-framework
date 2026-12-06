@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+           https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+  <display-name>legacy-spring-mvc-crud</display-name>
+
+  <!--
+    根容器（applicationContext.xml）要載入哪個檔案，由這個 context-param 告訴
+    ContextLoaderListener；contextConfigLocation 不寫的話，Spring 預設會找
+    /WEB-INF/applicationContext.xml，這裡放在 classpath 下，所以要明寫。
+  -->
+  <context-param>
+    <param-name>contextConfigLocation</param-name>
+    <param-value>classpath:applicationContext.xml</param-value>
+  </context-param>
+
+  <!--
+    ContextLoaderListener：web.xml 裡宣告式地啟動「根容器」，
+    這是 Spring（還沒有 Boot）年代標準的根容器啟動方式——
+    Spring Boot 把這一步也自動化掉了，變成 @SpringBootApplication 一行就夠。
+  -->
+  <listener>
+    <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+  </listener>
+
+  <!--
+    DispatcherServlet：Spring MVC 的前端控制器（Front Controller），
+    所有請求先進這裡，再依 @RequestMapping 分派給對應的 @Controller 方法——
+    跟 legacy-jsp-servlet-crud 用一支 ProductServlet 自己手動 if/else 判斷 action
+    參數不同，這裡的路由是宣告式的，由 Spring 自己比對 URL。
+  -->
+  <servlet>
+    <servlet-name>dispatcher</servlet-name>
+    <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+    <init-param>
+      <param-name>contextConfigLocation</param-name>
+      <param-value>/WEB-INF/dispatcher-servlet.xml</param-value>
+    </init-param>
+    <load-on-startup>1</load-on-startup>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>dispatcher</servlet-name>
+    <url-pattern>/</url-pattern>
+  </servlet-mapping>
+
+</web-app>

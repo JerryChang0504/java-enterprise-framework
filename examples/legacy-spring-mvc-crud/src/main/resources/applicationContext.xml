@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  根容器（root ApplicationContext）：由 web.xml 的 ContextLoaderListener 載入，
+  負責組裝「跟 Web 層無關」的共用元件——DataSource、JdbcTemplate、Service、Dao。
+  傳統 Spring Web 應用程式一向把設定切成「根容器」與「Web 容器」兩份，
+  根容器的 Bean（Service/Dao/DataSource）會在所有 Web 容器之間共用；
+  Spring Boot 把這兩份合而為一，是本課程後面才會看到的簡化。
+-->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+         http://www.springframework.org/schema/beans
+         http://www.springframework.org/schema/beans/spring-beans.xsd
+         http://www.springframework.org/schema/context
+         http://www.springframework.org/schema/context/spring-context.xsd">
+
+  <!--
+    讓 Spring 自動掃描 Service／Dao 層的 @Service／@Repository 註解並註冊成 Bean，
+    不用每個類別都手寫一個 <bean> 標籤——這是 XML 設定與註解設定混用的常見寫法：
+    用 XML 搭骨架（容器本身怎麼組起來），用註解寫細節（哪些類別是 Bean、怎麼注入）。
+  -->
+  <context:component-scan
+      base-package="com.juitlearn.example.legacyspring.service, com.juitlearn.example.legacyspring.dao"/>
+
+  <!--
+    資料來源（DataSource）用 Spring 的 Bean Profile 機制依 db.type 系統屬性切換
+    （Main.java 啟動時會把 db.type 轉成 spring.profiles.active）。
+    兩個 profile 都定義同一個 id="dataSource"，哪個 profile 生效，哪個定義就會被實際建立；
+    下面 jdbcTemplate 的 ref="dataSource" 永遠指向「目前生效的那一個」，不用跟著改。
+  -->
+  <beans profile="default,h2">
+    <!--
+      H2 in-memory：DriverManagerDataSource 是 Spring 最陽春的 DataSource 實作，
+      每次要用連線就直接開一條新的（沒有連線池），教學上剛好對照
+      legacy-jsp-servlet-crud 的 JdbcUtil.getConnection()：
+      兩邊本質上做同一件事，差別只在這裡是被 Spring 容器管理、用 DI 注入。
+    -->
+    <bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+      <property name="driverClassName" value="org.h2.Driver"/>
+      <property name="url" value="jdbc:h2:mem:legacyspringdb;DB_CLOSE_DELAY=-1"/>
+      <property name="username" value="sa"/>
+      <property name="password" value=""/>
+    </bean>
+  </beans>
+
+  <beans profile="mysql">
+    <!-- MySQL：帳密請依你自己的環境修改，不要把真實密碼提交到版本控制 -->
+    <bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+      <property name="driverClassName" value="com.mysql.cj.jdbc.Driver"/>
+      <property name="url"
+          value="jdbc:mysql://localhost:3306/gjun?createDatabaseIfNotExist=true&amp;useSSL=false&amp;allowPublicKeyRetrieval=true&amp;characterEncoding=UTF-8&amp;serverTimezone=Asia/Taipei"/>
+      <property name="username" value="root"/>
+      <property name="password" value="1234"/>
+    </bean>
+  </beans>
+
+  <!--
+    JdbcTemplate：取代 legacy-jsp-servlet-crud 手寫的「開連線→建 Statement→跑 SQL→關連線」樣板。
+    這個 Bean 不屬於任何 profile，因為它永遠存在，只是注入的 dataSource 依生效的 profile 而不同。
+  -->
+  <bean id="jdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+    <property name="dataSource" ref="dataSource"/>
+  </bean>
+
+</beans>
