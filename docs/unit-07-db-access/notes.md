@@ -29,3 +29,5 @@
 一組瀏覽器可直接操作的 JSP 畫面（`/web/customers`），共用同一個以
 JdbcTemplate 手寫 SQL 實作的 `CustomerRepository`。REST API 也依
 unit-06b 的規則加上了 `springdoc-openapi`，可開 `/swagger-ui.html` 查看。
+
+`Customer` 已改用 Lombok（`@Getter` + `@NoArgsConstructor`/`@AllArgsConstructor`）撰寫，詳見 `docs/unit-03b-lombok/notes.md`。

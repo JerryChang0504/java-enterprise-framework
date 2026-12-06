@@ -37,3 +37,5 @@
 ## 常見問題
 
 - 每次手動重跑同一個 Job 要記得帶不同的 JobParameters（如時間戳記），否則 Spring Batch 會認為該工作已完成而不會重新執行
+
+`MemberRecord` 是純 POJO（不持久化），已改用 Lombok `@Data` 撰寫（手寫的 `toString()` 格式保留），詳見 `docs/unit-03b-lombok/notes.md`。

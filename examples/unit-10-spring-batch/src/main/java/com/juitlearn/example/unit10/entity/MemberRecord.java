@@ -1,9 +1,16 @@
 package com.juitlearn.example.unit10.entity;
 
+import lombok.Data;
+
 /**
  * CSV 匯入的一筆會員資料，純 POJO，不是 JPA Entity、也不會被持久化。
  * 本單元的重點是 Spring Batch 的讀取／轉換／輸出流程本身，Writer 目前只是印到 Console。
+ * 不是 JPA Entity，沒有延遲載入關聯的顧慮，放心用 {@code @Data} 產生
+ * getter／setter／equals／hashCode；下面手寫的 {@code toString()} 格式
+ * 跟 {@code @Data} 預設不同，Lombok 偵測到類別裡已經有 toString() 時
+ * 會自動略過，不會覆蓋掉。
  */
+@Data
 public class MemberRecord {
 
     /** 會員姓名（來自 CSV，Processor 階段會去除前後空白）。 */
@@ -11,42 +18,6 @@ public class MemberRecord {
 
     /** 會員 Email（來自 CSV，Processor 階段會轉成小寫）。 */
     private String email;
-
-    /**
-     * 取得姓名。
-     *
-     * @return 會員姓名
-     */
-    public String getName() {
-        return name;
-    }
-
-    /**
-     * 更新姓名。
-     *
-     * @param name 新的姓名
-     */
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    /**
-     * 取得 Email。
-     *
-     * @return 會員 Email
-     */
-    public String getEmail() {
-        return email;
-    }
-
-    /**
-     * 更新 Email。
-     *
-     * @param email 新的 Email
-     */
-    public void setEmail(String email) {
-        this.email = email;
-    }
 
     /**
      * 方便在 Writer 印出 Console 時直接看到內容。

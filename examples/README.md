@@ -50,6 +50,7 @@
     */
    public Optional<Member> findByEmail(String email) { ... }
    ```
+12. **從 `unit-03b-lombok` 開始，範例裡的 Entity／DTO／POJO 都要用 Lombok 註解撰寫**（`@Getter`/`@Setter`/`@NoArgsConstructor`/`@AllArgsConstructor`，DTO／純 POJO 可視需要加 `@Builder`／`@Data`），不要再手寫樣板的 getter/setter/建構子。JPA Entity 避免直接用 `@Data`——它一併產生的 `equals()`/`hashCode()`/`toString()` 在關聯延遲載入（lazy loading）下容易誤判或意外觸發查詢，改用 `@Getter`+`@Setter`+`@NoArgsConstructor`+`@AllArgsConstructor` 組合。目前已套用：`unit-04-layering-jpa`（`Product`）、`unit-05-thymeleaf/exp-book-lab`（`Book`）、`unit-06-restful-api`（`Member`）、`unit-06b-swagger`（`Task`）、`unit-07-db-access`（`Customer`）、`unit-08-transaction`（`Account`）、`unit-10-spring-batch`（`MemberRecord`）。`unit-01`～`unit-03` 因早於 unit-03b，不在此規則範圍內（可自由練習改寫，非強制）。
 
 ## 新增範例時的檢查清單（Maven／Spring Boot 範例）
 
@@ -59,6 +60,7 @@
 - [ ] 沒有引用到 `examples/` 以外的程式碼
 - [ ] 若有對外 REST API，從 unit-06b 之後的範例要加上 `springdoc-openapi-starter-webmvc-ui` 並補上基本 Swagger 註解
 - [ ] 每個類別、每個方法都有 Javadoc；Entity／DTO 的每個欄位都有一行註解說明
+- [ ] 若有 Entity／DTO／POJO，從 unit-03b 之後的範例要用 Lombok 註解撰寫，不手寫樣板 getter/setter/建構子
 
 ## React 範例建置規則（unit-11～18）
 

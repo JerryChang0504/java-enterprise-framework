@@ -30,3 +30,5 @@
 `MemberService`；`/api/members` 這組 API 同時也是 unit-17 React 範例串接
 的對象，三種呈現方式（REST JSON、JSP 畫面、React 前端）剛好可以拿來對照
 「同一個後端，不同前端」的概念。
+
+`Member` Entity 已改用 Lombok（`@Getter`/`@Setter` + `@NoArgsConstructor`）撰寫，詳見 `docs/unit-03b-lombok/notes.md`。

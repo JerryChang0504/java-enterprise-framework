@@ -1,0 +1,3 @@
+spring:
+  application:
+    name: unit-03b-lombok

@@ -26,3 +26,5 @@
 一組瀏覽器可直接操作的 JSP 畫面（`/web/products`），兩者共用同一個
 `ProductService`，可以對照「同一份商業邏輯，Controller 回傳 JSON 或回傳
 畫面都行」這個分層設計的重點。
+
+`Product` Entity 已改用 Lombok（`@Getter` + `@NoArgsConstructor`）撰寫，詳見 `docs/unit-03b-lombok/notes.md`。

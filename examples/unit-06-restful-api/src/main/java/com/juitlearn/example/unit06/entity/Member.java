@@ -4,12 +4,23 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 /**
  * 會員資料存取物件（Entity）。
- * 對應資料庫的 member 資料表。
+ * 對應資料庫的 member 資料表。改用 Lombok 的 {@code @Getter}／
+ * {@code @Setter} 自動產生存取方法；JPA 要求的無參數建構子由
+ * {@code @NoArgsConstructor} 產生（權限設為 protected，不對外開放）。
+ * Entity 故意不用 {@code @Data}：它一併產生的 equals/hashCode 在 JPA
+ * 延遲載入關聯時容易誤判，詳見 docs/unit-03b-lombok 的說明。
  */
 @Entity
+@Getter
+@Setter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Member {
 
     /** 會員主鍵（自動遞增）。 */
@@ -23,10 +34,6 @@ public class Member {
     /** 會員 Email。 */
     private String email;
 
-    /** JPA 要求的無參數建構子，不對外開放。 */
-    protected Member() {
-    }
-
     /**
      * 建立一筆新的會員資料（尚未指定 id，由資料庫產生）。
      *
@@ -35,51 +42,6 @@ public class Member {
      */
     public Member(String name, String email) {
         this.name = name;
-        this.email = email;
-    }
-
-    /**
-     * 取得會員 id。
-     *
-     * @return 會員主鍵
-     */
-    public Long getId() {
-        return id;
-    }
-
-    /**
-     * 取得會員姓名。
-     *
-     * @return 會員姓名
-     */
-    public String getName() {
-        return name;
-    }
-
-    /**
-     * 更新會員姓名。
-     *
-     * @param name 新的姓名
-     */
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    /**
-     * 取得會員 Email。
-     *
-     * @return 會員 Email
-     */
-    public String getEmail() {
-        return email;
-    }
-
-    /**
-     * 更新會員 Email。
-     *
-     * @param email 新的 Email
-     */
-    public void setEmail(String email) {
         this.email = email;
     }
 }

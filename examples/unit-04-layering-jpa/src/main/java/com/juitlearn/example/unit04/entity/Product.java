@@ -4,11 +4,20 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 /**
  * 商品資料存取物件（Entity），對應資料庫的 product 資料表。
+ * 改用 Lombok 的 {@code @Getter} 自動產生取值方法；JPA 要求的無參數建構子
+ * 由 {@code @NoArgsConstructor} 產生（權限設為 protected，外部不直接使用）。
+ * Entity 故意不用 {@code @Data}：它一併產生的 equals/hashCode 在 JPA
+ * 延遲載入關聯時容易誤判，詳見 docs/unit-03b-lombok 的說明。
  */
 @Entity
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Product {
 
     /** 商品主鍵（自動遞增）。 */
@@ -21,10 +30,6 @@ public class Product {
     /** 商品價格。 */
     private Double price;
 
-    /** JPA 要求必須有的無參數建構子，外部不直接使用。 */
-    protected Product() {
-    }
-
     /**
      * 建立一筆新的商品資料。
      *
@@ -34,32 +39,5 @@ public class Product {
     public Product(String name, Double price) {
         this.name = name;
         this.price = price;
-    }
-
-    /**
-     * 取得商品主鍵。
-     *
-     * @return 商品 id
-     */
-    public Long getId() {
-        return id;
-    }
-
-    /**
-     * 取得商品名稱。
-     *
-     * @return 商品名稱
-     */
-    public String getName() {
-        return name;
-    }
-
-    /**
-     * 取得商品價格。
-     *
-     * @return 商品價格
-     */
-    public Double getPrice() {
-        return price;
     }
 }

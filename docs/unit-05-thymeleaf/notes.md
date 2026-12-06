@@ -23,3 +23,5 @@
 ## 常見問題
 
 - 子主題「範例：exp-book-lab」請見 `examples/unit-05-thymeleaf/exp-book-lab/README.md`
+
+子主題「範例：exp-book-lab」的 `Book` Entity 已改用 Lombok（`@Getter`/`@Setter` + `@NoArgsConstructor`）撰寫，詳見 `docs/unit-03b-lombok/notes.md`。

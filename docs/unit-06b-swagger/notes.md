@@ -68,3 +68,5 @@ API）；`examples/unit-06-restful-api` 的 Member API 則是把同一套註解
 本單元開始，後續所有有對外 REST API 的範例（unit-07、unit-08、unit-09，
 以及未來的 `capstone-backend`）都會統一加上 `springdoc-openapi` 依賴，
 讓每個範例都能直接打開 Swagger UI。
+
+`Task` 是純 POJO（非 JPA Entity），已改用 Lombok `@Data` 撰寫，詳見 `docs/unit-03b-lombok/notes.md`。
