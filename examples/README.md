@@ -73,6 +73,7 @@
 - [ ] 每個類別、每個方法都有 Javadoc；Entity／DTO 的每個欄位都有一行註解說明
 - [ ] 若有 Entity／DTO／POJO，從 unit-03b 之後的範例要用 Lombok 註解撰寫，不手寫樣板 getter/setter/建構子
 - [ ] `application.yml`（含 profile 檔）都有對應的 `application.properties`，兩邊設定值一致
+- [ ] 已加進 `.github/workflows/examples-smoke-test.yml` 的 Maven matrix 清單（`maven-examples` job），讓 CI 自動跑 `mvn compile` + 啟動 smoke test
 
 ## React 範例建置規則（unit-11～18）
 
@@ -120,3 +121,13 @@
 - [ ] `README.md` 有寫「怎麼執行」
 - [ ] 沒有引用到 `examples/` 以外的程式碼或共用 `node_modules`
 - [ ] 每個元件／Hook／工具函式都有 JSDoc；重要的 props／state／Context 物件都有欄位說明
+- [ ] 已加進 `.github/workflows/examples-smoke-test.yml` 的 React matrix 清單（`react-examples` job），讓 CI 自動跑 `npm run build` + `npm run preview` 啟動 smoke test
+
+## 自動化測試（CI）
+
+`.github/workflows/examples-smoke-test.yml` 對 matrix 清單裡的每個範例做「至少能正常啟動」的自動化檢查：
+
+- **Maven 範例**：`mvn compile` 編譯成功後，用對應指令啟動（`spring-boot-maven-plugin` 存在就跑 `mvn spring-boot:run`，否則跑 `mvn compile exec:java`——涵蓋兩個不是 Spring Boot 的 legacy 基準專案），接著在 60 秒內持續對 `http://localhost:8080/` 發 HTTP 請求，只要有任何回應（不論狀態碼）就視為啟動成功。
+- **React 範例**：`npm run build` 成功後，跑 `npm run preview` 並在 40 秒內對 `http://localhost:4173/` 做同樣的 HTTP 回應檢查。
+
+GitHub Actions runner 有完整對外網路，所以這是整個專案第一個真的連得到 Maven Central／npm registry、能做到實際編譯與啟動驗證的環境（平常開發用的 sandbox 連不到外網，只能等這裡才算真正驗證過）。失敗時會把啟動過程的 log 存成 workflow artifact，方便除錯。

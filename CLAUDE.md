@@ -20,6 +20,10 @@ Run from inside a single example directory (never from the repo root):
 - `legacy-jsp-servlet-crud` (not Spring Boot, no `spring-boot:run`): `mvn compile exec:java` (embedded Tomcat on 8080, H2 in-memory).
 - `legacy-spring-mvc-crud` (classic Spring Framework, XML-configured, not Spring Boot, no `spring-boot:run`): `mvn compile exec:java` (embedded Tomcat on 8080, H2 in-memory; `-Ddb.type=mysql` switches both the raw JDBC init and the active Spring profile).
 
+## CI
+
+`.github/workflows/examples-smoke-test.yml` runs on every push/PR and does a minimal "does it start" smoke test per example (this sandbox has no Maven Central/npm registry access, so this workflow — not local `mvn compile`/`npm run build` here — is the first place any of this repo's examples actually gets build/startup-verified): Maven examples get `mvn compile` then a 60s poll of `http://localhost:8080/` after starting (`spring-boot:run` if `spring-boot-maven-plugin` is present, else `exec:java` — covers the two non-Boot legacy projects too); React examples get `npm run build` then a 40s poll of `http://localhost:4173/` after `npm run preview`. Any HTTP response counts as "started", regardless of status code. **New example → add it to the matching matrix in that workflow file** (same checklist item exists in `examples/README.md`).
+
 ## Before every commit (mandatory)
 
 Do not run `git commit` until this check is done. Report the result to the user before committing.

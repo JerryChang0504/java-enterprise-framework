@@ -1,5 +1,7 @@
 # Java 企業框架實務
 
+[![Examples Smoke Test](https://github.com/JerryChang0504/java-enterprise-framework/actions/workflows/examples-smoke-test.yml/badge.svg)](https://github.com/JerryChang0504/java-enterprise-framework/actions/workflows/examples-smoke-test.yml)
+
 以 **Spring 技術棧**（Spring Framework、Spring Boot、Spring MVC、Spring Data JPA、MyBatis、AOP、Spring Batch）＋ **React 前端**為主軸的全端企業級開發課程，總時數 **96 小時**（32 堂，每堂 3 小時）。
 
 本 Repository 為課程教材 Repo，內含講義、課堂範例、練習題，以及期末實作專案的入口文件。期末實作專案的程式碼放在另外兩個獨立 Repo：
@@ -56,6 +58,10 @@ java-enterprise-framework/
 - **所有範例**：每個類別都有 Javadoc／JSDoc 說明用途，每個方法都有標準註解，Entity／DTO／props／state 等「使用物件」也都有欄位說明，詳見 `examples/README.md` 的程式碼註解規範。
 
 以上規則、每個範例的獨立專案結構與檢查清單，詳見 [`examples/README.md`](examples/README.md)。
+
+## 自動化測試（CI）
+
+`.github/workflows/examples-smoke-test.yml` 會在每次 push／PR 時，對每個 Maven 範例跑 `mvn compile` + 啟動後用 HTTP 請求確認「有正常回應」，對每個 React 範例跑 `npm run build` + `npm run preview` 後做同樣的啟動確認——也就是本文件開頭提到的「至少確認可以正常啟動」的自動化檢查。這是整個專案第一個真的連得到 Maven Central／npm registry 的環境（開發用的 sandbox 連不到外網，只能等這裡才算真正驗證過建置結果）。新增範例時記得把它加進 workflow 的 matrix 清單，細節見 `examples/README.md`。
 
 ## 附錄（docs/appendix/）
 

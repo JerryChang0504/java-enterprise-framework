@@ -1,0 +1,157 @@
+name: Examples Smoke Test
+
+# 這個 workflow 不驗證教學內容本身，只做最低限度的「範例能不能正常啟動」自動化檢查：
+#   - Java/Maven 範例：mvn compile 能過，並且啟動後在逾時時間內會回應 HTTP 請求（不論狀態碼）
+#   - React/Vite 範例：npm run build 能過，並且 npm run preview 啟動後會回應 HTTP 請求
+# GitHub Actions runner 有完整對外網路，所以這裡才是整個專案第一個「真的連得到 Maven Central / npm
+# registry」、能做到實際編譯與啟動驗證的地方（開發用的 sandbox 環境連不到，只能靠人工 clone 下來跑）。
+#
+# 新增範例時記得把它加進下面對應的 matrix 清單；可參考 examples/README.md 的「新增範例時的檢查清單」。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  maven-examples:
+    name: "Maven: ${{ matrix.example }}"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        example:
+          - examples/unit-01-spring-intro
+          - examples/unit-02-springboot-intro
+          - examples/unit-03-springmvc
+          - examples/unit-03-springmvc/exp-login-lab
+          - examples/unit-03b-lombok
+          - examples/unit-04-layering-jpa
+          - examples/unit-05-thymeleaf
+          - examples/unit-05-thymeleaf/exp-book-lab
+          - examples/unit-06-restful-api
+          - examples/unit-06b-swagger
+          - examples/unit-07-db-access
+          - examples/unit-08-transaction
+          - examples/unit-09-aop
+          - examples/unit-10-spring-batch
+          - examples/legacy-jsp-servlet-crud
+          - examples/legacy-spring-mvc-crud
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+          cache-dependency-path: ${{ matrix.example }}/pom.xml
+
+      - name: Compile
+        working-directory: ${{ matrix.example }}
+        run: mvn -B -ntp -q compile
+
+      - name: Start and smoke-test (expects a response within 60s; any HTTP status counts as "started")
+        working-directory: ${{ matrix.example }}
+        run: |
+          set -e
+
+          # Spring Boot 範例（含 war 打包的 JSP 範例）一律用 spring-boot:run；
+          # 兩個 legacy 基準專案（非 Spring Boot）沒有 spring-boot-maven-plugin，改用 exec:java
+          # （它們的 pom.xml 已經設定好 exec-maven-plugin 的 mainClass，不用額外帶參數）。
+          if grep -q "spring-boot-maven-plugin" pom.xml; then
+            mvn -B -ntp spring-boot:run > app.log 2>&1 &
+          else
+            mvn -B -ntp compile exec:java > app.log 2>&1 &
+          fi
+          APP_PID=$!
+
+          echo "Waiting for the app to respond on http://localhost:8080/ ..."
+          for i in $(seq 1 30); do
+            if curl -s -o /dev/null http://localhost:8080/; then
+              echo "App responded after ~$((i * 2))s — treating as a successful startup."
+              kill "$APP_PID" 2>/dev/null || true
+              exit 0
+            fi
+            sleep 2
+          done
+
+          echo "::error::App did not respond within 60s — see log below."
+          cat app.log
+          kill "$APP_PID" 2>/dev/null || true
+          exit 1
+
+      - name: Upload app log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "app-log-${{ strategy.job-index }}"
+          path: ${{ matrix.example }}/app.log
+          if-no-files-found: ignore
+
+  react-examples:
+    name: "React: ${{ matrix.example }}"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        example:
+          - examples/unit-11-react-env-setup
+          - examples/unit-12-react-basics
+          - examples/unit-13-react-state-events
+          - examples/unit-14-react-hooks
+          - examples/unit-15-react-router
+          - examples/unit-16-react-context
+          - examples/unit-17-react-api-integration
+          - examples/unit-18-react-build-deploy
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: ${{ matrix.example }}/package-lock.json
+
+      - name: Install dependencies
+        working-directory: ${{ matrix.example }}
+        run: npm ci || npm install
+
+      - name: Build
+        working-directory: ${{ matrix.example }}
+        run: npm run build
+
+      - name: Preview and smoke-test (expects a response within 40s)
+        working-directory: ${{ matrix.example }}
+        run: |
+          set -e
+          npm run preview -- --port 4173 --strictPort > app.log 2>&1 &
+          APP_PID=$!
+
+          echo "Waiting for the preview server to respond on http://localhost:4173/ ..."
+          for i in $(seq 1 20); do
+            if curl -s -o /dev/null http://localhost:4173/; then
+              echo "App responded after ~$((i * 2))s — treating as a successful startup."
+              kill "$APP_PID" 2>/dev/null || true
+              exit 0
+            fi
+            sleep 2
+          done
+
+          echo "::error::Preview server did not respond within 40s — see log below."
+          cat app.log
+          kill "$APP_PID" 2>/dev/null || true
+          exit 1
+
+      - name: Upload app log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: "react-app-log-${{ strategy.job-index }}"
+          path: ${{ matrix.example }}/app.log
+          if-no-files-found: ignore
