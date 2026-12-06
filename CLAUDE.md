@@ -1,0 +1,45 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this repo is
+
+Course material (not a single application) for a 96-hour "Java enterprise framework" course (Spring stack + React). Content is written in Traditional Chinese. There is no root build file; every example is its own independent project.
+
+- `docs/unit-NN-*/notes.md` — lecture notes per unit (plus `appendix/`, `supplementary/`). Each example's README links back to its unit's notes.
+- `examples/` — one standalone, runnable project per unit. **Detailed authoring rules live in `examples/README.md`; read it before adding or editing an example.**
+- `exercises/` — student exercises (currently empty).
+- `capstone-project/` — only specs/API docs/ER diagrams. The capstone code lives in separate repos (`capstone-backend`, `capstone-frontend`).
+
+## Commands
+
+Run from inside a single example directory (never from the repo root):
+
+- Spring Boot examples (`unit-01` … `unit-10`): `mvn spring-boot:run`; tests/compile via `mvn test` / `mvn compile`. Single test: `mvn test -Dtest=ClassName#method`.
+- React examples (`unit-11` … `unit-18`): `npm install && npm run dev` (http://localhost:5173); verify build with `npm run build && npm run preview`.
+- `legacy-jsp-servlet-crud` (not Spring Boot, no `spring-boot:run`): `mvn compile exec:java` (embedded Tomcat on 8080, H2 in-memory).
+
+## Before every commit (mandatory)
+
+Do not run `git commit` until this check is done. Report the result to the user before committing.
+
+1. **Review what changed**: run `git status` and `git diff` (staged and unstaged) and list the changed files and what each change does.
+2. **Decide whether the architecture changed**: new/removed/renamed classes, packages, files or folders; changed responsibilities between layers; new dependencies; changed startup/config/DB-switching behavior; changed run commands, ports or URLs.
+3. **Update every document the change affects**, in the same commit as the code:
+   - the example's `README.md` (what it demonstrates, architecture/structure, how to run, flow diagrams, config tables);
+   - the matching `docs/<unit>/notes.md` (for `legacy-jsp-servlet-crud`: `docs/legacy-jsp-servlet-crud/notes.md`);
+   - the root `README.md` curriculum table and this `CLAUDE.md` when an example is added/renamed or a rule/command changes.
+   Search the docs for the old class, file or command names so no stale statement is left behind.
+4. **Keep the docs in teaching order**: README and notes are read top to bottom by students, so arrange sections in the order a learner needs them — goal → overall architecture → how to run → flow → core concepts → extensions → next steps — and place new content where it fits that order, not simply appended at the end. Readability for learning comes before brevity.
+5. **If nothing needs a docs update, say so explicitly** (e.g. "only a typo fix, no doc impact") rather than skipping the check silently.
+
+## Architecture / conventions that span files
+
+- **Examples must stay independent**: no shared code, parent POM, or `node_modules` between example folders; don't import anything from outside the example folder.
+- **Baseline**: JDK 17, Spring Boot 3.5.x (`spring-boot-starter-parent`), Maven 3.6.3+; Node 20 + Vite + React 18 (function components/Hooks only). Java package `com.juitlearn.example.<unitNN>` (capstone uses `com.juitlearn.capstone`); React folder/`package.json` name `unit-NN-<slug>`.
+- **JSP examples** (`unit-03` incl. `exp-login-lab`, `unit-04`, `unit-06`, `unit-07`, `unit-08`): `war` packaging with JSP/JSTL. They must be run via `mvn spring-boot:run` or the IDE main class — JSP does **not** work from the packaged executable jar/war.
+- **Databases**: H2 in-memory by default; DDL/DML in `src/main/resources/sql/{h2,mysql,oracle}/`, switched with `mysql`/`oracle` Spring profiles.
+- **Progressive rules by unit**: from `unit-03b` on, Entities/DTOs/POJOs use Lombok (JPA entities: `@Getter/@Setter/@NoArgsConstructor/@AllArgsConstructor`, never `@Data`); from `unit-06b` on, any `@RestController` example needs `springdoc-openapi-starter-webmvc-ui` plus `@Tag`/`@Operation` (JSP-only `@Controller`s exempt). Earlier units are exempt.
+- **Comment rule (mandatory)**: every class, every method (including private) has Javadoc (`@param`/`@return` as needed), every Entity/DTO field has a one-line comment; React components/hooks/utilities need JSDoc.
+- **Exception**: `legacy-jsp-servlet-crud` is deliberately Spring-free (Servlet + JSP + hand-written JDBC, embedded Tomcat) and uses the same `Product` domain as `unit-04-layering-jpa` for side-by-side comparison; the Spring Boot rules above don't apply to it and it isn't counted in the 96 hours.
+- Each example needs its own `README.md` with three sections: what it demonstrates, how to run, and the matching `docs/unit-NN/notes.md`. Adding/renaming an example usually also means updating the root `README.md` curriculum table and the matching docs.
