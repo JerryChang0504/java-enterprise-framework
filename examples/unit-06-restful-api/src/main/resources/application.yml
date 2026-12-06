@@ -1,6 +1,10 @@
 spring:
   application:
     name: unit-06-restful-api
+  mvc:
+    view:
+      prefix: /WEB-INF/views/
+      suffix: .jsp
   datasource:
     url: jdbc:h2:mem:unit06db
     driver-class-name: org.h2.Driver

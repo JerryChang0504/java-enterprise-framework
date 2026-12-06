@@ -20,6 +20,19 @@ Data JPA 自動產生 SQL 的寫法，體會兩種存取方式的差異。
    curl -X POST "http://localhost:8080/customers?name=林小美&phone=0933-333-333"
    ```
 
+## 瀏覽器畫面（JSP）
+
+除了上面的 REST API，這個範例也加了一個可以直接用瀏覽器操作的 JSP 畫面，
+共用同一個 `CustomerRepository`：
+
+- <http://localhost:8080/web/customers>：客戶列表，可以刪除
+- <http://localhost:8080/web/customers/new>：新增客戶表單
+
+**注意**：這個專案是 `war` packaging 才能支援 JSP，請用
+`mvn spring-boot:run` 或直接在 IDE 執行主程式，**不要**打包成
+jar/war 後用 `java -jar` 執行——JSP 在可執行 jar/war 中無法運作，
+這是 Spring Boot 的已知限制。
+
 ## 切換資料庫
 
 預設直接用 H2 記憶體資料庫執行，不需要另外安裝，啟動時會自動執行

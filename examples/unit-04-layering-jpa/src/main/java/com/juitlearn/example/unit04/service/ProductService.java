@@ -22,4 +22,8 @@ public class ProductService {
     public Product create(String name, Double price) {
         return productRepository.save(new Product(name, price));
     }
+
+    public void delete(Long id) {
+        productRepository.deleteById(id);
+    }
 }

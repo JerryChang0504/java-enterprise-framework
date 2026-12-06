@@ -22,3 +22,11 @@
 ## 常見問題
 
 - 前端回報「CORS 錯誤」時，先確認後端是否正確設定允許的來源與是否需要攜帶憑證
+
+## 範例對應
+
+`examples/unit-06-restful-api` 除了 `/api/members` 這組 REST API，也加了
+一組瀏覽器可直接操作的 JSP 畫面（`/web/members`），共用同一個
+`MemberService`；`/api/members` 這組 API 同時也是 unit-17 React 範例串接
+的對象，三種呈現方式（REST JSON、JSP 畫面、React 前端）剛好可以拿來對照
+「同一個後端，不同前端」的概念。

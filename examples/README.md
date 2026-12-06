@@ -21,6 +21,7 @@
 6. **資料庫型範例預設用 H2（in-memory）**，不要求學員先裝 MySQL/Oracle 才能跑範例；需要串接真實資料庫的教學另外在 `docs/appendix/` 說明。
 7. **不要把多個單元的程式碼混在同一個 Maven 專案裡**——每堂課獨立一個可執行專案，學員可以單獨 clone/複製其中一個資料夾出去用，不會抓到不相干的依賴。
 8. 有資料表的範例在 `src/main/resources/sql/{h2,mysql,oracle}/` 底下備有三種資料庫的 DDL/DML，預設跑 H2，`mysql`/`oracle` Spring profile 可切換。
+9. `unit-03-springmvc`（含 `exp-login-lab`）、`unit-04-layering-jpa`、`unit-06-restful-api`、`unit-07-db-access`、`unit-08-transaction` 這幾個範例除了 REST API，也各自提供一個 **JSP 前端畫面**（`war` packaging + JSP／JSTL），讓學員可以直接用瀏覽器操作，而不是只能呼叫 API。這幾個專案必須用 `mvn spring-boot:run` 或在 VS Code 直接執行主程式查看，**不能**用打包後的可執行 jar/war 直接跑——JSP 在可執行 jar/war 中無法運作，這是 Spring Boot 的已知限制。
 
 ## 新增範例時的檢查清單（Maven／Spring Boot 範例）
 

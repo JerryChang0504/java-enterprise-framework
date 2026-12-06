@@ -23,6 +23,20 @@
    curl http://localhost:8080/accounts
    ```
 
+## 瀏覽器畫面（JSP）
+
+除了上面的 REST API，這個範例也加了一個可以直接用瀏覽器操作的 JSP 畫面，
+把「轉帳＋模擬失敗」做成一個表單，共用同一個 `TransferService`：
+
+- <http://localhost:8080/web/accounts>：帳戶列表 + 轉帳表單，勾選
+  「模擬轉帳中途失敗」送出後，可以直接在畫面上看到回滾訊息，以及
+  下方餘額確實沒有變動
+
+**注意**：這個專案是 `war` packaging 才能支援 JSP，請用
+`mvn spring-boot:run` 或直接在 IDE 執行主程式，**不要**打包成
+jar/war 後用 `java -jar` 執行——JSP 在可執行 jar/war 中無法運作，
+這是 Spring Boot 的已知限制。
+
 ## 切換資料庫
 
 預設直接用 H2 記憶體資料庫執行，不需要另外安裝，Hibernate 會依

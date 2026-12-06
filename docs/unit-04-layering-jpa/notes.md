@@ -19,3 +19,10 @@
 ## 常見問題
 
 - 子主題「資料庫連線 與 Spring Data JPA」請見同資料夾內 `db-connection-and-jpa.md`
+
+## 範例對應
+
+`examples/unit-04-layering-jpa` 除了原本的 REST API（`/products`），也加了
+一組瀏覽器可直接操作的 JSP 畫面（`/web/products`），兩者共用同一個
+`ProductService`，可以對照「同一份商業邏輯，Controller 回傳 JSON 或回傳
+畫面都行」這個分層設計的重點。

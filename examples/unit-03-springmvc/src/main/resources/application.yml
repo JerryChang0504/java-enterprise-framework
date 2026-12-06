@@ -1,5 +1,9 @@
 spring:
   application:
     name: unit-03-springmvc
+  mvc:
+    view:
+      prefix: /WEB-INF/views/
+      suffix: .jsp
 server:
   port: 8080

@@ -22,3 +22,9 @@
 ## 常見問題
 
 - 子主題（JdbcTemplate、Spring Data JPA、JPA 關聯、MyBatis）請見同資料夾內對應檔案
+
+## 範例對應
+
+`examples/unit-07-db-access` 除了原本的 REST API（`/customers`），也加了
+一組瀏覽器可直接操作的 JSP 畫面（`/web/customers`），共用同一個以
+JdbcTemplate 手寫 SQL 實作的 `CustomerRepository`。

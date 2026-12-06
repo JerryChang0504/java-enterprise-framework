@@ -18,6 +18,19 @@ H2 記憶體資料庫，不用另外安裝。
    ```
    再重新整理 `/products` 應該就能看到剛新增的資料
 
+## 瀏覽器畫面（JSP）
+
+除了上面的 REST API，這個範例也加了一個可以直接用瀏覽器操作的 JSP 畫面，
+共用同一個 `ProductService`：
+
+- <http://localhost:8080/web/products>：商品列表，可以刪除
+- <http://localhost:8080/web/products/new>：新增商品表單
+
+**注意**：這個專案是 `war` packaging 才能支援 JSP，請用
+`mvn spring-boot:run` 或直接在 IDE 執行主程式，**不要**打包成
+jar/war 後用 `java -jar` 執行——JSP 在可執行 jar/war 中無法運作，
+這是 Spring Boot 的已知限制。
+
 ## 切換資料庫
 
 預設直接用 H2 記憶體資料庫執行，不需要另外安裝，Hibernate 會依

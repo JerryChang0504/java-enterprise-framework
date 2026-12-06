@@ -13,8 +13,9 @@
   <groupId>com.juitlearn.example</groupId>
   <artifactId>unit-03-springmvc</artifactId>
   <version>0.0.1-SNAPSHOT</version>
+  <packaging>war</packaging>
   <name>unit-03-springmvc</name>
-  <description>Unit 03 - SpringMVC 介紹：傳統 Controller + View 名稱解析</description>
+  <description>Unit 03 - SpringMVC 介紹：傳統 Controller + JSP View 名稱解析</description>
 
   <properties>
     <java.version>17</java.version>
@@ -26,8 +27,19 @@
       <artifactId>spring-boot-starter-web</artifactId>
     </dependency>
     <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-thymeleaf</artifactId>
+      <groupId>org.apache.tomcat.embed</groupId>
+      <artifactId>tomcat-embed-jasper</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>jakarta.servlet.jsp.jstl</groupId>
+      <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+      <version>3.0.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.glassfish.web</groupId>
+      <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+      <version>3.0.1</version>
     </dependency>
   </dependencies>
 

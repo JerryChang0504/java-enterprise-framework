@@ -31,4 +31,8 @@ public class CustomerRepository {
                 "INSERT INTO customer (name, phone) VALUES (?, ?)", name, phone
         );
     }
+
+    public int deleteById(Long id) {
+        return jdbcTemplate.update("DELETE FROM customer WHERE id = ?", id);
+    }
 }

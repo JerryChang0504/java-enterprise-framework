@@ -1,5 +1,9 @@
 spring:
   application:
     name: exp-login-lab
+  mvc:
+    view:
+      prefix: /WEB-INF/views/
+      suffix: .jsp
 server:
   port: 8080

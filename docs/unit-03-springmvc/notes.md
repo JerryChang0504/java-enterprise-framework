@@ -24,3 +24,11 @@
 ## 常見問題
 
 - 子主題：`傳統配置 SpringMVC`、`Spring Boot 搭配 JSP`、`範例：exp-login-lab`、Thymeleaf 後續章節，請見同資料夾內對應檔案
+
+## 範例對應
+
+本單元的 `examples/unit-03-springmvc`（含 `exp-login-lab` 子專案）刻意採用
+**JSP + JSTL** 作為視圖技術，對應上面「維護舊系統時仍可能遇到傳統 SpringMVC
++ JSP」這段課堂重點，讓學員實際動手寫一次傳統 JSP 畫面；Unit 05 的範例則
+改用現代的 Thymeleaf，兩者可以直接對照同一種 Controller 回傳 view 名稱的
+寫法，差別只在樣板引擎。

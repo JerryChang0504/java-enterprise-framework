@@ -1,6 +1,10 @@
 spring:
   application:
     name: unit-04-layering-jpa
+  mvc:
+    view:
+      prefix: /WEB-INF/views/
+      suffix: .jsp
   datasource:
     url: jdbc:h2:mem:unit04db
     driver-class-name: org.h2.Driver
