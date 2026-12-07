@@ -2,6 +2,9 @@ name: Examples Smoke Test
 
 # 這個 workflow 不驗證教學內容本身，只做最低限度的「範例能不能正常啟動」自動化檢查：
 #   - Java/Maven 範例：mvn compile 能過，並且啟動後在逾時時間內會回應 HTTP 請求（不論狀態碼）
+#     —— 例外：沒有 spring-boot-starter-web 的 Spring Boot 範例（純 CommandLineRunner／
+#        Batch Job，例如 unit-01-spring-intro、unit-10-spring-batch）本來就不會開 HTTP
+#        port，改成看「能不能在時限內正常結束（exit code 0）」
 #   - React/Vite 範例：npm run build 能過，並且 npm run preview 啟動後會回應 HTTP 請求
 # GitHub Actions runner 有完整對外網路，所以這裡才是整個專案第一個「真的連得到 Maven Central / npm
 # registry」、能做到實際編譯與啟動驗證的地方（開發用的 sandbox 環境連不到，只能靠人工 clone 下來跑）。
@@ -63,10 +66,34 @@ jobs:
           # 兩個 legacy 基準專案（非 Spring Boot）沒有 spring-boot-maven-plugin，改用 exec:java
           # （它們的 pom.xml 已經設定好 exec-maven-plugin 的 mainClass，不用額外帶參數）。
           if grep -q "spring-boot-maven-plugin" pom.xml; then
-            mvn -B -ntp spring-boot:run > app.log 2>&1 &
+            HAS_BOOT_PLUGIN=true
+            RUN_CMD="mvn -B -ntp spring-boot:run"
           else
-            mvn -B -ntp compile exec:java > app.log 2>&1 &
+            HAS_BOOT_PLUGIN=false
+            RUN_CMD="mvn -B -ntp compile exec:java"
           fi
+
+          # 少數 Spring Boot 範例（unit-01-spring-intro、unit-10-spring-batch）沒有
+          # spring-boot-starter-web，是單純跑完 CommandLineRunner／Batch Job 就自己結束
+          # 的主控台程式，本來就不會開 HTTP port。這種例子如果還去等 http://localhost:8080/
+          # 回應，永遠等不到，每次都會在逾時後被判定失敗——改成看「能不能在時限內正常
+          # 結束（exit code 0）」才是對的成功判定方式。
+          # （兩個 legacy 基準專案雖然也沒有 spring-boot-starter-web，但它們是用
+          # exec:java 啟動自架的內嵌 Tomcat、會一直跑下去，所以不受這個特例影響，
+          # 仍然走下面的 HTTP 輪詢。）
+          if [ "$HAS_BOOT_PLUGIN" = "true" ] && ! grep -q "spring-boot-starter-web" pom.xml; then
+            echo "This example has no spring-boot-starter-web dependency (console/batch-style app, no embedded server) — treating a clean exit within 60s as success, instead of polling for an HTTP response."
+            if timeout 60 $RUN_CMD > app.log 2>&1; then
+              echo "App ran to completion with exit code 0 — treating as a successful run."
+              exit 0
+            else
+              echo "::error::App exited non-zero, or did not finish within 60s — see log below."
+              cat app.log
+              exit 1
+            fi
+          fi
+
+          $RUN_CMD > app.log 2>&1 &
           APP_PID=$!
 
           echo "Waiting for the app to respond on http://localhost:8080/ ..."
@@ -115,8 +142,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: npm
-          cache-dependency-path: ${{ matrix.example }}/package-lock.json
+          # 這幾個 React 範例都沒有 commit package-lock.json（教學規則用 npm install，
+          # 不強制鎖版本），setup-node 的 cache: npm 在找不到 lockfile 時會直接讓這個
+          # step 失敗（"unable to cache dependencies"），所以這裡不開 cache。少了
+          # cache 只是 CI 跑得慢一點，不影響「能不能正常安裝/啟動」這個 smoke test
+          # 真正要驗證的事。
 
       - name: Install dependencies
         working-directory: ${{ matrix.example }}

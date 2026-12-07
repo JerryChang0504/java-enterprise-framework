@@ -130,6 +130,7 @@
 `.github/workflows/examples-smoke-test.yml` 對 matrix 清單裡的每個範例做「至少能正常啟動」的自動化檢查：
 
 - **Maven 範例**：`mvn compile` 編譯成功後，用對應指令啟動（`spring-boot-maven-plugin` 存在就跑 `mvn spring-boot:run`，否則跑 `mvn compile exec:java`——涵蓋兩個不是 Spring Boot 的 legacy 基準專案），接著在 60 秒內持續對 `http://localhost:8080/` 發 HTTP 請求，只要有任何回應（不論狀態碼）就視為啟動成功。
-- **React 範例**：`npm run build` 成功後，跑 `npm run preview` 並在 40 秒內對 `http://localhost:4173/` 做同樣的 HTTP 回應檢查。
+  - **例外**：如果這個範例是 Spring Boot 專案（有 `spring-boot-maven-plugin`）但**沒有** `spring-boot-starter-web` 依賴（例如 `unit-01-spring-intro`、`unit-10-spring-batch` 這種純 `CommandLineRunner`／Spring Batch Job，沒有內嵌伺服器、跑完本來就會自己結束的範例），CI 會改成看「能不能在 60 秒內正常結束（exit code 0）」，而不是去等一個永遠不會出現的 HTTP 回應——新增這類範例不用額外設定，CI 會自動用 `grep pom.xml` 判斷。
+- **React 範例**：`npm run build` 成功後，跑 `npm run preview` 並在 40 秒內對 `http://localhost:4173/` 做同樣的 HTTP 回應檢查。因為 React 範例都沒有 commit `package-lock.json`，`actions/setup-node` 沒有開 npm 依賴快取（開了會因為找不到 lockfile 直接報錯讓這個 step 失敗）。
 
 GitHub Actions runner 有完整對外網路，所以這是整個專案第一個真的連得到 Maven Central／npm registry、能做到實際編譯與啟動驗證的環境（平常開發用的 sandbox 連不到外網，只能等這裡才算真正驗證過）。失敗時會把啟動過程的 log 存成 workflow artifact，方便除錯。
