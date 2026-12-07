@@ -19,6 +19,8 @@
 | `request.getParameter(...)` 逐一取值組物件 | `@ModelAttribute` 自動把表單欄位綁定成物件 |
 | 沒有分層，Servlet 直接呼叫 Dao | Controller → Service → Dao 三層職責分工 |
 
+> **小提醒**：這個專案的 `ProductService`／`ProductController`／`ProductDao` 建構子上都刻意明確寫了 `@Autowired`，但其實只要類別只有唯一一個建構子，Spring 4.3 起會自動偵測、自動注入，寫不寫 `@Autowired` 結果一樣（詳見 `docs/unit-01-spring-intro/README.md`「課堂重點」）。這裡保留明確寫法純粹是教學考量，讓學員先看到最原始、不會被誤會的注入寫法；後面 `unit-04-layering-jpa` 開始的 Spring Boot 範例就都省略了，對照起來更容易理解這個細節。
+
 ## Spring Framework 仍然沒解決什麼（留給 Spring Boot）
 
 - **容器怎麼啟動**：還是要靠 `web.xml` 宣告 `ContextLoaderListener`／`DispatcherServlet`，容器本身要用兩份 XML（`applicationContext.xml`、`dispatcher-servlet.xml`）手動組裝；Spring Boot 把這些都收進 `@SpringBootApplication` 一行裡。
