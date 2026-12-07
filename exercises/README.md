@@ -29,6 +29,147 @@
 | 第 15 週 | capstone（API 規格設計、前後端串接開發 1） | 期末專題 API 規格設計、前後端串接開發（上） | 比照 `capstone-project/docs/` 既有範本，完成自己這組專題的 API 規格文件（路由、Request／Response 格式、錯誤碼），並在 `capstone-backend` 完成第一批 CRUD 端點。 |
 | 第 16 週 | capstone（前後端串接開發 2、部署與 Demo） | 期末專題前後端串接開發（下）、部署與 Demo | 在 `capstone-frontend` 完成串接，並選一個簡單方式部署前後端（例如後端用雲端主機／容器，前端用靜態空間），在課堂上做最終 Demo。 |
 
+> Java 部分（第 2～9 週）的練習，下面「Java 部分練習規格」把總表裡的文字敘述，
+> 補成更明確的 API／DB Schema／方法簽章規格，驗收時直接對照規格勾選即可，
+> 不用自己猜測「做到什麼程度才算對」。
+
+## Java 部分練習規格（第 2～9 週）
+
+### 第 2 週（unit-01、unit-02）—— 新增 `FarewellFormatter`
+
+這一週沒有 API／DB，練習的是「規格先行」：先把下面的方法簽章與回傳格式寫下來，再動手實作。
+
+| 項目 | 內容 |
+|---|---|
+| 新元件 | `FarewellFormatter`（`@Component`） |
+| 方法簽章 | `String format(String name)` |
+| 回傳格式 | `"再見，" + name + "！感謝使用 Spring。"` |
+| `GreetingService` 建構子 | `public GreetingService(GreetingFormatter greetingFormatter, FarewellFormatter farewellFormatter)`（兩個依賴、仍然只有一個建構子，驗證可以省略 `@Autowired`） |
+| 新增方法 | `String greetAndFarewell(String name)`，回傳 `greetingFormatter.format(name)` 與 `farewellFormatter.format(name)` 兩行組合的字串 |
+
+### 第 3 週（unit-03、exp-login-lab）
+
+**`unit-03-springmvc` 新頁面**
+
+| 項目 | 內容 |
+|---|---|
+| 路由 | `GET /greeting-form` |
+| 回應內容 | 一個 HTML 表單，欄位 `name`（text, required） |
+| 表單送出 | `method="get"`、`action="/greeting"`，沿用既有 `/greeting?name=` 邏輯，**不需要改 `greeting.jsp`** |
+
+**`exp-login-lab` 鎖定邏輯**
+
+| 項目 | 內容 |
+|---|---|
+| Session 屬性 | `loginFailCount`（Integer，初始值 0） |
+| 鎖定規則 | 密碼錯誤一次 `loginFailCount++`；`loginFailCount >= 3` 時，**即使密碼正確也要回傳「帳號已鎖定」**，不給登入 |
+| 鎖定狀態 | 另外存一個 Session 屬性 `locked`（Boolean），鎖定後顯示的錯誤訊息要跟一般密碼錯誤的訊息不同，方便測試時分辨 |
+
+### 第 4 週（unit-03b、unit-04 第 1 堂）—— `product` 新增 `stock` 欄位
+
+**DB Schema（三個資料庫都要改）**
+
+| 資料庫 | DDL |
+|---|---|
+| H2／MySQL | `stock INT NOT NULL DEFAULT 0` |
+| Oracle | `stock NUMBER(10) DEFAULT 0 NOT NULL` |
+
+`data.sql` 既有的 `INSERT INTO product` 要補上 `stock` 的值（例如都給 `100`）。
+
+**Entity／畫面**
+
+| 項目 | 內容 |
+|---|---|
+| `Product` Entity | 新增 `private int stock;`（既有的 `@Getter @Setter` 會自動產生對應方法，不用手寫） |
+| `productForm.jsp` | 新增欄位 `<input type="number" name="stock" min="0">` |
+| `productList.jsp` | 新增一欄顯示 `stock` |
+
+### 第 5 週（unit-04 第 2 堂、unit-05）
+
+**`unit-04` 庫存驗證**
+
+| 項目 | 內容 |
+|---|---|
+| 驗證位置 | `ProductService` 新增／修改商品的方法 |
+| 規則 | `stock < 0` 時拋出 `IllegalArgumentException("庫存不可為負數")` |
+| 畫面行為 | Controller 接住例外，訊息顯示在 `productForm.jsp` 表單上方的錯誤區塊，**不是讓例外直接炸到 500 頁面** |
+
+**`unit-05-thymeleaf` 唯讀列表**
+
+| 項目 | 內容 |
+|---|---|
+| 路由 | `GET /thymeleaf/products` |
+| 回應 | Thymeleaf 模板渲染的商品列表，顯示 `id`、`name`、`price`、`stock` 四個欄位 |
+| 範圍 | 唯讀列表即可，不用做新增／刪除（對照 JSP／Thymeleaf 兩種模板引擎寫法即可） |
+
+### 第 6 週（unit-06）—— 會員模糊查詢 API
+
+| 項目 | 內容 |
+|---|---|
+| Method / Path | `GET /api/members/search` |
+| Query 參數 | `keyword`（String，必填） |
+| 搜尋邏輯 | `name` 或 `email` 任一欄位包含 `keyword`（不分大小寫，SQL 用 `LIKE %keyword%`） |
+| 200 回應 | `MemberResponse` 陣列（`id`、`name`、`email`，跟既有 `GET /api/members` 同一個 DTO）；查無資料回傳空陣列 `[]`，**不是 404** |
+| 400 回應 | `keyword` 是 `null` 或空字串時 |
+
+範例：
+
+```
+GET /api/members/search?keyword=wang
+
+200 OK
+[
+  { "id": 1, "name": "王小明", "email": "wang@example.com" }
+]
+```
+
+### 第 7 週（unit-06b、unit-07 第 1 堂）
+
+**`unit-06b` 補 Swagger 文件**：幫第 6 週的 `GET /api/members/search` 補上 `@Operation(summary = "依關鍵字模糊搜尋會員")` 與 `@Parameter(description = "搜尋關鍵字，比對姓名或 Email", required = true)`，在 `/swagger-ui.html` 上確認「Try it out」能正常呼叫到。
+
+**`unit-07` JdbcTemplate 查詢**
+
+| 項目 | 內容 |
+|---|---|
+| 方法簽章 | `List<Customer> findByPhoneSuffix(String last4)` |
+| SQL | `SELECT * FROM customer WHERE phone LIKE CONCAT('%', ?)`，用 `JdbcTemplate` + `RowMapper<Customer>` |
+| 輸入驗證 | `last4` 長度必須剛好 4 碼，否則拋 `IllegalArgumentException("必須輸入電話後四碼")` |
+
+### 第 8 週（unit-07 第 2 堂、unit-08）
+
+**`unit-07` 改用 Spring Data JPA `@Query`**（跟上週同一個查詢需求，比較兩種寫法）：
+
+```java
+@Query("SELECT c FROM Customer c WHERE c.phone LIKE CONCAT('%', :last4)")
+List<Customer> findByPhoneSuffix(@Param("last4") String last4);
+```
+
+**`unit-08` 轉帳失敗注入點**
+
+| 項目 | 內容 |
+|---|---|
+| 修改位置 | `TransferService.transfer(...)` |
+| 注入規則 | 扣款（`from.balance -= amount`）**之後**、入帳（`to.balance += amount`）**之前**，若 `simulateFailure == true`，拋出 `RuntimeException("模擬轉帳中途失敗")` |
+| 驗收標準 | 兩個帳戶的 `balance` 都要跟轉帳前一致（代表整筆回滾），畫面顯示「轉帳失敗，已回滾」而不是只顯示例外堆疊 |
+
+### 第 9 週（unit-09、unit-10）
+
+**`unit-09` AOP 切面**
+
+| 項目 | 內容 |
+|---|---|
+| Pointcut | `execution(* com.juitlearn.example.unit09.service..*(..))` |
+| Advice 類型 | `@Around` |
+| Log 格式 | `"[AOP] {方法名稱} 執行耗時 {毫秒} ms"` |
+
+**`unit-10` Batch `ItemProcessor`**
+
+| 項目 | 內容 |
+|---|---|
+| 介面 | `ItemProcessor<MemberRecord, MemberRecord>` |
+| 轉換規則 | 輸入的 `name` 欄位轉為大寫，其餘欄位原樣輸出 |
+| 串接位置 | 既有 Step 設定裡的 `.processor(...)` |
+
 ## 設計原則
 
 - **每一週的練習都是「延伸」，不是「重做」**：盡量延續上一個練習留下的程式碼／資料結構往下加功能，讓學員體會真實專案「逐步長出來」的感覱，而不是每週都從零開始的獨立小作業。
