@@ -8,7 +8,7 @@ Course material (not a single application) for a 96-hour "Java enterprise framew
 
 - `docs/unit-NN-*/README.md` — lecture notes per unit (plus `appendix/`, `supplementary/`). Each example's README links back to its unit's notes.
 - `examples/` — one standalone, runnable project per unit. **Detailed authoring rules live in `examples/README.md`; read it before adding or editing an example.**
-- `exercises/` — student exercises (currently empty).
+- `exercises/README.md` — the 96h/32-session curriculum mapped onto a 16-week, 6h/week (2 sessions/week) schedule, with one hands-on practice task per week that extends that week's `examples/` project (no separate solutions provided).
 - `capstone-project/` — only specs/API docs/ER diagrams. The capstone code lives in separate repos (`capstone-backend`, `capstone-frontend`).
 
 ## Commands

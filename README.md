@@ -18,7 +18,7 @@ java-enterprise-framework/
 │  ├─ appendix/            # 附錄：DB 連線設定、MySQL／Oracle 安裝、Java 工具語法
 │  └─ supplementary/       # 補充教材：設計模式、Stream API、Logger 等進階主題
 ├─ examples/       # 課堂範例：每個單元一個獨立、可直接 clone 執行的 Maven 或 Vite 專案，規則見 examples/README.md
-├─ exercises/      # 學員練習題與參考解答
+├─ exercises/      # 把 96 小時課程排成 16 週（每週 6 小時）的實務練習計畫
 └─ capstone-project/
    ├─ README.md    # 連結到 capstone-backend / capstone-frontend
    └─ docs/        # 專案規格、API 文件、ER 圖（前後端共用）
@@ -58,6 +58,12 @@ java-enterprise-framework/
 - **所有範例**：每個類別都有 Javadoc／JSDoc 說明用途，每個方法都有標準註解，Entity／DTO／props／state 等「使用物件」也都有欄位說明，詳見 `examples/README.md` 的程式碼註解規範。
 
 以上規則、每個範例的獨立專案結構與檢查清單，詳見 [`examples/README.md`](examples/README.md)。
+
+## 每週實務練習
+
+如果上課頻率是「一週一次、一次 6 小時」，上面的 96 小時／32 堂課程表可以剛好排成 **16 週**（每週 2 堂）。
+`exercises/README.md` 已經把每週對應到哪些單元、以及當週該做的實務練習（都是延伸當週的 `examples/` 範例，
+不是另一套獨立教材）整理成表格，詳見 [`exercises/README.md`](exercises/README.md)。
 
 ## 自動化測試（CI）
 
