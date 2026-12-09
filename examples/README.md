@@ -12,6 +12,16 @@
 
 這三個專案刻意讓學員能依序對照：「完全手寫」→「Spring 框架解決了 DI／MVC／JdbcTemplate，但容器組裝與伺服器啟動還是手動」→「Spring Boot 連容器組裝、伺服器啟動、資料庫初始化都自動化」。因此下面大部分規則（Spring Boot 版本基準、`com.juitlearn.example.<unitNN>` 套件命名等）**不適用**於這兩個前置專案的資料夾，這是刻意的例外，不是遺漏。
 
+### 補充範例（非課程單元）
+
+**`supplementary-google-oauth2-login/`**：Google OAuth2／OIDC 登入（Spring Security + Thymeleaf + Spring Data JPA），同樣不計入 96 小時，講義在 `docs/supplementary/google-oauth2-login/`。它是兩個刻意的例外：
+
+- **資料庫預設用 MySQL，不是 H2**（登入使用者與登入紀錄要真的寫進 MySQL）：SQL 放在 `sql/mysql/`，由 `spring.sql.init` 在啟動時執行 `schema.sql`（DROP + CREATE）與 `data.sql`（初始測試資料），應用關閉時由 `DatabaseShutdownCleaner` 執行 `drop.sql` 刪表。學員只需先建立資料庫 `google_login_demo`。
+- **金鑰不進版控**：`application.properties` 只放 `${GOOGLE_CLIENT_ID:...}` 這類 placeholder；真實值用環境變數（`GOOGLE_CLIENT_ID`、`GOOGLE_CLIENT_SECRET`、`DB_USERNAME`、`DB_PASSWORD`），或放在被 `.gitignore` 忽略的 `config/application.properties`（範本 `config/application.properties.example`，Spring Boot 自動讀取工作目錄下的 `config/`）。優先順序：環境變數 > `config/` 檔 > placeholder。
+- 因為需要 MySQL，CI 用獨立的 `maven-mysql-example` job（service container）而不是 `maven-examples` matrix。
+
+其餘規則（Lombok、springdoc、Javadoc、`StartupLinkPrinter`、只用 `application.properties`）照常適用。
+
 ## 固定規則
 
 1. **每個範例都是一個完整的 Maven 專案**，至少包含：
@@ -131,6 +141,7 @@
 
 - **Maven 範例**：`mvn compile` 編譯成功後，用對應指令啟動（`spring-boot-maven-plugin` 存在就跑 `mvn spring-boot:run`，否則跑 `mvn compile exec:java`——涵蓋兩個不是 Spring Boot 的 legacy 基準專案），接著在 60 秒內持續對 `http://localhost:8080/` 發 HTTP 請求，只要有任何回應（不論狀態碼）就視為啟動成功。
   - **例外**：如果這個範例是 Spring Boot 專案（有 `spring-boot-maven-plugin`）但**沒有** `spring-boot-starter-web` 依賴（例如 `unit-01-spring-intro`、`unit-10-spring-batch` 這種純 `CommandLineRunner`／Spring Batch Job，沒有內嵌伺服器、跑完本來就會自己結束的範例），CI 會改成看「能不能在 60 秒內正常結束（exit code 0）」，而不是去等一個永遠不會出現的 HTTP 回應——新增這類範例不用額外設定，CI 會自動用 `grep pom.xml` 判斷。
+- **需要資料庫的範例**（`supplementary-google-oauth2-login`）：放在獨立的 `maven-mysql-example` job，以 MySQL service container 提供資料庫，流程與上面相同（`mvn compile` → `spring-boot:run` → 60 秒內回應檢查）。
 - **React 範例**：`npm run build` 成功後，跑 `npm run preview` 並在 40 秒內對 `http://localhost:4173/` 做同樣的 HTTP 回應檢查。因為 React 範例都沒有 commit `package-lock.json`，`actions/setup-node` 沒有開 npm 依賴快取（開了會因為找不到 lockfile 直接報錯讓這個 step 失敗）。
 
 GitHub Actions runner 有完整對外網路，所以這是整個專案第一個真的連得到 Maven Central／npm registry、能做到實際編譯與啟動驗證的環境（平常開發用的 sandbox 連不到外網，只能等這裡才算真正驗證過）。失敗時會把啟動過程的 log 存成 workflow artifact，方便除錯。

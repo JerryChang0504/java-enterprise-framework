@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>使用者管理</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1>使用者管理（ADMIN）</h1>
+    <p class="nav"><a th:href="@{/}">首頁</a><a th:href="@{/profile}">個人資料</a><a th:href="@{/api/users}">/api/users（JSON）</a></p>
+    <table>
+      <tr><th>ID</th><th>姓名</th><th>Email</th><th>角色</th><th>首次登入</th><th>最近登入</th></tr>
+      <tr th:each="u : ${users}">
+        <td th:text="${u.id}"></td>
+        <td th:text="${u.name}"></td>
+        <td th:text="${u.email}"></td>
+        <td><span class="badge" th:classappend="${u.role == 'ADMIN'} ? 'badge-admin'" th:text="${u.role}"></span></td>
+        <td th:text="${#temporals.format(u.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+        <td th:text="${#temporals.format(u.lastLoginAt, 'yyyy-MM-dd HH:mm')}"></td>
+      </tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>最近 20 筆登入紀錄</h2>
+    <table>
+      <tr><th>時間</th><th>使用者</th><th>IP</th><th>User-Agent</th></tr>
+      <tr th:each="l : ${logs}">
+        <td th:text="${#temporals.format(l.loginAt, 'yyyy-MM-dd HH:mm:ss')}"></td>
+        <td th:text="${l.user.name}"></td>
+        <td th:text="${l.ipAddress}"></td>
+        <td th:text="${l.userAgent}"></td>
+      </tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>

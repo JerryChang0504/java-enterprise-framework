@@ -16,3 +16,7 @@ dist/
 
 # OS
 .DS_Store
+
+# Google OAuth2 範例的本機金鑰檔（保留 .example 範本）
+examples/supplementary-google-oauth2-login/config/*
+!examples/supplementary-google-oauth2-login/config/*.example

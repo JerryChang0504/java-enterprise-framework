@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <title>Google 登入範例</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1>Google OAuth2 登入範例</h1>
+    <p>示範以 Google 帳號登入（OpenID Connect），首次登入自動在 MySQL 建立使用者並記錄登入紀錄。</p>
+
+    <div sec:authorize="!isAuthenticated()">
+      <a class="btn btn-google" th:href="@{/oauth2/authorization/google}">使用 Google 登入</a>
+      <p class="alert" style="margin-top:16px">尚未設定 GOOGLE_CLIENT_ID／GOOGLE_CLIENT_SECRET 時，按下登入 Google 會顯示錯誤，請見 README 的設定步驟。</p>
+    </div>
+
+    <div sec:authorize="isAuthenticated()">
+      <p>已登入：<strong sec:authentication="name"></strong></p>
+      <a class="btn" th:href="@{/profile}">個人資料</a>
+      <a class="btn" sec:authorize="hasRole('ADMIN')" th:href="@{/admin/users}">使用者管理</a>
+      <form th:action="@{/logout}" method="post" style="display:inline">
+        <button class="btn btn-danger" type="submit">登出</button>
+      </form>
+    </div>
+  </div>
+  <div class="card">
+    <h2>相關連結</h2>
+    <p class="nav"><a th:href="@{/swagger-ui.html}">Swagger UI（API 文件）</a></p>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <title>個人資料</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1>個人資料</h1>
+    <p class="nav">
+      <a th:href="@{/}">首頁</a>
+      <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/users}">使用者管理</a>
+      <a th:href="@{/api/me}">/api/me（JSON）</a>
+    </p>
+    <img class="avatar" th:if="${appUser != null and appUser.pictureUrl != null}" th:src="${appUser.pictureUrl}" alt="avatar" referrerpolicy="no-referrer">
+    <table th:if="${appUser != null}">
+      <tr><th>姓名</th><td th:text="${appUser.name}"></td></tr>
+      <tr><th>Email</th><td th:text="${appUser.email}"></td></tr>
+      <tr><th>本地角色</th><td><span class="badge" th:classappend="${appUser.role == 'ADMIN'} ? 'badge-admin'" th:text="${appUser.role}"></span></td></tr>
+      <tr><th>首次登入</th><td th:text="${#temporals.format(appUser.createdAt, 'yyyy-MM-dd HH:mm:ss')}"></td></tr>
+      <tr><th>最近登入</th><td th:text="${#temporals.format(appUser.lastLoginAt, 'yyyy-MM-dd HH:mm:ss')}"></td></tr>
+    </table>
+    <form th:action="@{/logout}" method="post" style="margin-top:16px">
+      <button class="btn btn-danger" type="submit">登出</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Google 回傳的 ID Token claims</h2>
+    <table>
+      <tr><th>claim</th><th>值</th></tr>
+      <tr th:each="c : ${claims}"><td th:text="${c.key}"></td><td th:text="${c.value}"></td></tr>
+    </table>
+  </div>
+</div>
+</body>
+</html>

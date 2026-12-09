@@ -1,0 +1,8 @@
+﻿# 複製成 config/application.properties 並填入自己的值（該檔已被 .gitignore 忽略，不會進版控）。
+# 也可以改用環境變數：DB_USERNAME、DB_PASSWORD、GOOGLE_CLIENT_ID、GOOGLE_CLIENT_SECRET、ADMIN_EMAILS。
+# 注意：要在本範例資料夾下執行 mvn spring-boot:run，Spring Boot 才會讀到 ./config/。
+spring.datasource.username=root
+spring.datasource.password=你的MySQL密碼
+spring.security.oauth2.client.registration.google.client-id=你的用戶端ID.apps.googleusercontent.com
+spring.security.oauth2.client.registration.google.client-secret=GOCSPX-你的用戶端密鑰
+app.admin-emails=你的gmail@gmail.com

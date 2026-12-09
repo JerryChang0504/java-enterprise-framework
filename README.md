@@ -50,6 +50,10 @@ java-enterprise-framework/
 
 兩者接續到 `unit-04-layering-jpa`（Spring Boot + Spring Data JPA），組成「手寫 → Spring 框架 → Spring Boot」的三階段教學階梯，細節見 [`examples/README.md`](examples/README.md)。
 
+### 補充範例（不計入時數）
+
+- [`examples/supplementary-google-oauth2-login`](examples/supplementary-google-oauth2-login)：Google OAuth2／OpenID Connect 登入（Spring Security + Thymeleaf + MySQL）。首次登入自動建立使用者並記錄登入紀錄；啟動時建表與載入初始資料、關閉時刪表。講義與規格書（流程圖、API、資料庫、Google OAuth 認證）見 [`docs/supplementary/google-oauth2-login`](docs/supplementary/google-oauth2-login/README.md)。
+
 ### 本課程的幾個貫穿規則
 
 - **從 unit-03b 開始**：所有範例的 Entity／DTO／POJO 都改用 **Lombok**（`@Getter`/`@Setter`/`@NoArgsConstructor`/`@AllArgsConstructor`，視需要加 `@Builder`/`@Data`）撰寫，不再手寫樣板 getter/setter/建構子。

@@ -1,0 +1,18 @@
+body { font-family: "Microsoft JhengHei", Arial, sans-serif; background: #f3f4f6; margin: 0; color: #1f2937; }
+.container { max-width: 880px; margin: 40px auto; padding: 0 16px; }
+.card { background: #fff; border-radius: 10px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+h1, h2 { margin-top: 0; }
+.btn { display: inline-block; padding: 10px 18px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; text-decoration: none; cursor: pointer; font-size: 15px; }
+.btn:hover { background: #1d4ed8; }
+.btn-google { background: #fff; color: #374151; border: 1px solid #d1d5db; }
+.btn-google:hover { background: #f9fafb; }
+.btn-danger { background: #dc2626; }
+.btn-danger:hover { background: #b91c1c; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th, td { border-bottom: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; font-size: 14px; }
+th { background: #f9fafb; }
+.avatar { width: 72px; height: 72px; border-radius: 50%; }
+.badge { padding: 2px 8px; border-radius: 10px; font-size: 12px; background: #e5e7eb; }
+.badge-admin { background: #fde68a; }
+.nav a { margin-right: 14px; }
+.alert { padding: 10px 14px; border-radius: 6px; background: #fef3c7; color: #92400e; }
