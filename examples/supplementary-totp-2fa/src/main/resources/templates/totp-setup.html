@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>設定雙因素認證</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+  <div class="card" th:if="${!user.totpEnabled}">
+    <h1>設定雙因素認證</h1>
+    <ol>
+      <li>在手機安裝 Google Authenticator、Microsoft Authenticator 等 App。</li>
+      <li>掃描下方 QR Code（或手動輸入密鑰）。</li>
+      <li>輸入 App 上顯示的 6 位數動態碼，確認綁定成功。</li>
+    </ol>
+    <p class="alert" th:if="${param.error}">動態碼錯誤，請確認手機時間正確後重新輸入</p>
+    <p><img th:src="${qrDataUri}" alt="TOTP QR Code" width="220" height="220"></p>
+    <p>無法掃描時，手動輸入密鑰：<code th:text="${secret}"></code></p>
+    <form th:action="@{/totp/setup/confirm}" method="post">
+      <input type="text" name="code" inputmode="numeric" pattern="\d{6}" maxlength="6" required placeholder="123456">
+      <button class="btn" type="submit">確認並啟用</button>
+      <a th:href="@{/profile}">取消</a>
+    </form>
+  </div>
+  <div class="card" th:if="${user.totpEnabled}">
+    <h1>雙因素認證已啟用</h1>
+    <p>要停用請輸入目前的動態碼。</p>
+    <p class="alert" th:if="${param.error}">動態碼錯誤</p>
+    <form th:action="@{/totp/disable}" method="post">
+      <input type="text" name="code" inputmode="numeric" pattern="\d{6}" maxlength="6" required placeholder="123456">
+      <button class="btn btn-danger" type="submit">停用</button>
+      <a th:href="@{/profile}">返回</a>
+    </form>
+  </div>
+</div>
+</body>
+</html>

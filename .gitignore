@@ -20,3 +20,7 @@ dist/
 # Google OAuth2 ½d¨Òªº¥»¾÷ª÷Æ_ÀÉ¡]«O¯d .example ½d¥»¡^
 examples/supplementary-google-oauth2-login/config/*
 !examples/supplementary-google-oauth2-login/config/*.example
+
+# TOTP ç¯„ä¾‹çš„æœ¬æ©Ÿè³‡æ–™åº«å¯†ç¢¼æª”ï¼ˆä¿ç•™ .example ç¯„æœ¬ï¼‰
+examples/supplementary-totp-2fa/config/*
+!examples/supplementary-totp-2fa/config/*.example

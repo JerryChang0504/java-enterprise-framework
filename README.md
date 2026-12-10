@@ -53,6 +53,7 @@ java-enterprise-framework/
 ### 補充範例（不計入時數）
 
 - [`examples/supplementary-google-oauth2-login`](examples/supplementary-google-oauth2-login)：Google OAuth2／OpenID Connect 登入（Spring Security + Thymeleaf + MySQL）。首次登入自動建立使用者並記錄登入紀錄；啟動時建表與載入初始資料、關閉時刪表。講義與規格書（流程圖、API、資料庫、Google OAuth 認證）見 [`docs/supplementary/google-oauth2-login`](docs/supplementary/google-oauth2-login/README.md)。
+- [`examples/supplementary-totp-2fa`](examples/supplementary-totp-2fa)：TOTP 雙因素認證（Spring Security + Thymeleaf + MySQL）。帳號密碼登入後再輸入 Authenticator 的 6 位數動態碼；含綁定（QR Code）、錯誤次數上限與停用流程；啟動時建表與建立示範使用者、關閉時刪表。講義與規格書（流程圖、端點、資料庫、TOTP）見 [`docs/supplementary/totp-2fa`](docs/supplementary/totp-2fa/README.md)。
 
 ### 容器化實作範例（unit-18 延伸，不另計時數）
 

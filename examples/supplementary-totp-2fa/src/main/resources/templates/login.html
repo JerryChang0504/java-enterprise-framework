@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>登入</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1>登入（第 1 步：帳號密碼）</h1>
+    <p class="alert" th:if="${param.error}">帳號或密碼錯誤</p>
+    <p class="alert" th:if="${param.locked}">動態碼連續輸入錯誤次數過多，已強制登出，請重新登入</p>
+    <p th:if="${param.logout}">已登出</p>
+    <form th:action="@{/login}" method="post">
+      <p><label>帳號<br><input type="text" name="username" autofocus required></label></p>
+      <p><label>密碼<br><input type="password" name="password" required></label></p>
+      <button class="btn" type="submit">登入</button>
+      <a th:href="@{/}">回首頁</a>
+    </form>
+  </div>
+</div>
+</body>
+</html>

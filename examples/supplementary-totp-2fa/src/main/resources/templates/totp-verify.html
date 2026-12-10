@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>輸入動態碼</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1>登入（第 2 步：動態碼）</h1>
+    <p>請開啟 Authenticator App，輸入「<span th:text="${#authentication.name}"></span>」目前顯示的 6 位數動態碼。</p>
+    <p class="alert" th:if="${param.error}">動態碼錯誤或已過期，請輸入最新的一組</p>
+    <form th:action="@{/totp/verify}" method="post">
+      <p><input type="text" name="code" inputmode="numeric" pattern="\d{6}" maxlength="6" autocomplete="one-time-code" autofocus required placeholder="123456"></p>
+      <button class="btn" type="submit">驗證</button>
+    </form>
+    <form th:action="@{/logout}" method="post" style="margin-top:12px">
+      <button class="btn btn-danger" type="submit">取消並登出</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

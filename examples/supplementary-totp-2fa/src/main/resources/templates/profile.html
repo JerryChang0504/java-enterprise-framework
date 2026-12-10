@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>個人頁</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1>個人頁</h1>
+    <p class="alert" th:if="${param.enabled}">已啟用雙因素認證，下次登入需要動態碼</p>
+    <p class="alert" th:if="${param.disabled}">已停用雙因素認證</p>
+    <table>
+      <tr><th>帳號</th><td th:text="${user.username}"></td></tr>
+      <tr><th>雙因素認證（TOTP）</th>
+          <td><span class="badge" th:classappend="${user.totpEnabled} ? 'badge-admin'" th:text="${user.totpEnabled} ? '已啟用' : '未啟用'"></span></td></tr>
+      <tr><th>建立時間</th><td th:text="${#temporals.format(user.createdAt, 'yyyy-MM-dd HH:mm:ss')}"></td></tr>
+    </table>
+    <p style="margin-top:16px">
+      <a class="btn" th:href="@{/totp/setup}" th:text="${user.totpEnabled} ? '管理雙因素認證' : '設定雙因素認證'"></a>
+      <a th:href="@{/}">首頁</a>
+    </p>
+    <form th:action="@{/logout}" method="post">
+      <button class="btn btn-danger" type="submit">登出</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

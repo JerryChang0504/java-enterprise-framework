@@ -119,17 +119,25 @@ jobs:
           path: ${{ matrix.example }}/app.log
           if-no-files-found: ignore
 
-  # 需要 MySQL 的範例不放進上面的 maven-examples matrix（該 job 沒有資料庫），獨立成一個 job，
+  # 需要 MySQL 的範例不放進上面的 maven-examples matrix（該 job 沒有資料庫），獨立成這個 job（自己的 matrix，每個範例帶自己的資料庫名稱），
   # 用 GitHub Actions 的 service container 起 MySQL。資料表由應用啟動時的 schema.sql 建立，這裡只需建好資料庫。
   maven-mysql-example:
-    name: "Maven + MySQL: examples/supplementary-google-oauth2-login"
+    name: "Maven + MySQL: ${{ matrix.example }}"
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - example: examples/supplementary-google-oauth2-login
+            database: google_login_demo
+          - example: examples/supplementary-totp-2fa
+            database: totp_demo
     services:
       mysql:
         image: mysql:8.0
         env:
           MYSQL_ROOT_PASSWORD: root
-          MYSQL_DATABASE: google_login_demo
+          MYSQL_DATABASE: ${{ matrix.database }}
         ports:
           - 3306:3306
         options: >-
@@ -150,14 +158,14 @@ jobs:
           distribution: temurin
           java-version: "17"
           cache: maven
-          cache-dependency-path: examples/supplementary-google-oauth2-login/pom.xml
+          cache-dependency-path: ${{ matrix.example }}/pom.xml
 
       - name: Compile
-        working-directory: examples/supplementary-google-oauth2-login
+        working-directory: ${{ matrix.example }}
         run: mvn -B -ntp -q compile
 
       - name: Start and smoke-test (expects a response within 60s; any HTTP status counts as "started")
-        working-directory: examples/supplementary-google-oauth2-login
+        working-directory: ${{ matrix.example }}
         run: |
           set -e
           mvn -B -ntp spring-boot:run > app.log 2>&1 &
@@ -182,8 +190,8 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: app-log-google-oauth2-login
-          path: examples/supplementary-google-oauth2-login/app.log
+          name: "app-log-mysql-${{ strategy.job-index }}"
+          path: ${{ matrix.example }}/app.log
           if-no-files-found: ignore
 
   react-examples:
