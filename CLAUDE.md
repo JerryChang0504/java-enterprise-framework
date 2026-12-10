@@ -8,7 +8,7 @@ Course material (not a single application) for a 96-hour "Java enterprise framew
 
 - `docs/unit-NN-*/README.md` — lecture notes per unit (plus `appendix/`, `supplementary/`). Each example's README links back to its unit's notes.
 - `examples/` — one standalone, runnable project per unit. **Detailed authoring rules live in `examples/README.md`; read it before adding or editing an example.**
-- `docs/unit-06c-testing/` and `docs/unit-08b-security-jwt/` are new lecture units (examples not built yet); Spring Batch (`unit-10`) is now supplementary. Course hours stay 96h/32 sessions.
+- `docs/unit-06c-testing/` + `examples/unit-06c-testing` and `docs/unit-08b-security-jwt/` + `examples/unit-08b-security-jwt` are the new testing / Spring Security + JWT units; Spring Batch (`unit-10`) is now supplementary. Course hours stay 96h/32 sessions.
 - `exercises/README.md` — the 96h/32-session curriculum mapped onto a 16-week, 6h/week (2 sessions/week) schedule, with one hands-on practice task per week that extends that week's `examples/` project (no separate solutions provided).
 - `capstone-project/` — only specs/API docs/ER diagrams (`docs/spec.md` is the individual mini e-commerce capstone spec: JWT, tests required, docker compose acceptance). The capstone code lives in separate repos (`capstone-backend`, `capstone-frontend`).
 
@@ -16,7 +16,7 @@ Course material (not a single application) for a 96-hour "Java enterprise framew
 
 Run from inside a single example directory (never from the repo root). **Every example has automated tests and a `TESTING.md`** (diagrams + steps; index table in `examples/README.md` → 所有範例的測試總覽): `mvn test` for Maven examples (also inside `exp-*` lab sub-projects), `npm test` (Vitest) for React examples; the two legacy projects test with plain JUnit 5 (+ spring-test for `legacy-spring-mvc-crud`).
 
-- Spring Boot examples (`unit-01` … `unit-10`): `mvn spring-boot:run`; tests/compile via `mvn test` / `mvn compile`. Single test: `mvn test -Dtest=ClassName#method`.
+- Spring Boot examples (`unit-01` … `unit-10`, incl. `unit-06c`, `unit-08b`): `mvn spring-boot:run`; tests/compile via `mvn test` / `mvn compile`. Single test: `mvn test -Dtest=ClassName#method`.
 - React examples (`unit-11` … `unit-18`): `npm install && npm run dev` (http://localhost:5173); verify build with `npm run build && npm run preview`.
 - `supplementary-google-oauth2-login` (Spring Boot + Spring Security OAuth2 client, Thymeleaf, **MySQL**): `mvn spring-boot:run`. Needs MySQL with an empty database `google_login_demo` (tables are created at startup from `sql/mysql/schema.sql`, seeded by `data.sql`, dropped on shutdown by `DatabaseShutdownCleaner`). Secrets come from env vars `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET`/`DB_USERNAME`/`DB_PASSWORD`, or from the git-ignored `config/application.properties` (template: `config/application.properties.example`, auto-read from the working dir) — never commit real keys. Docs: `docs/supplementary/google-oauth2-login/README.md` (flow diagrams, API spec, DB spec, Google OAuth spec).
 - `unit-18-container-deploy` (Docker; backend + frontend + MySQL): run from its directory with `docker compose up --build` (no `.env` needed — every variable has a default; ports 3000/8080/3307). Without Docker: `backend/` → `mvn spring-boot:run -Dspring-boot.run.profiles=h2`, `frontend/` → `npm install && npm run dev`. Tests: `mvn test` in `backend/`, `npm test` in `frontend/`.

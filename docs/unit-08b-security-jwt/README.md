@@ -1,7 +1,6 @@
 # 08b. Spring Security + JWT：登入與角色授權
 
-> 本單元共 2 堂（6 小時），放在 unit-08 之後、React 串接 API 之前。
-> 範例專案（`examples/unit-08b-security-jwt`）尚在製作中；在完成前，可先閱讀補充範例 `supplementary-totp-2fa`（Spring Security 設定與 BCrypt）。
+> 本單元共 2 堂（6 小時），放在 unit-08 之後、React 串接 API 之前。範例：[`examples/unit-08b-security-jwt`](../../examples/unit-08b-security-jwt/README.md)（測試 13 個，含 `TESTING.md`）。
 
 ## 學習目標
 
