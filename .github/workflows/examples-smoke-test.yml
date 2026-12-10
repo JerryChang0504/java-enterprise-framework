@@ -35,8 +35,10 @@ jobs:
           - examples/unit-05-thymeleaf/exp-book-lab
           - examples/unit-06-restful-api
           - examples/unit-06b-swagger
+          - examples/unit-06c-testing
           - examples/unit-07-db-access
           - examples/unit-08-transaction
+          - examples/unit-08b-security-jwt
           - examples/unit-09-aop
           - examples/unit-10-spring-batch
           - examples/legacy-jsp-servlet-crud

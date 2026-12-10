@@ -212,7 +212,7 @@ List<Customer> findByPhoneSuffix(@Param("last4") String last4);
 | 測試 | 用 MockMvc 驗證：登入成功、密碼錯誤 401、無 token 401、USER 刪除 403、ADMIN 刪除成功 |
 | Swagger | 在 `/swagger-ui.html` 能帶入 Bearer token 後 Try it out |
 
-> 本單元的範例程式（`examples/unit-06c-testing`、`examples/unit-08b-security-jwt`）尚在製作中；在範例完成前，請以講義 `docs/unit-06c-testing`、`docs/unit-08b-security-jwt` 的步驟，在 `unit-06-restful-api` 上自行延伸。
+> 練習請在 `examples/unit-06-restful-api`（或直接延伸 `examples/unit-08b-security-jwt`）上進行；範例的寫法可對照 `examples/unit-06c-testing`（測試）與 `examples/unit-08b-security-jwt`（登入與授權）。
 
 ## 設計原則
 

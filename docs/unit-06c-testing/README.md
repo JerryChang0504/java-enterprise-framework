@@ -1,7 +1,7 @@
 # 06c. 自動化測試：JUnit 5、Mockito、MockMvc
 
 > 本單元共 2 堂（6 小時），放在 unit-06b 之後，用 REST 範例來教。
-> 範例專案（`examples/unit-06c-testing`）尚在製作中；在完成前，請直接閱讀本課程所有範例內已附的測試與各自的 `TESTING.md`。
+> 範例：[`examples/unit-06c-testing`](../../examples/unit-06c-testing/README.md)（四種層級的測試對照，含 `TESTING.md`）。本課程其他範例也都附有測試，可對照閱讀。
 
 ## 學習目標
 
