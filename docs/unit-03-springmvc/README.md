@@ -1,5 +1,7 @@
 # 03. SpringMVC 介紹
 
+> **課程安排**：unit-03 現為 1 堂（3 小時）。JSP 你在 Java EE 已經學過，課堂只示範 Spring MVC 怎麼對應；`exp-login-lab` 改為課後練習。
+
 > 原始講義：https://hackmd.io/uCpVz44yTS6AIHESROhaHg
 
 ## 學習目標

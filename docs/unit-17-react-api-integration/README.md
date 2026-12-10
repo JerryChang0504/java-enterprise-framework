@@ -37,7 +37,7 @@
   }
   ```
   `unit-06-restful-api` 範例已經加上這段設定，`unit-17-react-api-integration` 的前端才能直接呼叫它，不需要額外的代理伺服器。
-- **Token（JWT）驗證銜接（概念介紹）**：正式系統通常會在登入成功後，由後端發回一組 JWT（JSON Web Token），前端把它存起來（例如 `localStorage` 或記憶體），之後每次打 API 都在 Header 帶上 `Authorization: Bearer <token>`；後端驗證 Token 有效才放行。這堂課先建立「軸端呼叫真實 API」的骨架，完整的登入／驗證流程留給後續進階延伸，先理解概念即可。
+- **Token（JWT）驗證銜接（概念介紹）**：正式系統通常會在登入成功後，由後端發回一組 JWT（JSON Web Token），前端把它存起來（例如 `localStorage` 或記憶體），之後每次打 API 都在 Header 帶上 `Authorization: Bearer <token>`；後端驗證 Token 有效才放行。後端怎麼簽發與驗證 JWT，請先學 [unit-08b Spring Security + JWT](../unit-08b-security-jwt/README.md)；這堂課負責前端的部分：登入後保存 token、在每個請求帶上 `Authorization` Header、收到 401 時導回登入頁。
 
 ## 常見問題
 

@@ -1,5 +1,7 @@
 # Unit 10 - Spring Batch
 
+> Spring Batch 現為補充教材（不佔課堂時數），可自行閱讀與執行。
+
 ## 這個範例示範什麼
 
 一個最基本的 Spring Batch Job（`importMembersJob`），由一個 Step

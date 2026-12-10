@@ -1,5 +1,7 @@
 # Git 介紹
 
+> **課程安排**：unit-00 現為 1 堂（3 小時）。Git 基礎請課前自學，課堂以示範與練習為主。
+
 > 原始講義：https://hackmd.io/9H3GM37cSLiVhLgHZw1FXg
 
 ## 學習目標
