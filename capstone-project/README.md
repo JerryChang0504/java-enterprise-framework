@@ -1,18 +1,35 @@
-# 期末實作專案
+# 期末實作專案：迷你電商系統（個人專題）
 
-前後端分離的企業級應用程式，分別以獨立 Repository 管理：
+每位學員**獨立完成**一個前後端分離的迷你電商，串起整個課程的技能：分層、JPA、REST、Transaction、Spring Security + JWT、自動化測試、React、Docker。
+
+## 先看哪一份文件？
+
+1. [`docs/spec.md`](docs/spec.md)：**專案規格**——功能需求、資料庫 ER 圖、API 規格、前端頁面、測試要求、容器化驗收、時程與評分。開始前請完整讀過一次。
+2. 本頁下方的「程式碼放在哪裡」。
+3. 容器化怎麼做：先在自己電腦跑過 [`examples/unit-18-container-deploy`](../examples/unit-18-container-deploy/README.md)。
+
+## 程式碼放在哪裡
+
+前後端分別放在獨立的 Repository：
 
 - 後端（Java / Spring Boot）：[capstone-backend](https://github.com/JerryChang0504/capstone-backend)
 - 前端（React）：[capstone-frontend](https://github.com/JerryChang0504/capstone-frontend)
 
-本資料夾只放兩個 Repo 共用的專案文件（見 `docs/`），不放程式碼。
+本資料夾只放共用的專案文件，不放程式碼。
 
-## docs/ 內容
+## 驗收一句話
 
-- `api-spec.md` 或 `openapi.yaml`：API 規格（前後端共用契約）
-- `er-diagram.png`：資料庫 ER 圖
-- `architecture.md`：系統架構說明（含兩個 Repo 如何協作）
+在乾淨環境執行 `docker compose up`，就能從瀏覽器完成**註冊、登入、下單**；`mvn test` 與 `npm test` 都要通過。
 
 ## 技術棧備註
 
-延續 `examples/` 的規則（見 `docs/unit-06b-swagger/README.md`），`capstone-backend` 從建立起就應該加入 `springdoc-openapi-starter-webmvc-ui`，讓期末專案的 API 也能直接提供 Swagger UI 文件，不要等到後期才補。
+- 延續 `examples/` 的規則（見 [`docs/unit-06b-swagger/README.md`](../docs/unit-06b-swagger/README.md)）：後端從建立專案起就加入 `springdoc-openapi-starter-webmvc-ui`，不要等到後期才補 Swagger。
+- 登入與授權見 [unit-08b](../docs/unit-08b-security-jwt/README.md)，測試見 [unit-06c](../docs/unit-06c-testing/README.md)。
+
+## docs/ 內容
+
+| 檔案 | 說明 | 狀態 |
+|---|---|---|
+| `spec.md` | 專案規格（含 ER 圖、API、評分） | 已提供 |
+| `api-spec.md` 或 `openapi.yaml` | 你自己這組實作後的 API 規格（前後端共用契約） | 由學員在第 14 週依 `spec.md` 草擬 |
+| `architecture.md` | 系統架構說明 | 由學員撰寫 |

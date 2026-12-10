@@ -1,5 +1,7 @@
 # 資料庫操作技術
 
+> **課程安排**：unit-07 現為 1 堂（3 小時），課堂以 Spring Data JPA 為主；JdbcTemplate 與 MyBatis 請閱讀本講義，課堂只做概覽。
+
 > 原始講義：https://hackmd.io/HGEZU72eRjSEiq9_h82mCA
 
 ## 學習目標

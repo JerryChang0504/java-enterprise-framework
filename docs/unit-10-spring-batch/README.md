@@ -1,5 +1,7 @@
 # Spring Batch 批次處理
 
+> **課程安排**：Spring Batch 現為**補充教材**（不佔課堂時數），請自行閱讀並執行範例。
+
 > 原始講義：https://hackmd.io/JFM5-WuZRj2FYWWPZ461uA
 
 ## 學習目標
