@@ -177,6 +177,14 @@ npm test                                                # 3 個測試
 - 映像建置時跳過測試（`-DskipTests`）以加快速度；測試請在開發階段執行 `mvn test`、`npm test`。
 - h2 profile 與 `h2` 相依僅供免 Docker 開發，不影響容器執行（容器使用 MySQL）。
 
+## 測試
+
+```bash
+cd backend && mvn test；cd ../frontend && npm test
+```
+
+共 14 個自動化測試。含流程圖、逐步操作、預期結果、故意弄壞程式的驗證實驗與失敗排查，請看 **[TESTING.md](TESTING.md)**。
+
 ## 對應講義
 
 [`docs/unit-18-container-deploy/README.md`](../../docs/unit-18-container-deploy/README.md)（容器 vs VM、image／container／volume／network、多階段 Dockerfile、nginx 反向代理、compose 啟動順序圖）。

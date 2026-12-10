@@ -217,6 +217,14 @@ JSP 放在 `WEB-INF/views` 下（瀏覽器不能直接用 URL 存取，必須透
 
 **注意**：請勿把真實的資料庫密碼提交到版本控制；範例裡的密碼僅供本機測試。
 
+## 測試
+
+```bash
+mvn test
+```
+
+共 4 個自動化測試。含流程圖、逐步操作、預期結果、故意弄壞程式的驗證實驗與失敗排查，請看 **[TESTING.md](TESTING.md)**。
+
 ## 對應講義
 
 延伸閱讀與課堂練習建議，請見 [`docs/legacy-spring-mvc-crud/README.md`](../../docs/legacy-spring-mvc-crud/README.md)。

@@ -76,7 +76,7 @@ java-enterprise-framework/
 
 ## 自動化測試（CI）
 
-`.github/workflows/examples-smoke-test.yml` 會在每次 push／PR 時，對每個 Maven 範例跑 `mvn compile` + 啟動後用 HTTP 請求確認「有正常回應」，對每個 React 範例跑 `npm run build` + `npm run preview` 後做同樣的啟動確認，另外有一個 job 對 `unit-18-container-deploy` 跑後端／前端測試與 `docker compose up --build --wait` 的整體啟動確認——也就是本文件開頭提到的「至少確認可以正常啟動」的自動化檢查。這是整個專案第一個真的連得到 Maven Central／npm registry 的環境（開發用的 sandbox 連不到外網，只能等這裡才算真正驗證過建置結果）。新增範例時記得把它加進 workflow 的 matrix 清單，細節見 `examples/README.md`。
+`.github/workflows/examples-smoke-test.yml` 會在每次 push／PR 時，對每個 Maven 範例先跑 `mvn test`（每個範例都有自動化測試與 `TESTING.md` 圖文測試說明，總表見 `examples/README.md`）再跑 `mvn compile` + 啟動後用 HTTP 請求確認「有正常回應」，對每個 React 範例先跑 `npm test` 再跑 `npm run build` + `npm run preview` 後做同樣的啟動確認，另外有一個 job 對 `unit-18-container-deploy` 跑後端／前端測試與 `docker compose up --build --wait` 的整體啟動確認——也就是本文件開頭提到的「至少確認可以正常啟動」的自動化檢查。這是整個專案第一個真的連得到 Maven Central／npm registry 的環境（開發用的 sandbox 連不到外網，只能等這裡才算真正驗證過建置結果）。新增範例時記得把它加進 workflow 的 matrix 清單，細節見 `examples/README.md`。
 
 ## 附錄（docs/appendix/）
 

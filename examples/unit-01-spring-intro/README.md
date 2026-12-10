@@ -110,6 +110,14 @@ public GreetingService(GreetingFormatter formatter) {
 3. 看終端機輸出：會印出一行由 `GreetingService` 透過注入的 `GreetingFormatter`
    組出來的招呼訊息，程式印完就會正常結束（沒有開 HTTP port）
 
+## 測試
+
+```bash
+mvn test
+```
+
+共 3 個自動化測試。含流程圖、逐步操作、預期結果、故意弄壞程式的驗證實驗與失敗排查，請看 **[TESTING.md](TESTING.md)**。
+
 ## 對應講義
 
 [docs/unit-01-spring-intro/README.md](../../docs/unit-01-spring-intro/README.md)

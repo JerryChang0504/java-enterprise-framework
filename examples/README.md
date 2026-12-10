@@ -79,6 +79,42 @@
 13. **每個 Spring Boot 範例只用 `application.properties`**（含 `application-mysql.properties`／`application-oracle.properties` 等 profile 檔），**不要再附 `application.yml`**。本課程原本每個範例同時維護 `.yml` 與 `.properties` 兩份（Spring Boot 同一位置同時讀到兩種格式時 `.properties` 會蓋過 `.yml` 的同名設定），但兩份檔案各自獨立、沒有單一事實來源，容易長期不同步，所以後來把 `.yml` 全部拿掉，只留下實際生效的 `.properties`。YAML／Properties 的語法對照教材仍保留在 `docs/appendix/yaml-vs-properties/README.md`，純作參考用。前置參考專案（`legacy-jsp-servlet-crud`、`legacy-spring-mvc-crud`）不是 Spring Boot 專案，從一開始就沒有 `application.yml`，不適用這條規則。
 14. **每個有 Web 畫面／端點的 Spring Boot 範例，啟動完成後要在 terminal 印出入口頁面連結**：在 `config/` 套件下放一個 `StartupLinkPrinter`（`@Component`，實作 `ApplicationListener<WebServerInitializedEvent>`），用事件取得內嵌 Tomcat 實際的連接埠，印出 `http://localhost:<port><入口路徑>`（有 springdoc 的範例多印一行 Swagger UI），學員在 VS Code／終端機直接點擊即可開啟。純 console 範例（`unit-01-spring-intro`、`unit-10-spring-batch`）沒有 Web，不需要。兩個前置參考專案（`legacy-jsp-servlet-crud`、`legacy-spring-mvc-crud`）本來就在 `Main.java` 啟動後自行印出連結；React 範例由 Vite（`npm run dev`／`npm run preview`）自己印出 Local 網址，不用另外處理。
 
+## 所有範例的測試總覽
+
+每個範例都附有自動化測試與一份 `TESTING.md`（測試範圍圖、測試流程圖、逐步操作與預期結果、「故意弄壞一行程式」驗證實驗、失敗排查）。在範例資料夾內執行下表的指令即可。
+
+| 範例 | 測試指令 | 測試數 | 測試流程說明 |
+|---|---|---|---|
+| `unit-01-spring-intro` | `mvn test` | 3 | [TESTING.md](unit-01-spring-intro/TESTING.md) |
+| `unit-02-springboot-intro` | `mvn test` | 2 | [TESTING.md](unit-02-springboot-intro/TESTING.md) |
+| `unit-03-springmvc` | `mvn test` | 2 | [TESTING.md](unit-03-springmvc/TESTING.md) |
+| `unit-03-springmvc/exp-login-lab` | `mvn test` | 5 | [TESTING.md](unit-03-springmvc/exp-login-lab/TESTING.md) |
+| `unit-03b-lombok` | `mvn test` | 4 | [TESTING.md](unit-03b-lombok/TESTING.md) |
+| `unit-04-layering-jpa` | `mvn test` | 5 | [TESTING.md](unit-04-layering-jpa/TESTING.md) |
+| `unit-05-thymeleaf` | `mvn test` | 2 | [TESTING.md](unit-05-thymeleaf/TESTING.md) |
+| `unit-05-thymeleaf/exp-book-lab` | `mvn test` | 4 | [TESTING.md](unit-05-thymeleaf/exp-book-lab/TESTING.md) |
+| `unit-06-restful-api` | `mvn test` | 5 | [TESTING.md](unit-06-restful-api/TESTING.md) |
+| `unit-06b-swagger` | `mvn test` | 4 | [TESTING.md](unit-06b-swagger/TESTING.md) |
+| `unit-07-db-access` | `mvn test` | 4 | [TESTING.md](unit-07-db-access/TESTING.md) |
+| `unit-08-transaction` | `mvn test` | 5 | [TESTING.md](unit-08-transaction/TESTING.md) |
+| `unit-09-aop` | `mvn test` | 3 | [TESTING.md](unit-09-aop/TESTING.md) |
+| `unit-10-spring-batch` | `mvn test` | 3 | [TESTING.md](unit-10-spring-batch/TESTING.md) |
+| `legacy-jsp-servlet-crud` | `mvn test` | 4 | [TESTING.md](legacy-jsp-servlet-crud/TESTING.md) |
+| `legacy-spring-mvc-crud` | `mvn test` | 4 | [TESTING.md](legacy-spring-mvc-crud/TESTING.md) |
+| `supplementary-google-oauth2-login` | `mvn test` | 5 | [TESTING.md](supplementary-google-oauth2-login/TESTING.md) |
+| `supplementary-totp-2fa` | `mvn test` | 5 | [TESTING.md](supplementary-totp-2fa/TESTING.md) |
+| `unit-11-react-env-setup` | `npm test` | 2 | [TESTING.md](unit-11-react-env-setup/TESTING.md) |
+| `unit-12-react-basics` | `npm test` | 4 | [TESTING.md](unit-12-react-basics/TESTING.md) |
+| `unit-13-react-state-events` | `npm test` | 5 | [TESTING.md](unit-13-react-state-events/TESTING.md) |
+| `unit-14-react-hooks` | `npm test` | 5 | [TESTING.md](unit-14-react-hooks/TESTING.md) |
+| `unit-15-react-router` | `npm test` | 6 | [TESTING.md](unit-15-react-router/TESTING.md) |
+| `unit-16-react-context` | `npm test` | 4 | [TESTING.md](unit-16-react-context/TESTING.md) |
+| `unit-17-react-api-integration` | `npm test` | 8 | [TESTING.md](unit-17-react-api-integration/TESTING.md) |
+| `unit-18-react-build-deploy` | `npm test` | 5 | [TESTING.md](unit-18-react-build-deploy/TESTING.md) |
+| `unit-18-container-deploy` | `backend: mvn test／frontend: npm test` | 14 | [TESTING.md](unit-18-container-deploy/TESTING.md) |
+
+測試慣例：Maven 範例使用 `spring-boot-starter-test`（JUnit 5、Mockito、AssertJ、MockMvc），預設用 H2 記憶體資料庫，不需另外安裝資料庫；React 範例使用 Vitest + jsdom + React Testing Library，執行 `npm test`（`package.json` 有 `test` 腳本，`src/setupTests.js` 負責載入 jest-dom 並在每個測試後清理畫面）。JSP 畫面無法由 MockMvc 渲染，測試改驗證 view 名稱與 model。
+
 ## 新增範例時的檢查清單（Maven／Spring Boot 範例）
 
 - [ ] `pom.xml` 可以單獨被識別為一個 Maven 專案（`groupId`/`artifactId`/`version` 都有填）
@@ -90,7 +126,8 @@
 - [ ] 若有 Entity／DTO／POJO，從 unit-03b 之後的範例要用 Lombok 註解撰寫，不手寫樣板 getter/setter/建構子
 - [ ] 只有 `application.properties`（含 profile 檔），沒有 `application.yml`
 - [ ] 有 Web 端點的範例有 `StartupLinkPrinter`，啟動後會在 terminal 印出入口頁面連結
-- [ ] 已加進 `.github/workflows/examples-smoke-test.yml` 的 Maven matrix 清單（`maven-examples` job），讓 CI 自動跑 `mvn compile` + 啟動 smoke test
+- [ ] 已加進 `.github/workflows/examples-smoke-test.yml` 的 Maven matrix 清單（`maven-examples` job），讓 CI 自動跑 `mvn test`、`mvn compile` + 啟動 smoke test
+- [ ] 有自動化測試與 `TESTING.md`（圖＋文字＋操作步驟），並加進上方「所有範例的測試總覽」表
 
 ## React 範例建置規則（unit-11～18）
 
@@ -138,7 +175,8 @@
 - [ ] `README.md` 有寫「怎麼執行」
 - [ ] 沒有引用到 `examples/` 以外的程式碼或共用 `node_modules`
 - [ ] 每個元件／Hook／工具函式都有 JSDoc；重要的 props／state／Context 物件都有欄位說明
-- [ ] 已加進 `.github/workflows/examples-smoke-test.yml` 的 React matrix 清單（`react-examples` job），讓 CI 自動跑 `npm run build` + `npm run preview` 啟動 smoke test
+- [ ] 已加進 `.github/workflows/examples-smoke-test.yml` 的 React matrix 清單（`react-examples` job），讓 CI 自動跑 `npm test`、`npm run build` + `npm run preview` 啟動 smoke test
+- [ ] `package.json` 有 `test` 腳本（Vitest），並有 `TESTING.md`（圖＋文字＋操作步驟），加進「所有範例的測試總覽」表
 
 ## 容器化範例（unit-18-container-deploy）
 
@@ -148,17 +186,17 @@
 - **clone 即跑**：所有設定用 `${變數:-預設值}`，不需建立 `.env`；`.env.example` 只在要改密碼／埠號時使用。
 - 例外一：`frontend/` **有 commit `package-lock.json`**（Dockerfile 用 `npm ci` 讓映像建置可重現）；其他 React 範例仍不提供 lockfile。
 - 例外二：`backend/` 另有 `h2` profile（`mvn spring-boot:run -Dspring-boot.run.profiles=h2`）供沒裝 Docker 時開發；`sql/h2/` 內容與 `db/mysql/` 相同。
-- 例外三：本範例附有自動化測試（後端 JUnit 5／Mockito／MockMvc／`@DataJpaTest`，前端 Vitest），其他範例目前沒有。
+- 例外三：本範例的測試分三層（後端 `mvn test`、前端 `npm test`、compose 冒煙測試），`TESTING.md` 一併說明；測試用的 `package-lock.json` 也只有這個範例有。
 - CI：不在 `maven-examples`／`react-examples` matrix，由獨立的 `container-example` job 負責（跑測試、`docker compose up --build --wait`、檢查前端與經過 nginx 轉送的 API）。
 
 ## 自動化測試（CI）
 
 `.github/workflows/examples-smoke-test.yml` 對 matrix 清單裡的每個範例做「至少能正常啟動」的自動化檢查：
 
-- **Maven 範例**：`mvn compile` 編譯成功後，用對應指令啟動（`spring-boot-maven-plugin` 存在就跑 `mvn spring-boot:run`，否則跑 `mvn compile exec:java`——涵蓋兩個不是 Spring Boot 的 legacy 基準專案），接著在 60 秒內持續對 `http://localhost:8080/` 發 HTTP 請求，只要有任何回應（不論狀態碼）就視為啟動成功。
+- **Maven 範例**：先跑 `mvn test`（含 `exp-*` 實驗專案），再 `mvn compile` 編譯成功後，用對應指令啟動（`spring-boot-maven-plugin` 存在就跑 `mvn spring-boot:run`，否則跑 `mvn compile exec:java`——涵蓋兩個不是 Spring Boot 的 legacy 基準專案），接著在 60 秒內持續對 `http://localhost:8080/` 發 HTTP 請求，只要有任何回應（不論狀態碼）就視為啟動成功。
   - **例外**：如果這個範例是 Spring Boot 專案（有 `spring-boot-maven-plugin`）但**沒有** `spring-boot-starter-web` 依賴（例如 `unit-01-spring-intro`、`unit-10-spring-batch` 這種純 `CommandLineRunner`／Spring Batch Job，沒有內嵌伺服器、跑完本來就會自己結束的範例），CI 會改成看「能不能在 60 秒內正常結束（exit code 0）」，而不是去等一個永遠不會出現的 HTTP 回應——新增這類範例不用額外設定，CI 會自動用 `grep pom.xml` 判斷。
 - **需要資料庫的範例**（`supplementary-google-oauth2-login`、`supplementary-totp-2fa`）：放在獨立的 `maven-mysql-example` job（自己的 matrix，每個範例帶自己的資料庫名稱），以 MySQL service container 提供資料庫，流程與上面相同（`mvn compile` → `spring-boot:run` → 60 秒內回應檢查）。
-- **React 範例**：`npm run build` 成功後，跑 `npm run preview` 並在 40 秒內對 `http://localhost:4173/` 做同樣的 HTTP 回應檢查。因為 React 範例都沒有 commit `package-lock.json`，`actions/setup-node` 沒有開 npm 依賴快取（開了會因為找不到 lockfile 直接報錯讓這個 step 失敗）。
+- **React 範例**：先跑 `npm test`，再 `npm run build` 成功後，跑 `npm run preview` 並在 40 秒內對 `http://localhost:4173/` 做同樣的 HTTP 回應檢查。因為 React 範例都沒有 commit `package-lock.json`，`actions/setup-node` 沒有開 npm 依賴快取（開了會因為找不到 lockfile 直接報錯讓這個 step 失敗）。
 
 GitHub Actions runner 有完整對外網路，所以這是整個專案第一個真的連得到 Maven Central／npm registry、能做到實際編譯與啟動驗證的環境（平常開發用的 sandbox 連不到外網，只能等這裡才算真正驗證過）。失敗時會把啟動過程的 log 存成 workflow artifact，方便除錯。
 - **容器化範例**：`unit-18-container-deploy` 由獨立的 `container-example` job 驗證——後端 `mvn test`、前端 `npm ci && npm test`，再用 `docker compose up --build --wait` 啟動全部服務，確認 `http://localhost:3000/` 與經 nginx 轉送的 `/api/products` 都有正常回應，最後 `docker compose down -v`。

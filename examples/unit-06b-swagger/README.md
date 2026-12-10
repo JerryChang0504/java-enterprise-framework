@@ -43,6 +43,14 @@ com.juitlearn.example.unit06b
 可以直接對照兩邊的 Swagger UI 畫面，練習時可以先把 unit-06 的註解刪掉，
 自己重新補一次再對答案。
 
+## 測試
+
+```bash
+mvn test
+```
+
+共 4 個自動化測試。含流程圖、逐步操作、預期結果、故意弄壞程式的驗證實驗與失敗排查，請看 **[TESTING.md](TESTING.md)**。
+
 ## 對應講義
 
 [docs/unit-06b-swagger/README.md](../../docs/unit-06b-swagger/README.md)

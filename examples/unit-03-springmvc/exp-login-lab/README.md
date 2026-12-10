@@ -39,6 +39,14 @@ src/main/webapp
    登入成功會導到歡迎頁，可以點登出回到登入頁
    （畫面套用了 `src/main/webapp/css/style.css`，置中卡片式登入表單，不是單純的瀏覽器預設樣式）
 
+## 測試
+
+```bash
+mvn test
+```
+
+共 5 個自動化測試。含流程圖、逐步操作、預期結果、故意弄壞程式的驗證實驗與失敗排查，請看 **[TESTING.md](TESTING.md)**。
+
 ## 對應講義
 
 [docs/unit-03-springmvc/README.md](../../../docs/unit-03-springmvc/README.md)

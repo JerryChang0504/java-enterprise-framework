@@ -87,7 +87,7 @@ class ProductServiceTest {
         ArgumentCaptor<Pageable> captor = ArgumentCaptor.forClass(Pageable.class);
         verify(repository).findByOnlineTrueAndNameContainingIgnoreCase(eq(""), captor.capture());
         assertThat(captor.getValue().getPageNumber()).isZero();
-        assertThat(captor.getValue().getPageSize()).isEqualTo(ProductService.MAX_PAGE_SIZE);
+        assertThat(captor.getValue().getPageSize()).isEqualTo(50);
     }
 
     /** 列表會把 Entity 轉成 DTO 並帶出總筆數。 */

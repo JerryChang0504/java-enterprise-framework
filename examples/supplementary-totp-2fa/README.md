@@ -201,6 +201,8 @@ erDiagram
 mvn test
 ```
 
+> 測試流程圖文說明另見 [TESTING.md](TESTING.md)。
+
 ## 對應講義
 
 [`docs/supplementary/totp-2fa/README.md`](../../docs/supplementary/totp-2fa/README.md)

@@ -93,6 +93,14 @@ jar/war 後用 `java -jar` 執行——JSP 在可執行 jar/war 中無法運作�
    這兩個 profile 會自動用 `sql/mysql/` 或 `sql/oracle/` 下的腳本建表、灌資料（與
    `CommandLineRunner` 灌入的帳號同名，重複啟動不會產生重複資料）。
 
+## 測試
+
+```bash
+mvn test
+```
+
+共 5 個自動化測試。含流程圖、逐步操作、預期結果、故意弄壞程式的驗證實驗與失敗排查，請看 **[TESTING.md](TESTING.md)**。
+
 ## 對應講義
 
 [docs/unit-08-transaction/README.md](../../docs/unit-08-transaction/README.md)

@@ -279,6 +279,14 @@ JSP 放在 `src/main/webapp/WEB-INF/views/` 底下，而不是 `webapp/` 根目�
 
 **對照 Spring Boot**：只要改 `application.properties` 的 `spring.datasource.*` 並加驅動依賴，不用改任何 Java 程式碼，也不用自己寫腳本執行器與旗標。
 
+## 測試
+
+```bash
+mvn test
+```
+
+共 4 個自動化測試。含流程圖、逐步操作、預期結果、故意弄壞程式的驗證實驗與失敗排查，請看 **[TESTING.md](TESTING.md)**。
+
 ## 對應講義
 
 [docs/legacy-jsp-servlet-crud/README.md](../../docs/legacy-jsp-servlet-crud/README.md)

@@ -33,6 +33,14 @@ npm run dev
 
 打開終端機顯示的網址（預設 `http://localhost:5173`），試著切換主題、模擬登入／登出。
 
+## 測試
+
+```bash
+npm test
+```
+
+共 4 個自動化測試。含流程圖、逐步操作、預期結果、故意弄壞程式的驗證實驗與失敗排查，請看 **[TESTING.md](TESTING.md)**。
+
 ## 對應講義
 
 [docs/unit-16-react-context/README.md](../../docs/unit-16-react-context/README.md)
