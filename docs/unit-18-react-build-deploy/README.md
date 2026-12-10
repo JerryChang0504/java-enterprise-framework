@@ -33,6 +33,10 @@
 - **開發模式正常、`build` 後行為不一致**：檢查是否有依賴只在開發模式才生效的程式碼（例如直接讀取 `import.meta.env.DEV`），或環境變數在打包時沒有正確設定。
 - **為什麼不整堂課都用反向代理，`unit-17` 卻直接用 CORS**：教學順序上先讓學員理解「瀏覽器為什麼會擋跨來源請求、後端怎麼開放」（`unit-17`）這個基礎觀念，再進到「正式部署其實可以用反向代理繞開這個問題」（這堂課）的進階概念，順序上由淺入深。
 
+## 延伸：容器化
+
+本單元的「建置＋反向代理」概念，在 [`unit-18-container-deploy`](../unit-18-container-deploy/README.md) 用 Docker 與 `docker compose` 真正實作：前端（Vite build + Nginx）、後端（Spring Boot）、資料庫（MySQL）三個容器一行指令啟動。
+
 ## 練習案例
 
 對應 `examples/unit-18-react-build-deploy/`：把前面單元的練習（Todo 清單、Context、API 串接片段）重新整理進 `components/`／`pages/`／`hooks/`／`services/` 資料夾，加上 `.env.example`，並成功執行一次 `npm run build`，檢視 `dist/` 的產出內容。

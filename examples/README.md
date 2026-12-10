@@ -135,6 +135,17 @@
 - [ ] 每個元件／Hook／工具函式都有 JSDoc；重要的 props／state／Context 物件都有欄位說明
 - [ ] 已加進 `.github/workflows/examples-smoke-test.yml` 的 React matrix 清單（`react-examples` job），讓 CI 自動跑 `npm run build` + `npm run preview` 啟動 smoke test
 
+## 容器化範例（unit-18-container-deploy）
+
+`unit-18-container-deploy/` 是刻意的例外：它不是單一 Maven 或 Vite 專案，而是「前端＋後端＋資料庫」的 `docker compose` 組合，**不計入 96 小時時數**，與其他範例仍保持獨立（不引用 `examples/` 以外的程式碼）。
+
+- 結構：`backend/`（Spring Boot 3.5 + Lombok + springdoc + MySQL，仍遵守 Javadoc／`StartupLinkPrinter`／只用 `application.properties` 等規則）、`frontend/`（Vite + React 18，規則同 React 範例）、`db/mysql/`（compose 掛載給 MySQL 容器的初始化 SQL）、`docker-compose.yml`。
+- **clone 即跑**：所有設定用 `${變數:-預設值}`，不需建立 `.env`；`.env.example` 只在要改密碼／埠號時使用。
+- 例外一：`frontend/` **有 commit `package-lock.json`**（Dockerfile 用 `npm ci` 讓映像建置可重現）；其他 React 範例仍不提供 lockfile。
+- 例外二：`backend/` 另有 `h2` profile（`mvn spring-boot:run -Dspring-boot.run.profiles=h2`）供沒裝 Docker 時開發；`sql/h2/` 內容與 `db/mysql/` 相同。
+- 例外三：本範例附有自動化測試（後端 JUnit 5／Mockito／MockMvc／`@DataJpaTest`，前端 Vitest），其他範例目前沒有。
+- CI：不在 `maven-examples`／`react-examples` matrix，由獨立的 `container-example` job 負責（跑測試、`docker compose up --build --wait`、檢查前端與經過 nginx 轉送的 API）。
+
 ## 自動化測試（CI）
 
 `.github/workflows/examples-smoke-test.yml` 對 matrix 清單裡的每個範例做「至少能正常啟動」的自動化檢查：
@@ -145,3 +156,4 @@
 - **React 範例**：`npm run build` 成功後，跑 `npm run preview` 並在 40 秒內對 `http://localhost:4173/` 做同樣的 HTTP 回應檢查。因為 React 範例都沒有 commit `package-lock.json`，`actions/setup-node` 沒有開 npm 依賴快取（開了會因為找不到 lockfile 直接報錯讓這個 step 失敗）。
 
 GitHub Actions runner 有完整對外網路，所以這是整個專案第一個真的連得到 Maven Central／npm registry、能做到實際編譯與啟動驗證的環境（平常開發用的 sandbox 連不到外網，只能等這裡才算真正驗證過）。失敗時會把啟動過程的 log 存成 workflow artifact，方便除錯。
+- **容器化範例**：`unit-18-container-deploy` 由獨立的 `container-example` job 驗證——後端 `mvn test`、前端 `npm ci && npm test`，再用 `docker compose up --build --wait` 啟動全部服務，確認 `http://localhost:3000/` 與經 nginx 轉送的 `/api/products` 都有正常回應，最後 `docker compose down -v`。
