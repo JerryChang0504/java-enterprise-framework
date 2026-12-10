@@ -14,7 +14,7 @@
 ```text
 java-enterprise-framework/
 ├─ docs/
-│  ├─ unit-00-env-setup/ ~ unit-18-react-build-deploy/   # 教學講義：逐單元說明文件（含 unit-03b-lombok、unit-06b-swagger）
+│  ├─ unit-00-env-setup/ ~ unit-18-react-build-deploy/   # 教學講義：逐單元說明文件（含 unit-03b-lombok、unit-06b-swagger、unit-18-container-deploy）
 │  ├─ appendix/            # 附錄：DB 連線設定、MySQL／Oracle 安裝、Java 工具語法
 │  └─ supplementary/       # 補充教材：設計模式、Stream API、Logger 等進階主題
 ├─ examples/       # 課堂範例：每個單元一個獨立、可直接 clone 執行的 Maven 或 Vite 專案，規則見 examples/README.md
@@ -54,6 +54,10 @@ java-enterprise-framework/
 
 - [`examples/supplementary-google-oauth2-login`](examples/supplementary-google-oauth2-login)：Google OAuth2／OpenID Connect 登入（Spring Security + Thymeleaf + MySQL）。首次登入自動建立使用者並記錄登入紀錄；啟動時建表與載入初始資料、關閉時刪表。講義與規格書（流程圖、API、資料庫、Google OAuth 認證）見 [`docs/supplementary/google-oauth2-login`](docs/supplementary/google-oauth2-login/README.md)。
 
+### 容器化實作範例（unit-18 延伸，不另計時數）
+
+- [`examples/unit-18-container-deploy`](examples/unit-18-container-deploy)：**React + Spring Boot + MySQL**，三個容器用 `docker compose` 一次啟動。clone 後只要裝好 Docker，進入該資料夾執行 `docker compose up --build` 即可（不需要 JDK／Node／MySQL，也不需要 `.env`），細節與前置條件見該範例 README。講義見 [`docs/unit-18-container-deploy`](docs/unit-18-container-deploy/README.md)。
+
 ### 本課程的幾個貫穿規則
 
 - **從 unit-03b 開始**：所有範例的 Entity／DTO／POJO 都改用 **Lombok**（`@Getter`/`@Setter`/`@NoArgsConstructor`/`@AllArgsConstructor`，視需要加 `@Builder`/`@Data`）撰寫，不再手寫樣板 getter/setter/建構子。
@@ -71,7 +75,7 @@ java-enterprise-framework/
 
 ## 自動化測試（CI）
 
-`.github/workflows/examples-smoke-test.yml` 會在每次 push／PR 時，對每個 Maven 範例跑 `mvn compile` + 啟動後用 HTTP 請求確認「有正常回應」，對每個 React 範例跑 `npm run build` + `npm run preview` 後做同樣的啟動確認——也就是本文件開頭提到的「至少確認可以正常啟動」的自動化檢查。這是整個專案第一個真的連得到 Maven Central／npm registry 的環境（開發用的 sandbox 連不到外網，只能等這裡才算真正驗證過建置結果）。新增範例時記得把它加進 workflow 的 matrix 清單，細節見 `examples/README.md`。
+`.github/workflows/examples-smoke-test.yml` 會在每次 push／PR 時，對每個 Maven 範例跑 `mvn compile` + 啟動後用 HTTP 請求確認「有正常回應」，對每個 React 範例跑 `npm run build` + `npm run preview` 後做同樣的啟動確認，另外有一個 job 對 `unit-18-container-deploy` 跑後端／前端測試與 `docker compose up --build --wait` 的整體啟動確認——也就是本文件開頭提到的「至少確認可以正常啟動」的自動化檢查。這是整個專案第一個真的連得到 Maven Central／npm registry 的環境（開發用的 sandbox 連不到外網，只能等這裡才算真正驗證過建置結果）。新增範例時記得把它加進 workflow 的 matrix 清單，細節見 `examples/README.md`。
 
 ## 附錄（docs/appendix/）
 

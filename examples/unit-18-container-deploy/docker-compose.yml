@@ -1,0 +1,58 @@
+# 一行啟動整個系統：docker compose up --build
+# 所有 ${變數:-預設值} 都有預設值，所以 clone 後不用建立 .env 也能直接跑；
+# 想改密碼或埠號時，複製 .env.example 成 .env 再修改即可。
+services:
+
+  db:
+    image: mysql:8.4
+    container_name: unit18-db
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_pw}
+      MYSQL_DATABASE: shop
+      MYSQL_USER: ${DB_USERNAME:-shop}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-shop_pw}
+      TZ: Asia/Taipei
+    ports:
+      - "${DB_PORT:-3307}:3306"          # 本機用 DBeaver 等工具連 localhost:3307
+    volumes:
+      - db-data:/var/lib/mysql            # 資料持久化：容器刪掉重建資料還在
+      - ./db/mysql:/docker-entrypoint-initdb.d:ro   # 第一次建庫時自動執行 *.sql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  backend:
+    build: ./backend
+    container_name: unit18-backend
+    depends_on:
+      db:
+        condition: service_healthy        # 等資料庫真的可用才啟動後端
+    environment:
+      # 容器之間用「服務名稱」互連：主機名稱是 db，不是 localhost
+      DB_URL: jdbc:mysql://db:3306/shop?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Taipei&allowPublicKeyRetrieval=true&useSSL=false
+      DB_USERNAME: ${DB_USERNAME:-shop}
+      DB_PASSWORD: ${DB_PASSWORD:-shop_pw}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"      # 直接開 Swagger：http://localhost:8080/swagger-ui.html
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  frontend:
+    build: ./frontend
+    container_name: unit18-frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-3000}:80"            # 開 http://localhost:3000
+
+volumes:
+  db-data:
