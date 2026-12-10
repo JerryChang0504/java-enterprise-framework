@@ -36,6 +36,14 @@ npm run dev
 
 試著在 `App.jsx` 裡多渲染一個 `<ProfileCard>`，傳入不同的姓名與技能，觀察同一個元件如何重複使用。
 
+## 測試
+
+```bash
+npm test
+```
+
+共 4 個自動化測試。含流程圖、逐步操作、預期結果、故意弄壞程式的驗證實驗與失敗排查，請看 **[TESTING.md](TESTING.md)**。
+
 ## 對應講義
 
 [docs/unit-12-react-basics/README.md](../../docs/unit-12-react-basics/README.md)

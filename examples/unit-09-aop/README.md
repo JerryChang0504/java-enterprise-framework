@@ -34,6 +34,14 @@ com.juitlearn.example.unit09
 打開 <http://localhost:8080/swagger-ui.html> 可以看到 `Report` 這組
 API 的說明並直接測試（對照 `docs/unit-06b-swagger/README.md`）。
 
+## 測試
+
+```bash
+mvn test
+```
+
+共 3 個自動化測試。含流程圖、逐步操作、預期結果、故意弄壞程式的驗證實驗與失敗排查，請看 **[TESTING.md](TESTING.md)**。
+
 ## 對應講義
 
 [docs/unit-09-aop/README.md](../../docs/unit-09-aop/README.md)

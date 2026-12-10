@@ -36,6 +36,14 @@ src/main/resources
    `[Batch] 本批次寫入筆數：1`（共 3 筆資料，chunk size 2，所以分兩批）
    以及每筆轉換後的 `MemberRecord` 內容
 
+## 測試
+
+```bash
+mvn test
+```
+
+共 3 個自動化測試。含流程圖、逐步操作、預期結果、故意弄壞程式的驗證實驗與失敗排查，請看 **[TESTING.md](TESTING.md)**。
+
 ## 對應講義
 
 [docs/unit-10-spring-batch/README.md](../../docs/unit-10-spring-batch/README.md)

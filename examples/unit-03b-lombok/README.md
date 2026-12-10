@@ -35,6 +35,14 @@ com.juitlearn.example.unit03b
 3. 直接比較 `before/Student.java` 跟 `after/Student.java` 兩個檔案的
    行數跟內容，感受 Lombok 省下多少樣板程式碼。
 
+## 測試
+
+```bash
+mvn test
+```
+
+共 4 個自動化測試。含流程圖、逐步操作、預期結果、故意弄壞程式的驗證實驗與失敗排查，請看 **[TESTING.md](TESTING.md)**。
+
 ## 對應講義
 
 [docs/unit-03b-lombok/README.md](../../docs/unit-03b-lombok/README.md)

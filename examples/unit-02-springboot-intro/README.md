@@ -26,6 +26,14 @@ com.juitlearn.example.unit02
 3. 瀏覽器打開 <http://localhost:8080/hello>，應該會看到招呼文字；
    也可以帶參數試試 <http://localhost:8080/hello?name=Jerry>
 
+## 測試
+
+```bash
+mvn test
+```
+
+共 2 個自動化測試。含流程圖、逐步操作、預期結果、故意弄壞程式的驗證實驗與失敗排查，請看 **[TESTING.md](TESTING.md)**。
+
 ## 對應講義
 
 [docs/unit-02-springboot-intro/README.md](../../docs/unit-02-springboot-intro/README.md)

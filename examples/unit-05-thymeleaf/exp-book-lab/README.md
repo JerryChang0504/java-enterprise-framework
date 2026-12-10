@@ -57,6 +57,14 @@ src/main/resources
    ```
    這兩個 profile 會自動用 `sql/mysql/` 或 `sql/oracle/` 下的腳本建表、灌資料。
 
+## 測試
+
+```bash
+mvn test
+```
+
+共 4 個自動化測試。含流程圖、逐步操作、預期結果、故意弄壞程式的驗證實驗與失敗排查，請看 **[TESTING.md](TESTING.md)**。
+
 ## 對應講義
 
 [docs/unit-05-thymeleaf/README.md](../../../docs/unit-05-thymeleaf/README.md)

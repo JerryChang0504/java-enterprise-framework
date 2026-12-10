@@ -53,6 +53,15 @@ jobs:
           cache: maven
           cache-dependency-path: ${{ matrix.example }}/pom.xml
 
+      - name: Unit tests (see TESTING.md in the example)
+        working-directory: ${{ matrix.example }}
+        run: |
+          mvn -B -ntp test
+          # 範例底下的實驗專案（exp-*）有自己的 pom.xml 與測試，一併執行
+          for lab in exp-*/; do
+            if [ -f "$lab/pom.xml" ]; then (cd "$lab" && mvn -B -ntp test); fi
+          done
+
       - name: Compile
         working-directory: ${{ matrix.example }}
         run: mvn -B -ntp -q compile
@@ -160,6 +169,15 @@ jobs:
           cache: maven
           cache-dependency-path: ${{ matrix.example }}/pom.xml
 
+      - name: Unit tests (see TESTING.md in the example)
+        working-directory: ${{ matrix.example }}
+        run: |
+          mvn -B -ntp test
+          # 範例底下的實驗專案（exp-*）有自己的 pom.xml 與測試，一併執行
+          for lab in exp-*/; do
+            if [ -f "$lab/pom.xml" ]; then (cd "$lab" && mvn -B -ntp test); fi
+          done
+
       - name: Compile
         working-directory: ${{ matrix.example }}
         run: mvn -B -ntp -q compile
@@ -226,6 +244,10 @@ jobs:
       - name: Install dependencies
         working-directory: ${{ matrix.example }}
         run: npm ci || npm install
+
+      - name: Unit tests (see TESTING.md in the example)
+        working-directory: ${{ matrix.example }}
+        run: npm test
 
       - name: Build
         working-directory: ${{ matrix.example }}

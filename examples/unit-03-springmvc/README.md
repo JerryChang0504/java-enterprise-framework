@@ -35,6 +35,14 @@ src/main/webapp
 3. 瀏覽器打開 <http://localhost:8080/greeting?name=Jerry>，會看到渲染後的網頁
    （畫面套用了 `src/main/webapp/css/style.css`，不是單純的瀏覽器預設樣式）
 
+## 測試
+
+```bash
+mvn test
+```
+
+共 2 個自動化測試。含流程圖、逐步操作、預期結果、故意弄壞程式的驗證實驗與失敗排查，請看 **[TESTING.md](TESTING.md)**。
+
 ## 對應講義
 
 [docs/unit-03-springmvc/README.md](../../docs/unit-03-springmvc/README.md)

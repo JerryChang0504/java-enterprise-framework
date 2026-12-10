@@ -30,6 +30,14 @@ npm run preview
 - **ES7+ React/Redux/React-Native snippets**：打 `rfc` 快速產生函式型元件骨架
 - **Prettier - Code formatter**：統一程式碼格式，建議搭配存檔時自動格式化
 
+## 測試
+
+```bash
+npm test
+```
+
+共 2 個自動化測試。含流程圖、逐步操作、預期結果、故意弄壞程式的驗證實驗與失敗排查，請看 **[TESTING.md](TESTING.md)**。
+
 ## 對應講義
 
 [docs/unit-11-react-env-setup/README.md](../../docs/unit-11-react-env-setup/README.md)

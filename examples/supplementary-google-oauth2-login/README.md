@@ -210,6 +210,14 @@ erDiagram
 | 使用者識別 | ID Token 的 `sub`（不用 email） |
 | 金鑰來源 | 環境變數 `GOOGLE_CLIENT_ID`／`GOOGLE_CLIENT_SECRET` |
 
+## 測試
+
+```bash
+mvn test
+```
+
+共 5 個自動化測試。含流程圖、逐步操作、預期結果、故意弄壞程式的驗證實驗與失敗排查，請看 **[TESTING.md](TESTING.md)**。
+
 ## 對應講義
 
 [`docs/supplementary/google-oauth2-login/README.md`](../../docs/supplementary/google-oauth2-login/README.md)
