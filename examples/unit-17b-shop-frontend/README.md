@@ -1,0 +1,128 @@
+# Unit 17b - 迷你商店前端（串接 JWT 後端）
+
+> 對應講義：[docs/unit-17b-shop-frontend/README.md](../../docs/unit-17b-shop-frontend/README.md)　｜　測試流程：[TESTING.md](TESTING.md)
+
+## 這個範例示範什麼
+
+把 unit-17（串接 API）升級成**期末專題「迷你電商」前端的完整參考實作**，涵蓋 [期末規格](../../capstone-project/docs/spec.md) §5 的 7 個頁面與 §4 的 10 支 API：
+
+| 路由 | 頁面 | 規格 | 權限 |
+|---|---|---|---|
+| `/` | 商品列表（搜尋＋分頁） | F2 | 公開 |
+| `/products/:id` | 商品詳情 | F3 | 公開 |
+| `/cart` | 購物車＋結帳 | F4、F5 | 結帳需登入 |
+| `/login`、`/register` | 登入、註冊 | F1 | 公開 |
+| `/orders` | 我的訂單 | F6 | USER |
+| `/admin/products` | 後台商品管理 | F7 | ADMIN |
+
+重點技術：React Router（`RequireAuth` 路由守衛）、`AuthContext`（JWT 登入狀態）、`CartContext`（`useReducer` 購物車）、axios 攔截器（自動帶 `Authorization: Bearer`、401 自動登出）、載入／錯誤狀態統一處理（`useAsync`）。
+
+### 畫面一覽
+
+| 商品列表 | 登入 |
+|---|---|
+| ![商品列表](docs/images/01-products.png) | ![登入](docs/images/02-login.png) |
+| **購物車** | **我的訂單（結帳成功）** |
+| ![購物車](docs/images/03-cart.png) | ![訂單](docs/images/04-orders.png) |
+
+後台商品管理（ADMIN）：
+
+![後台](docs/images/05-admin.png)
+
+設計語彙：暖紙色底＋森林綠主色＋赤陶橘點綴，標題用襯線體、內文用黑體；所有顏色與間距集中在 `src/index.css` 的 `:root` 變數，改主題只要改這一處。
+
+## 整體架構
+
+```mermaid
+flowchart LR
+    subgraph Browser["瀏覽器（React）"]
+        P["pages/*<br/>7 個頁面"] --> C["Auth / Cart Context"]
+        P --> A["api/shopApi.js<br/>10 支 API"]
+        A --> H["api/http.js<br/>axios + 攔截器"]
+    end
+    H -- "VITE_USE_MOCK=true（預設）" --> M["api/mockAdapter.js<br/>內建假後端"]
+    H -- "VITE_USE_MOCK=false" --> B["真後端 /api<br/>（capstone-backend）"]
+```
+
+```
+src/
+├── main.jsx / App.jsx          進入點、路由表
+├── index.css                   設計系統（CSS 變數）
+├── api/
+│   ├── http.js                 axios 實例＋請求/回應攔截器（JWT、401）
+│   ├── shopApi.js              規格 §4 的 10 支 API
+│   └── mockAdapter.js          假後端（含 401/403/404/409、庫存扣減）
+├── context/AuthContext.jsx     登入狀態、token 存取、過期處理
+├── context/CartContext.jsx     購物車 reducer
+├── components/                 Navbar、RequireAuth、ProductCard、useAsync
+├── pages/                      七個頁面
+└── utils/jwt.js                JWT 解碼（僅供 UI）與金額格式化
+```
+
+## 怎麼執行
+
+```bash
+cd examples/unit-17b-shop-frontend
+npm install
+npm run dev          # http://localhost:5173
+```
+
+**預設使用內建假後端，不需啟動任何後端**，直接就能操作全部頁面。示範帳號：
+
+| 角色 | Email | 密碼 |
+|---|---|---|
+| 一般會員 | `user@demo.com` | `user1234` |
+| 管理員 | `admin@demo.com` | `admin1234` |
+
+### 接真後端（期末專題 capstone-backend）
+
+1. 啟動符合規格 §4 的後端（預設 `http://localhost:8080`）。
+2. 複製 `.env.example` 為 `.env`，把 `VITE_USE_MOCK` 改成 `false`，重啟 `npm run dev`。
+3. Vite 會把 `/api` 代理到 `localhost:8080`（見 `vite.config.js`），瀏覽器看起來同源，不需處理 CORS。
+
+> ⚠️ **規格外的一支 API**：後台列表需要看到「已下架」商品，但規格 §4 只有公開的上架列表。本範例呼叫 `GET /api/admin/products`（回傳全部商品陣列），做期末專題時請在後端補上這支。
+
+## 登入流程（JWT）
+
+```mermaid
+sequenceDiagram
+    participant U as 使用者
+    participant L as LoginPage
+    participant A as AuthContext
+    participant H as axios 攔截器
+    participant S as 後端
+    U->>L: 輸入 Email / 密碼
+    L->>L: 前端驗證格式
+    L->>A: login()
+    A->>S: POST /api/auth/login
+    S-->>A: { token, expiresIn, user }
+    A->>A: token → localStorage，user → state
+    U->>H: 之後任何 API 呼叫
+    H->>S: Authorization: Bearer token
+    S-->>H: 401（token 過期/無效）
+    H->>A: 清除 token，發出 auth:expired
+    A->>A: 登出 → RequireAuth 導向 /login
+```
+
+### token 存放位置的取捨（規格 §5 要求說明）
+
+| 方案 | 優點 | 缺點 |
+|---|---|---|
+| **localStorage（本範例）** | 重新整理仍保持登入、實作最簡單 | 若網站有 XSS，token 會被腳本讀走 |
+| sessionStorage | 關分頁就登出，暴露期較短 | 每次開新分頁都要重新登入；同樣怕 XSS |
+| HttpOnly Cookie | JS 讀不到，抗 XSS | 需後端配合，並要處理 CSRF |
+
+教學範例選 localStorage 求簡單；正式產品建議 HttpOnly Cookie＋CSRF 防護，並縮短 token 有效期。
+
+另外：前端的 `RequireAuth`、「後台」連結只是**使用者體驗**，不是安全機制；真正的授權永遠由後端驗證 JWT 與角色。
+
+## 練習（延伸）
+
+1. 商品詳情頁加上數量選擇器，再加入購物車。
+2. 購物車存到 `localStorage`，重新整理不消失。
+3. 訂單頁加上「訂單明細」頁 `/orders/:id`（用 `shopApi.getOrder`），並處理 403/404。
+4. 把後台「補貨 +10」改成可編輯價格與庫存的表單（`adminUpdateProduct`）。
+
+## 對應講義
+
+[docs/unit-17b-shop-frontend/README.md](../../docs/unit-17b-shop-frontend/README.md)

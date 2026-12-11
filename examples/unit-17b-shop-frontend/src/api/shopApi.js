@@ -1,0 +1,30 @@
+import { http } from './http.js';
+
+/**
+ * 對應期末專題規格 §4 的 10 支 API，每個方法回傳 response.data。
+ */
+export const shopApi = {
+  /** 註冊。@param {{email:string,password:string,name:string}} body */
+  register: (body) => http.post('/auth/register', body).then((r) => r.data),
+  /** 登入，回傳 {token, expiresIn, user}。@param {{email:string,password:string}} body */
+  login: (body) => http.post('/auth/login', body).then((r) => r.data),
+  /** 上架商品分頁搜尋。@param {{keyword?:string,page?:number,size?:number}} params */
+  listProducts: (params) => http.get('/products', { params }).then((r) => r.data),
+  /** 商品詳情。@param {number|string} id */
+  getProduct: (id) => http.get(`/products/${id}`).then((r) => r.data),
+  /** 結帳建立訂單。@param {{items:{productId:number,quantity:number}[]}} body */
+  createOrder: (body) => http.post('/orders', body).then((r) => r.data),
+  /** 我的訂單。 */
+  listOrders: () => http.get('/orders').then((r) => r.data),
+  /** 訂單明細。@param {number|string} id */
+  getOrder: (id) => http.get(`/orders/${id}`).then((r) => r.data),
+  /** 後台：新增商品。@param {object} body */
+  adminCreateProduct: (body) => http.post('/admin/products', body).then((r) => r.data),
+  /** 後台：修改商品。@param {number} id @param {object} body */
+  adminUpdateProduct: (id, body) => http.put(`/admin/products/${id}`, body).then((r) => r.data),
+  /** 後台：上/下架。@param {number} id @param {boolean} online */
+  adminSetOnline: (id, online) =>
+    http.patch(`/admin/products/${id}/online`, { online }).then((r) => r.data),
+  /** 後台：列出全部商品（含下架）。規格未列此支，真後端需另提供，見 README。 */
+  adminListProducts: () => http.get('/admin/products').then((r) => r.data),
+};
