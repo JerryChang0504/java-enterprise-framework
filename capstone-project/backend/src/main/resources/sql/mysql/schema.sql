@@ -21,7 +21,8 @@ CREATE TABLE product (
     quantity    INT            NOT NULL COMMENT '庫存',
     online      TINYINT(1)     NOT NULL DEFAULT 1 COMMENT '是否上架',
     description VARCHAR(500)   NULL COMMENT '商品說明',
-    PRIMARY KEY (id)
+    PRIMARY KEY (id),
+    CONSTRAINT ck_product_quantity CHECK (quantity >= 0)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
 
 CREATE TABLE orders (

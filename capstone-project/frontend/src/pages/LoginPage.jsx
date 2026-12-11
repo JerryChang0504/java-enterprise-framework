@@ -24,6 +24,7 @@ export default function LoginPage() {
   const location = useLocation();
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);   // 送出中：避免重複點擊送出兩次登入
 
   /**
    * 送出登入；先做前端驗證，再呼叫 API。
@@ -33,11 +34,14 @@ export default function LoginPage() {
     e.preventDefault();
     const msg = validateLogin(form);
     if (msg) return setError(msg);
+    if (busy) return;
+    setBusy(true);
     try {
       await login(form.email, form.password);
       navigate(location.state?.from || '/', { replace: true });
     } catch (err) {
       setError(errorMessage(err));
+      setBusy(false);
     }
   }
 
@@ -65,7 +69,7 @@ export default function LoginPage() {
             <div className="mb-3">
               <label className="form-label w-100">密碼<input className="form-control mt-1" type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></label>
             </div>
-            <button className="btn btn-accent w-100 py-2" type="submit">登入</button>
+            <button className="btn btn-accent w-100 py-2" type="submit" disabled={busy}>登入</button>
           </form>
           <p className="text-secondary mt-3">還沒有帳號？<Link to="/register">註冊</Link></p>
           <div className="demo border-top pt-3 d-flex flex-wrap align-items-center gap-2">

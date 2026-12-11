@@ -21,7 +21,8 @@ CREATE TABLE product (
     quantity    INT            NOT NULL,
     online      BOOLEAN     NOT NULL DEFAULT TRUE,
     description VARCHAR(500)   NULL,
-    PRIMARY KEY (id)
+    PRIMARY KEY (id),
+    CONSTRAINT ck_product_quantity CHECK (quantity >= 0)
 );
 
 CREATE TABLE orders (

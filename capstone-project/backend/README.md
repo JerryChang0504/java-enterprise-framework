@@ -32,7 +32,7 @@ docker compose up -d          # 只啟動 MySQL（建立資料庫 shop_demo，ro
 mvn spring-boot:run           # http://localhost:8080/swagger-ui.html
 ```
 
-已有自己的 MySQL：建立空資料庫 `shop_demo`，並用環境變數 `DB_USERNAME`、`DB_PASSWORD` 提供帳密。資料表由 `sql/mysql/schema.sql` 在啟動時重建（每次啟動都會重置資料）。
+已有自己的 MySQL：建立空資料庫 `shop_demo`，並用環境變數 `DB_USERNAME`、`DB_PASSWORD` 提供帳密。資料表由 `sql/mysql/schema.sql` 在啟動時重建（每次啟動都會重置資料）。**這是教學用的設計：每次都從乾淨資料開始；正式系統不會在啟動時 DROP 資料表，應改用 Flyway 等遷移工具。** 登入頁的「帶入示範帳號」按鈕與 `user@demo.com`、`admin@demo.com` 也只供教學，正式環境不可內建預設帳密。
 
 不想裝 MySQL：`mvn spring-boot:run -Dspring-boot.run.profiles=h2`（資料只在記憶體）。
 

@@ -72,6 +72,24 @@ class ShopApiTest {
         return "{\"items\":[{\"productId\":" + productId + ",\"quantity\":" + qty + "}]}";
     }
 
+    /** Email 只有大小寫不同時，視為同一個帳號，註冊回 409。 */
+    @Test
+    void registerTreatsEmailCaseInsensitively() throws Exception {
+        String reg = "{\"email\":\"%s\",\"password\":\"pass1234\",\"name\":\"大小寫\"}";
+        mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON)
+                .content(reg.formatted("Case.Test@demo.com"))).andExpect(status().isCreated());
+        mvc.perform(post("/api/auth/register").contentType(MediaType.APPLICATION_JSON)
+                .content(reg.formatted("case.test@DEMO.com"))).andExpect(status().isConflict());
+    }
+
+    /** Authorization 的認證方案名稱不分大小寫：小寫 bearer 也能通過。 */
+    @Test
+    void lowercaseBearerSchemeIsAccepted() throws Exception {
+        String token = bearer("user@demo.com", "user1234").substring("Bearer ".length());
+        mvc.perform(get("/api/orders").header("Authorization", "bearer " + token))
+                .andExpect(status().isOk());
+    }
+
     /** 登入成功回 token 與會員資訊（不含密碼）。 */
     @Test
     void loginSucceeds() throws Exception {

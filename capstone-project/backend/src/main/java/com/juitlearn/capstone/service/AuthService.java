@@ -13,6 +13,8 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.Locale;
+
 /** 註冊與登入的業務邏輯。 */
 @Service
 public class AuthService {
@@ -46,27 +48,38 @@ public class AuthService {
      * @throws ConflictException Email 已被註冊時
      */
     public void register(RegisterRequest request) {
-        if (users.existsByEmail(request.getEmail())) {
+        String email = normalizeEmail(request.getEmail());
+        if (users.existsByEmail(email)) {
             throw new ConflictException("此 Email 已被註冊");
         }
-        users.save(new ShopUser(null, request.getEmail(), encoder.encode(request.getPassword()),
+        users.save(new ShopUser(null, email, encoder.encode(request.getPassword()),
                 request.getName(), Role.USER));
     }
 
     /**
      * 登入：比對 BCrypt 雜湊，成功就簽發 token（subject 放會員 id）。
-     * Email 不存在與密碼錯誤用同一個訊息，不洩漏帳號是否存在。
+     * Email 不存在與密碼錯誤用同一個訊息（教學版不處理回應時間差異；正式系統可對不存在的帳號也做一次假的 BCrypt 比對）。
      *
      * @param request Email 與密碼
      * @return token 與會員資訊
      * @throws BadCredentialsException 帳號或密碼錯誤時
      */
     public LoginResponse login(LoginRequest request) {
-        ShopUser u = users.findByEmail(request.getEmail())
+        ShopUser u = users.findByEmail(normalizeEmail(request.getEmail()))
                 .filter(x -> encoder.matches(request.getPassword(), x.getPasswordHash()))
                 .orElseThrow(() -> new BadCredentialsException("Email 或密碼錯誤"));
         String token = jwtService.generateToken(String.valueOf(u.getId()), u.getRole().name());
         return new LoginResponse(token, jwtService.getExpiresInSeconds(),
                 new UserResponse(u.getId(), u.getEmail(), u.getName(), u.getRole().name()));
+    }
+
+    /**
+     * Email 一律去除前後空白並轉小寫再存取，避免只有大小寫不同的帳號重複註冊。
+     *
+     * @param email 使用者輸入的 Email
+     * @return 正規化後的 Email
+     */
+    private static String normalizeEmail(String email) {
+        return email.trim().toLowerCase(Locale.ROOT);
     }
 }
