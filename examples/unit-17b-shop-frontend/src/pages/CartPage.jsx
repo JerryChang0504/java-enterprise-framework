@@ -39,6 +39,7 @@ export default function CartPage() {
     <section>
       <h1>購物車</h1>
       {error && <p className="alert error" role="alert">{error}</p>}
+      <div className="cart-layout">
       <table className="table">
         <thead><tr><th>商品</th><th>單價</th><th>數量</th><th>小計</th><th /></tr></thead>
         <tbody>
@@ -56,8 +57,13 @@ export default function CartPage() {
           ))}
         </tbody>
       </table>
-      <p className="total">合計 <strong data-testid="cart-total">{formatPrice(total)}</strong></p>
-      <button className="btn" disabled={busy} onClick={checkout}>{busy ? '送出中…' : user ? '結帳' : '登入後結帳'}</button>
+      <aside className="card summary">
+        <h2>訂單摘要</h2>
+        <p className="total">合計 <strong data-testid="cart-total">{formatPrice(total)}</strong></p>
+        <button className="btn block" disabled={busy} onClick={checkout}>{busy ? '送出中…' : user ? '結帳' : '登入後結帳'}</button>
+        <p className="hint">結帳時後端會檢查庫存，不足則整筆不成立。</p>
+      </aside>
+      </div>
     </section>
   );
 }

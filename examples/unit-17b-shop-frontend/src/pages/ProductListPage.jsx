@@ -22,11 +22,16 @@ export default function ProductListPage() {
 
   return (
     <section>
-      <h1>所有商品</h1>
-      <form className="search" onSubmit={search}>
-        <input aria-label="搜尋商品" placeholder="搜尋商品名稱…" value={keyword} onChange={(e) => setKeyword(e.target.value)} />
-        <button className="btn" type="submit">搜尋</button>
-      </form>
+      <div className="hero">
+        <p className="eyebrow">NEW SEASON</p>
+        <h1>好物精選，<br />日常更有質感</h1>
+        <p>咖啡、器具與生活小物，下單即扣庫存、訂單即時查詢。</p>
+        <form className="search" onSubmit={search}>
+          <input aria-label="搜尋商品" placeholder="搜尋商品名稱…" value={keyword} onChange={(e) => setKeyword(e.target.value)} />
+          <button className="btn" type="submit">搜尋</button>
+        </form>
+      </div>
+      <h2 className="section-title">所有商品</h2>
       {loading && <p className="muted">載入中…</p>}
       {error && <p className="alert error" role="alert">{error}</p>}
       {data && data.content.length === 0 && <p className="muted">沒有符合的商品</p>}

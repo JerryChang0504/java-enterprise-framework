@@ -4,6 +4,7 @@ import { useAsync } from '../components/useAsync.js';
 import { useCart } from '../context/CartContext.jsx';
 import { shopApi } from '../api/shopApi.js';
 import { formatPrice } from '../utils/jwt.js';
+import { productVisual } from '../utils/productVisual.js';
 
 /**
  * /products/:id 商品詳情（F3）：名稱、價格、庫存、說明。404 顯示友善訊息。
@@ -20,7 +21,9 @@ export default function ProductDetailPage() {
   const soldOut = p.quantity <= 0;
   return (
     <section className="detail card">
-      <div className="thumb big" aria-hidden="true">{p.name.slice(0, 1)}</div>
+      <div className="thumb big" style={{ background: productVisual(p).background }} aria-hidden="true">
+        <span className="thumb-icon">{productVisual(p).icon}</span>
+      </div>
       <div>
         <h1>{p.name}</h1>
         <p className="price big">{formatPrice(p.price)}</p>
