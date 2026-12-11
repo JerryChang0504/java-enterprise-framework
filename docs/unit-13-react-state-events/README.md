@@ -25,21 +25,6 @@
 - **條件渲染**：依狀態決定要不要顯示某段 UI，常見寫法是三元運算子（`condition ? <A /> : <B />`）或邏輯 `&&`（`condition && <A />`，condition 為 false 時什麼都不渲染）。
 - **列表渲染與 `key`**：用 `array.map()` 把資料陣列轉成一串 JSX 元素，每個元素要給一個穩定且唯一的 `key`（通常是資料的 id，**不要用陣列 index**，尤其當清單會新增/刪除/重新排序時，用 index 當 key 會讓 React 誤判哪個元素被改變，導致畫面錯亂或表單內容跑掉）。
 
-## 補充：測試表單操作用 `userEvent`
-
-> 對應範例：[`unit-17b-shop-frontend`](../../examples/unit-17b-shop-frontend)
-
-前面的測試用 `fireEvent` 直接丟一個事件；`@testing-library/user-event` 會模擬「真人」的操作（逐字輸入、點擊前先聚焦），更接近實際行為。它的操作都是非同步的，要 `await`：
-
-```jsx
-const user = userEvent.setup();
-await user.type(screen.getByLabelText('Email'), 'user@demo.com');
-await user.click(screen.getByRole('button', { name: '登入' }));
-expect(await screen.findByRole('alert')).toHaveTextContent('Email 或密碼錯誤');
-```
-
-畫面是**非同步更新**（等 API 回來）時，用 `await screen.findBy...`（會等到元素出現）；`getBy...` 是立刻找、找不到就失敗；`queryBy...` 找不到回傳 null，用來斷言「不存在」。
-
 ## 常見問題
 
 - **改了 State，畫面卻沒更新**：檢查是不是直接改了物件/陣列內容而沒有呼叫 `set` 函式（例如 `todos.push(item)` 後沒有 `setTodos(...)`）；State 更新必須建立新的物件/陣列（例如 `setTodos([...todos, item])`），React 才會偵測到變化。

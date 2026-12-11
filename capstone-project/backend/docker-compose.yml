@@ -1,0 +1,17 @@
+# 只啟動 MySQL（給後端開發用）：docker compose up -d
+# 後端預設連 localhost:3306 / shop_demo / root / root（可用環境變數 DB_USERNAME、DB_PASSWORD 覆蓋）
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: capstone-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root}
+      MYSQL_DATABASE: shop_demo
+    ports:
+      - "3306:3306"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p${DB_PASSWORD:-root}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
