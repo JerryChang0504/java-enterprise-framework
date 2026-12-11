@@ -36,6 +36,8 @@
   ```
   把需要登入才能看的頁面包在 `<RequireAuth>` 裡即可；真正的登入驗證會在 `unit-17-react-api-integration` 串接後端後進一步完善。
 
+> 📎 延伸：`NavLink`、`Navigate` 夾帶 `state`、登入後回到原頁面，見 [unit-17b 補充 6.3](../unit-17b-shop-frontend/README.md)。
+
 ## 常見問題
 
 - **重新整理頁面後路由跑掉／404**：`createBrowserRouter` 搭配的是瀏覽器原生 History API，部署到正式環境（例如 Nginx）時，若伺服器沒有把所有路徑都導回 `index.html`，使用者重新整理非首頁的網址會直接 404；這點會在 `unit-18-react-build-deploy` 的部署章節說明如何設定。

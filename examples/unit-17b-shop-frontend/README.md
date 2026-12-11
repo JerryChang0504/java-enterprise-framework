@@ -52,6 +52,10 @@
 
 設計語彙：現代電商風——白底、近黑主色、單一珊瑚橘強調色、大圓角卡片、首頁橫幅、商品示意圖（依商品自動配圖示與漸層底色，之後可換成真正的圖片）、庫存徽章、購物車右側的訂單摘要欄。所有顏色與圓角集中在 `src/index.css` 的 `:root` 變數，改主題只要改這一處。
 
+## 這個範例有後端嗎？
+
+**沒有。** 這個資料夾只有前端（React），預設搭配一個「瀏覽器內的假後端」（`src/api/mockAdapter.js`）回應 10 支 API，所以不用啟動任何伺服器就能操作；資料存在記憶體，重新整理即重置。要連真後端，見下方「接真後端」。真正的後端（Spring Boot + JWT + MySQL）是期末專題 `capstone-backend` 的工作，可參考 `unit-08b-security-jwt` 與 `unit-18-container-deploy`。
+
 ## 整體架構
 
 ```mermaid
@@ -137,6 +141,10 @@ sequenceDiagram
 教學範例選 localStorage 求簡單；正式產品建議 HttpOnly Cookie＋CSRF 防護，並縮短 token 有效期。
 
 另外：前端的 `RequireAuth`、「後台」連結只是**使用者體驗**，不是安全機制；真正的授權永遠由後端驗證 JWT 與角色。
+
+## 補充技巧（前面單元沒教的）
+
+`useCallback`/`useMemo`、`NavLink`/`Navigate`、axios 攔截器、假後端 adapter、Vite 代理、`userEvent`、CSS 變數與 Grid，逐項說明見 [講義第 6 節](../../docs/unit-17b-shop-frontend/README.md#6-補充前面單元沒教但這個專案會用到的技巧)。
 
 ## 練習（延伸）
 

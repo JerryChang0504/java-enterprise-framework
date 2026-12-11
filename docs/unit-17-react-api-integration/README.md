@@ -39,6 +39,8 @@
   `unit-06-restful-api` 範例已經加上這段設定，`unit-17-react-api-integration` 的前端才能直接呼叫它，不需要額外的代理伺服器。
 - **Token（JWT）驗證銜接（概念介紹）**：正式系統通常會在登入成功後，由後端發回一組 JWT（JSON Web Token），前端把它存起來（例如 `localStorage` 或記憶體），之後每次打 API 都在 Header 帶上 `Authorization: Bearer <token>`；後端驗證 Token 有效才放行。後端怎麼簽發與驗證 JWT，請先學 [unit-08b Spring Security + JWT](../unit-08b-security-jwt/README.md)；這堂課負責前端的部分：登入後保存 token、在每個請求帶上 `Authorization` Header、收到 401 時導回登入頁。
 
+> 📎 延伸：axios 攔截器（自動帶 token、401 登出）、假後端 adapter、Vite 代理，見 [unit-17b 補充 6.4~6.6](../unit-17b-shop-frontend/README.md)；完整期末專題前端參考實作見 `examples/unit-17b-shop-frontend`。
+
 ## 常見問題
 
 - **瀏覽器 Console 出現 CORS 相關錯誤**：確認後端的允許來源（`allowedOrigins`）跟前端開發伺服器的網址（含 port）完全一致；修改後端設定後記得重新啟動 Spring Boot。
