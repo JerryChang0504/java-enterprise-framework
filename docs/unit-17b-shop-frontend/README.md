@@ -9,6 +9,12 @@
 3. 用 Context + `useReducer` 管理購物車，並把「邏輯」放進可單元測試的純函式。
 4. 用「假後端（axios adapter）」讓前端能獨立開發與測試。
 
+## 0. 先看成品：主畫面
+
+![主畫面標註](../../examples/unit-17b-shop-frontend/docs/images/00-home-annotated.png)
+
+編號對應的區塊、功能與程式位置，見[範例 README 的「主畫面說明」](../../examples/unit-17b-shop-frontend/README.md#主畫面說明商品列表-)。其他頁面截圖也在該 README 的「畫面一覽」。
+
 ## 1. 從規格到畫面
 
 ```mermaid

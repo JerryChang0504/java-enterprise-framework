@@ -29,6 +29,26 @@
 
 ![後台](docs/images/05-admin.png)
 
+## 主畫面說明（商品列表 `/`）
+
+下圖是登入前的首頁，紅色編號對應下表。表中的「程式位置」可以直接打開對照。
+
+![主畫面標註](docs/images/00-home-annotated.png)
+
+| 編號 | 區塊 | 做什麼 | 程式位置 |
+|---|---|---|---|
+| 1 | 商標 | 點擊回首頁 | `components/Navbar.jsx` |
+| 2 | 導覽連結 | 「商品」；登入後多出「我的訂單」，ADMIN 再多出「後台」；目前頁面有底線 | `components/Navbar.jsx`（`NavLink`） |
+| 3 | 購物車與徽章 | 顯示購物車總件數（圖中為 1），點擊進入 `/cart` | `Navbar.jsx`、`context/CartContext.jsx` |
+| 4 | 登入按鈕 | 未登入顯示「登入」；登入後換成姓名與「登出」 | `Navbar.jsx`、`context/AuthContext.jsx` |
+| 5 | 搜尋列 | 輸入關鍵字按「搜尋」，呼叫 `GET /api/products?keyword=` 並回到第 1 頁 | `pages/ProductListPage.jsx` |
+| 6 | 商品卡 | 一張卡一個商品，點名稱進 `/products/:id` | `components/ProductCard.jsx` |
+| 7 | 價格 | 以 `NT$ 1,234` 格式顯示 | `utils/jwt.js`（`formatPrice`） |
+| 8 | 加入購物車 | 加入後徽章 +1；庫存為 0 時變灰且不可按（圖中「限量聯名筆記本」） | `ProductCard.jsx` |
+| 9 | 分頁 | 上一頁／下一頁，到頭或到尾時按鈕停用 | `ProductListPage.jsx` |
+
+> 想自己重新產生這張標註圖：在 `npm run build && npm run preview` 後，用 Playwright 對每個元素畫框即可（圖片只是文件用，不影響程式與測試）。
+
 設計語彙：暖紙色底＋森林綠主色＋赤陶橘點綴，標題用襯線體、內文用黑體；所有顏色與間距集中在 `src/index.css` 的 `:root` 變數，改主題只要改這一處。
 
 ## 整體架構
