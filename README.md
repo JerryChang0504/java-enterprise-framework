@@ -68,7 +68,7 @@ flowchart LR
 | **總計** | — | — | **32 堂／96 小時** |
 
 > 與舊版課表的差別（為了不增加時數而調整）：unit-00、unit-03、unit-07 各縮短 1 堂；Spring Batch（unit-10）改為補充教材；新增 unit-06c 測試與 unit-08b 安全，unit-18 改為容器化。細節見 [`exercises/README.md`](exercises/README.md)。
-> unit-06c、unit-08b 都已提供講義與可執行範例（[`unit-06c-testing`](examples/unit-06c-testing)、[`unit-08b-security-jwt`](examples/unit-08b-security-jwt)）。期末專題前端另有參考實作 [`unit-17b-shop-frontend`](examples/unit-17b-shop-frontend)（7 個頁面、JWT 串接、內建假後端，講義 [`docs/unit-17b-shop-frontend`](docs/unit-17b-shop-frontend/README.md)）。unit-18 另有 `unit-18-react-build-deploy`（React 建置產物）可當作容器化前的暖身閱讀。
+> unit-06c、unit-08b 都已提供講義與可執行範例（[`unit-06c-testing`](examples/unit-06c-testing)、[`unit-08b-security-jwt`](examples/unit-08b-security-jwt)）。期末專題前端另有參考實作 [`unit-17b-shop-frontend`](examples/unit-17b-shop-frontend)（7 個頁面、JWT 串接、內建假後端，講義 [`docs/unit-17b-shop-frontend`](docs/unit-17b-shop-frontend/README.md)），對應後端為 [`unit-17c-shop-backend`](examples/unit-17c-shop-backend)（Spring Boot + JWT + MySQL，講義 [`docs/unit-17c-shop-backend`](docs/unit-17c-shop-backend/README.md)）；前端用 `npm run dev` / `npm run dev:api` 切換假後端與真後端。unit-18 另有 `unit-18-react-build-deploy`（React 建置產物）可當作容器化前的暖身閱讀。
 
 各單元講義的原始連結，請見 `docs/` 下各 `unit-NN/README.md`。
 
