@@ -80,7 +80,6 @@
 
 ## 範例對應
 
-`examples/unit-03b-lombok` 是本單元自己的教學範例（`before`／`after`
-對照）。從本單元開始，之後所有範例的 Entity／DTO／POJO 都改用 Lombok
-註解撰寫，不再手寫 getter／setter／建構子；JPA Entity 避免直接用
-`@Data`，詳見上方「課堂重點」的說明。
+- 範例：`examples/unit-03b-lombok`（`before`／`after` 對照），執行方式與測試見該資料夾的 `README.md`、`TESTING.md`
+- 練習：[`exercises/README.md`](../../exercises/README.md) 第 3 週
+- 備註：從 unit-04 起，所有範例的 Entity／DTO 都用 Lombok 撰寫（Entity 不用 `@Data`）。

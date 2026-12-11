@@ -43,7 +43,26 @@
 
 ## 補充：`useCallback`／`useMemo` 與 `useReducer`
 
-**問題**：自訂 Hook 若像 `useFetch` 一樣接收「函式」當參數（例如 `useAsync(fn)`，由 `fn` 負責發請求），就會把 `fn` 放進 `useEffect` 的相依陣列。元件每次渲染都會產生「新的」函式物件，React 以為相依變了，又重新呼叫 API → 無限迴圈。
+**問題**：上面的 `useFetch(url)` 只能 GET 一個網址。實務上常把「要做什麼」整個交給呼叫者，寫成接收「函式」的版本（這裡叫 `useAsync`）：
+
+```jsx
+function useAsync(fn) {                       // fn：一個會回傳 Promise 的函式
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    fn().then((d) => { if (!cancelled) { setData(d); setError(null); } })
+        .catch((e) => { if (!cancelled) setError(e); })
+        .finally(() => { if (!cancelled) setLoading(false); });
+    return () => { cancelled = true; };
+  }, [fn]);                                   // 重點：fn 放進相依陣列
+  return { data, loading, error };
+}
+```
+
+`fn` 在相依陣列裡，而元件每次渲染都會產生「新的」函式物件，React 以為相依變了，又重新呼叫 API → 無限迴圈。
 
 ```jsx
 // ❌ 每次渲染都是新函式 → useEffect 一直重跑

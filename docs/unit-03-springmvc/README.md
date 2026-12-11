@@ -29,8 +29,6 @@
 
 ## 範例對應
 
-本單元的 `examples/unit-03-springmvc`（含 `exp-login-lab` 子專案）刻意採用
-**JSP + JSTL** 作為視圖技術，對應上面「維護舊系統時仍可能遇到傳統 SpringMVC
-+ JSP」這段課堂重點，讓學員實際動手寫一次傳統 JSP 畫面；Unit 05 的範例則
-改用現代的 Thymeleaf，兩者可以直接對照同一種 Controller 回傳 view 名稱的
-寫法，差別只在樣板引擎。
+- 範例：`examples/unit-03-springmvc`（含子專案 `exp-login-lab`），執行方式與測試見該資料夾的 `README.md`、`TESTING.md`
+- 練習：[`exercises/README.md`](../../exercises/README.md) 第 2 週
+- 備註：本單元刻意用 JSP + JSTL 示範，對應「維護舊系統會遇到 SpringMVC + JSP」；unit-05 改用 Thymeleaf，可對照同樣的 Controller 回傳 view 名稱。

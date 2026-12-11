@@ -19,7 +19,67 @@
 - 統一回應格式：有些團隊固定回傳 HTTP 200，實際結果放在 body 裡，讓前端統一在成功分支處理；常見做法是設計通用的 `ApiResponse<T>` 包裝，搭配 success／error 靜態工廠方法
 - CORS：瀏覽器同源政策預設擋掉跨來源請求，需由伺服器端開放；出現「缺少 `Access-Control-Allow-Origin`」錯誤即是此問題；解法包含 `@CrossOrigin`、全域 `CorsRegistry` 設定、或 `CorsFilter`；若使用 Session Cookie，後端要開 `allowCredentials`、前端要設 `withCredentials`
 
-## 補充：統一錯誤處理、500 兜底與 log（可追查）
+## 最小範例：一支 REST API
+
+```java
+@RestController
+@RequestMapping("/api/members")
+public class MemberController {
+    private final MemberService service;                 // 建構子注入（unit-01）
+    public MemberController(MemberService service) { this.service = service; }
+
+    @GetMapping("/{id}")                                 // GET /api/members/1
+    public MemberResponse get(@PathVariable Long id) {
+        return service.findById(id);                     // 回傳物件 → 自動轉成 JSON
+    }
+
+    @PostMapping                                         // POST /api/members
+    @ResponseStatus(HttpStatus.CREATED)                  // 成功回 201 而不是 200
+    public MemberResponse create(@Valid @RequestBody MemberRequest req) {   // @RequestBody：JSON → 物件
+        return service.create(req);
+    }
+}
+```
+
+請求與回應長這樣：
+
+```mermaid
+sequenceDiagram
+    participant F as 前端 / Postman
+    participant C as MemberController
+    participant S as MemberService
+    F->>C: POST /api/members  { "name": "王小明", "email": "wang@example.com" }
+    C->>S: create(req)
+    S-->>C: MemberResponse
+    C-->>F: 201 Created  { "id": 1, "name": "王小明", "email": "wang@example.com" }
+```
+
+## 全域例外處理：`@RestControllerAdvice`
+
+Service 找不到資料時會丟例外。如果每個 Controller 方法都自己 `try/catch`，程式會又長又重複。Spring 的做法是：**在一個類別集中處理，所有 Controller 共用**。
+
+```java
+@RestControllerAdvice                                    // 對所有 Controller 生效
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(NotFoundException.class)           // 遇到這種例外就走這裡
+    @ResponseStatus(HttpStatus.NOT_FOUND)                // 回 404
+    public Map<String, String> notFound(NotFoundException e) {
+        return Map.of("code", "NOT_FOUND", "message", e.getMessage());
+    }
+}
+```
+
+```mermaid
+flowchart LR
+    C["Controller 丟出 NotFoundException"] --> H["@ExceptionHandler 接住"] --> R["回 404 與 { code, message }"]
+```
+
+前端只要統一讀 `{ code, message }` 就能顯示錯誤。unit-09 會再說明它為什麼能「攔截」所有 Controller（底層就是 AOP）。
+
+## 補充（進階）：500 兜底、追蹤碼與 log（可追查）
+
+> 第一次學可以先跳過這一節；做期末專題的錯誤處理與查 log 時再回來讀。
 
 前端能顯示正確的錯誤畫面、維運能查到原因，靠的是後端「錯誤格式統一」＋「每個錯誤都留下紀錄」。
 
@@ -56,10 +116,5 @@ grep " ERROR " logs/app.log           # 只看錯誤
 
 ## 範例對應
 
-`examples/unit-06-restful-api` 除了 `/api/members` 這組 REST API，也加了
-一組瀏覽器可直接操作的 JSP 畫面（`/web/members`），共用同一個
-`MemberService`；`/api/members` 這組 API 同時也是 unit-17 React 範例串接
-的對象，三種呈現方式（REST JSON、JSP 畫面、React 前端）剛好可以拿來對照
-「同一個後端，不同前端」的概念。
-
-`Member` Entity 已改用 Lombok（`@Getter`/`@Setter` + `@NoArgsConstructor`）撰寫，詳見 `docs/unit-03b-lombok/README.md`。
+- 範例：`examples/unit-06-restful-api`（`/api/members`；同時是 unit-17 React 範例串接的對象），執行方式與測試見該資料夾的 `README.md`、`TESTING.md`
+- 練習：[`exercises/README.md`](../../exercises/README.md) 第 5 週

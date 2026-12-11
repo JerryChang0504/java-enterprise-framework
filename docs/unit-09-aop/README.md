@@ -26,8 +26,44 @@
   - `@Around`：包住整個方法，透過 `proceed()` 控制執行並必須回傳結果
   - `JoinPoint` 可取得方法名稱、參數、目標物件等資訊
 - 運算式：`execution` 依範圍、回傳型別、類別名、方法名、參數比對方法；`within` 依 package 或類別比對（含介面實作類別）
-- `@RestControllerAdvice`：為 Controller 提供全域例外處理；`@ExceptionHandler` 把特定例外類型對應到處理方法，統一格式化錯誤回應
+- `@RestControllerAdvice`：為 Controller 提供全域例外處理（寫法見 [unit-06](../unit-06-restful-api/README.md)，這裡把它當成「AOP 應用在所有 Controller 上」來理解）；`@ExceptionHandler` 把特定例外類型對應到處理方法，統一格式化錯誤回應
 - 自訂例外：例如 `ActionException` 繼承 `Exception`，額外加上錯誤代碼欄位
+
+## 最小範例：用 `@Around` 計算方法耗時
+
+```java
+@Aspect
+@Component
+public class TimingAspect {
+
+    @Around("execution(* com.example.service..*(..))")       // Pointcut：service 套件下所有方法
+    public Object time(ProceedingJoinPoint pjp) throws Throwable {
+        long start = System.currentTimeMillis();
+        try {
+            return pjp.proceed();                             // 執行原本的方法；必須回傳它的結果
+        } finally {
+            long ms = System.currentTimeMillis() - start;
+            System.out.println(pjp.getSignature().getName() + " 耗時 " + ms + " ms");
+        }
+    }
+}
+```
+
+```mermaid
+sequenceDiagram
+    participant C as 呼叫者（Controller）
+    participant P as Spring 代理（Proxy）
+    participant A as TimingAspect
+    participant T as 目標方法（Service）
+    C->>P: service.find()
+    P->>A: 進入 @Around
+    A->>T: pjp.proceed()
+    T-->>A: 結果
+    A-->>P: 記錄耗時後回傳
+    P-->>C: 結果
+```
+
+重點：呼叫者拿到的其實是「代理物件」，所以**同一類別內部互相呼叫不會經過代理、切面不生效**（見常見問題）。
 
 ## 常見問題
 
@@ -35,6 +71,5 @@
 
 ## 範例對應
 
-`examples/unit-09-aop` 的 `ReportController` 依 unit-06b 的規則加上了
-`springdoc-openapi`，可開 `/swagger-ui.html` 查看 `Report` 這組 API 的
-文件並測試。
+- 範例：`examples/unit-09-aop`（`ReportController`），執行方式與測試見該資料夾的 `README.md`、`TESTING.md`
+- 練習：[`exercises/README.md`](../../exercises/README.md) 第 8 週
