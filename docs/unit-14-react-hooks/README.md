@@ -41,6 +41,22 @@
   ```
   自訂 Hook 的好處是「邏輯可以重用，但每個使用它的元件各自擁有獨立的一份 State」——這跟共用一個全域變數完全不同。
 
+## 補充：`useCallback`／`useMemo` 與 `useReducer`
+
+**問題**：自訂 Hook 如 `useAsync(fn)` 把 `fn` 放進 `useEffect` 的相依陣列。元件每次渲染都會產生「新的」函式物件，React 以為相依變了，又重新呼叫 API → 無限迴圈。
+
+```jsx
+// ❌ 每次渲染都是新函式 → useEffect 一直重跑
+const { data } = useAsync(() => api.list({ keyword, page }));
+// ✅ 只有 keyword 或 page 改變才產生新函式
+const load = useCallback(() => api.list({ keyword, page }), [keyword, page]);
+const { data } = useAsync(load);
+```
+
+- `useCallback(fn, deps)`：快取「函式」；`useMemo(() => 值, deps)`：快取「計算結果」。常見用途是 Context 的 `value`：用 `useMemo` 包起來，避免每次渲染都換新物件、讓所有使用 Context 的元件跟著重繪。
+- **別濫用**：沒有效能或無限迴圈問題時不需要，過度使用只會讓程式更難讀。
+- **`useReducer`**：狀態有多種「動作」且彼此相關（購物車的加入／改數量／移除／清空）時，用 `(舊狀態, 動作) => 新狀態` 的**純函式** reducer 集中邏輯；因為不依賴 React，測試不用渲染畫面：`expect(cartReducer([], { type: 'add', product })).toHaveLength(1)`。
+
 ## 常見問題
 
 - **`useEffect` 到底要不要加相依陣列**：原則上該加的都加（讓 Effect 內用到的值保持最新），真的需要「只跑一次」才用空陣列，並清楚知道這麼做的取捨。

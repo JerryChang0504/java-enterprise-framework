@@ -59,7 +59,7 @@ flowchart LR
 
 ## 6. 前面單元沒教到、這個專案會用到的技巧
 
-這些技巧集中寫在 [專題技巧補充](techniques.md)（課程章節本身不含專題內容），學到對應單元再回來看：
+這些技巧已寫進各單元講義（通用寫法，不含專題程式碼），索引見 [專題用到的技巧](techniques.md)：
 
 | 技巧 | 對應單元 | 本專案檔案 |
 |---|---|---|
@@ -88,4 +88,4 @@ import 'bootstrap/dist/css/bootstrap.min.css';   // main.jsx，先於 index.css 
 
 ## 7. 錯誤處理：使用者看到什麼
 
-見 [專題技巧補充：錯誤畫面對照表](techniques.md)；範例 README 的「錯誤處理」一節有逐項操作方式。
+見 [unit-17 的錯誤畫面對照表](../../docs/unit-17-react-api-integration/README.md)；範例 README 的「錯誤處理」一節有逐項操作方式。

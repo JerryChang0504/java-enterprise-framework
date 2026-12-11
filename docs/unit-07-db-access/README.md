@@ -21,6 +21,21 @@
 - 選型依據：專案特性、資料模型複雜度、效能需求
 - 實務上常混合使用：例如核心 CRUD 用 Spring Data JPA，複雜查詢與報表用 MyBatis
 
+## 補充：JPA 關聯與 cascade（訂單與明細）
+
+一張訂單有很多筆明細：「多」的那一邊（`OrderItem`）用 `@ManyToOne` 持有外鍵，「一」的那一邊（`Order`）用 `@OneToMany(mappedBy = "order")` 反向對應。
+
+```java
+@OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
+private List<OrderItem> items = new ArrayList<>();
+```
+
+- **`mappedBy`**：表示外鍵欄位在對方（`OrderItem.order`）那邊，這一邊只是「反向導覽」，不會多一個欄位。
+- **`cascade = ALL`**：對訂單做存檔／刪除，會連同明細一起處理。所以結帳只要 `orders.save(order)`，不用逐筆存明細。
+- **關聯一定要「兩邊都設」**：把明細加進 `order.getItems()` 之前，要先 `item.setOrder(order)`，否則外鍵是 null。
+- **`LAZY` 與 `EAGER`**：`LAZY` 用到才查（要在 Transaction 內，否則 LazyInitializationException）；`EAGER` 一次載入。明細用 EAGER 是為了回傳訂單時不用再開 Transaction，資料量大時要改用 fetch join。
+- **外鍵與刪表順序**：建表腳本要先建被參考的表，刪表則相反（先刪明細、再刪訂單）。
+
 ## 常見問題
 
 - 子主題（JdbcTemplate、Spring Data JPA、JPA 關聯、MyBatis）請見同資料夾內對應檔案

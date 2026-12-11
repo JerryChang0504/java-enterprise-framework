@@ -236,7 +236,7 @@ sequenceDiagram
 
 ## 補充技巧（前面單元沒教的）
 
-這些技巧課程章節沒有教（`userEvent`、`useCallback`/`useReducer`、`NavLink`/`state`、攔截器與錯誤畫面），集中寫在 [專題技巧補充](../docs/techniques.md)，索引見 [講義第 6 節](../docs/frontend.md)。
+這些技巧已寫進對應章節（`userEvent`、`useCallback`/`useReducer`、`NavLink`/`state`、攔截器與錯誤畫面），索引見 [專題用到的技巧](../docs/techniques.md)，索引見 [講義第 6 節](../docs/frontend.md)。
 
 ## 練習（延伸）
 

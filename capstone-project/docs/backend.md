@@ -71,11 +71,11 @@ sequenceDiagram
     Note over LOG: 維運：grep a1b2c3d4 logs/app.log
 ```
 
-詳細概念見 [專題技巧補充：統一錯誤處理、500 兜底與 log](techniques.md)。
+詳細概念見 [unit-06 的統一錯誤處理、500 兜底與 log](../../docs/unit-06-restful-api/README.md)。
 
 ## 補充內容在哪裡
 
-這些技巧課程章節沒有展開，集中寫在 [專題技巧補充](techniques.md)：
+這些技巧已寫進各單元講義（通用寫法），索引見 [專題用到的技巧](techniques.md)：
 
 | 技巧 | 對應單元 |
 |---|---|

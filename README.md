@@ -68,7 +68,7 @@ flowchart LR
 | **總計** | — | — | **32 堂／96 小時** |
 
 > 與舊版課表的差別（為了不增加時數而調整）：unit-00、unit-03、unit-07 各縮短 1 堂；Spring Batch（unit-10）改為補充教材；新增 unit-06c 測試與 unit-08b 安全，unit-18 改為容器化。細節見 [`exercises/README.md`](exercises/README.md)。
-> unit-06c、unit-08b 都已提供講義與可執行範例（[`unit-06c-testing`](examples/unit-06c-testing)、[`unit-08b-security-jwt`](examples/unit-08b-security-jwt)）。期末專題的講師參考實作放在 [`capstone-project/`](capstone-project/README.md)（前端 [`frontend`](capstone-project/frontend)、後端 [`backend`](capstone-project/backend)，與課程範例分開；專題用到但章節沒教的技巧見 [專題技巧補充](capstone-project/docs/techniques.md)）；前端用 `npm run dev` / `npm run dev:api` 切換假後端與真後端。unit-18 另有 `unit-18-react-build-deploy`（React 建置產物）可當作容器化前的暖身閱讀。
+> unit-06c、unit-08b 都已提供講義與可執行範例（[`unit-06c-testing`](examples/unit-06c-testing)、[`unit-08b-security-jwt`](examples/unit-08b-security-jwt)）。期末專題的講師參考實作放在 [`capstone-project/`](capstone-project/README.md)（前端 [`frontend`](capstone-project/frontend)、後端 [`backend`](capstone-project/backend)，與課程範例分開；專題用到的技巧索引見 [capstone-project/docs/techniques.md](capstone-project/docs/techniques.md)）；前端用 `npm run dev` / `npm run dev:api` 切換假後端與真後端。unit-18 另有 `unit-18-react-build-deploy`（React 建置產物）可當作容器化前的暖身閱讀。
 
 各單元講義的原始連結，請見 `docs/` 下各 `unit-NN/README.md`。
 
