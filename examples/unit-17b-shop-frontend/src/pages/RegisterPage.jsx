@@ -31,7 +31,12 @@ export default function RegisterPage() {
   }
 
   return (
-    <section className="card form-card">
+    <section className="auth">
+      <div className="auth-side" aria-hidden="true">
+        <span className="auth-icon">🛍️</span>
+        <p>註冊只要三個欄位，馬上開始選購。</p>
+      </div>
+      <div className="auth-form">
       <h1>註冊</h1>
       {error && <p className="alert error" role="alert">{error}</p>}
       <form onSubmit={submit} noValidate>
@@ -41,6 +46,7 @@ export default function RegisterPage() {
         <button className="btn" type="submit">建立帳號</button>
       </form>
       <p className="muted">已有帳號？<Link to="/login">登入</Link></p>
+      </div>
     </section>
   );
 }

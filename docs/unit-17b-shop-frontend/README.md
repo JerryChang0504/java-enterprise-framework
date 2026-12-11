@@ -26,7 +26,7 @@ flowchart TD
     P --> A["api/shopApi.js：對應規格 §4 的 10 支 API"]
 ```
 
-## 2. 路由與權限
+## 2. 路由與權限（三種身分的差異見範例 README「登入與權限」）
 
 ```mermaid
 flowchart LR

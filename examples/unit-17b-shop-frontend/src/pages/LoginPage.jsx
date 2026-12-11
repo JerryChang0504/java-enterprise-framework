@@ -41,17 +41,34 @@ export default function LoginPage() {
     }
   }
 
+  /**
+   * 教學用：一鍵帶入示範帳號。
+   * @param {string} email 帳號
+   * @param {string} password 密碼
+   */
+  const fill = (email, password) => { setForm({ email, password }); setError(''); };
+
   return (
-    <section className="card form-card">
-      <h1>登入</h1>
-      {error && <p className="alert error" role="alert">{error}</p>}
-      <form onSubmit={submit} noValidate>
-        <label>Email<input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>
-        <label>密碼<input type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></label>
-        <button className="btn" type="submit">登入</button>
-      </form>
-      <p className="muted">還沒有帳號？<Link to="/register">註冊</Link></p>
-      <p className="hint">示範帳號：user@demo.com / user1234　admin@demo.com / admin1234</p>
+    <section className="auth">
+      <div className="auth-side" aria-hidden="true">
+        <span className="auth-icon">☕</span>
+        <p>登入後可以下單、查看自己的訂單。</p>
+      </div>
+      <div className="auth-form">
+        <h1>登入</h1>
+        {error && <p className="alert error" role="alert">{error}</p>}
+        <form onSubmit={submit} noValidate>
+          <label>Email<input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>
+          <label>密碼<input type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></label>
+          <button className="btn block" type="submit">登入</button>
+        </form>
+        <p className="muted">還沒有帳號？<Link to="/register">註冊</Link></p>
+        <div className="demo">
+          <p>教學用示範帳號</p>
+          <button type="button" className="btn ghost small" onClick={() => fill('user@demo.com', 'user1234')}>帶入會員帳號</button>
+          <button type="button" className="btn ghost small" onClick={() => fill('admin@demo.com', 'admin1234')}>帶入管理員帳號</button>
+        </div>
+      </div>
     </section>
   );
 }

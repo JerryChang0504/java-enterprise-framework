@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router-dom';
+import VersionInfo from './components/VersionInfo.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 import Navbar from './components/Navbar.jsx';
 import RequireAuth from './components/RequireAuth.jsx';
@@ -33,7 +34,22 @@ export default function App() {
         </Routes>
         </ErrorBoundary>
       </main>
-      <footer className="footer">Unit 17b · 迷你電商前端（教學用）</footer>
+      <footer className="footer">
+        <div>
+          <strong>迷你商店</strong>
+          <p>教學用的電商範例，資料為虛構。</p>
+        </div>
+        <div>
+          <strong>購物說明</strong>
+          <p>配送與運費</p>
+          <p>退換貨規則</p>
+        </div>
+        <div>
+          <strong>課程</strong>
+          <p>Unit 17b 前端 / Unit 17c 後端</p>
+          <VersionInfo />
+        </div>
+      </footer>
     </>
   );
 }

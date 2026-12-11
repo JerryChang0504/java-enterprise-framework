@@ -38,15 +38,18 @@
 | 編號 | 區塊 | 做什麼 | 程式位置 |
 |---|---|---|---|
 | 1 | 商標 | 點擊回首頁 | `components/Navbar.jsx` |
-| 2 | 導覽連結 | 「商品」；登入後多出「我的訂單」，ADMIN 再多出「後台」；目前頁面為黑底膠囊 | `Navbar.jsx`（`NavLink`） |
-| 3 | 購物車與徽章 | 顯示購物車總件數（圖中為 1），點擊進入 `/cart` | `Navbar.jsx`、`context/CartContext.jsx` |
-| 4 | 登入按鈕 | 未登入顯示「登入」；登入後換成姓名與「登出」 | `Navbar.jsx`、`context/AuthContext.jsx` |
-| 5 | 首頁橫幅（Hero） | 品牌主視覺與標語，下方放搜尋列 | `pages/ProductListPage.jsx` |
+| 2 | 導覽連結 | 「商品」；登入後多出「我的訂單」，管理員再多出「後台」；目前頁面有黃色底線 | `Navbar.jsx`（`NavLink`） |
+| 3 | 購物車 | 右上角黃色徽章顯示總件數，點擊進入 `/cart` | `Navbar.jsx`、`context/CartContext.jsx` |
+| 4 | 登入按鈕 | 未登入顯示「登入」；登入後換成姓名、角色標籤（會員／管理員）與「登出」 | `Navbar.jsx`、`context/AuthContext.jsx` |
+| 5 | 首頁橫幅 | 標語與吊牌風格的商品圖 | `pages/ProductListPage.jsx` |
 | 6 | 搜尋列 | 輸入關鍵字按「搜尋」，呼叫 `GET /api/products?keyword=` 並回到第 1 頁 | `ProductListPage.jsx` |
-| 7 | 商品卡 | 示意圖＋名稱＋價格＋按鈕；滑過會浮起，點圖或名稱進 `/products/:id`。庫存 ≤ 5 顯示橘色「僅剩 N 件」，為 0 顯示「已售完」徽章 | `components/ProductCard.jsx`、`utils/productVisual.js` |
-| 8 | 價格 | 以 `NT$ 1,234` 格式顯示 | `utils/jwt.js`（`formatPrice`） |
-| 9 | 加入購物車 | 加入後徽章 +1；庫存為 0 時變灰「缺貨」且不可按 | `ProductCard.jsx` |
-| 10 | 分頁 | 上一頁／下一頁，到頭或到尾時按鈕停用 | `ProductListPage.jsx` |
+| 7 | 購物保障 | 免運、鑑賞期、即時庫存（靜態說明） | `ProductListPage.jsx` |
+| 8 | 分類快選 | 一鍵帶入關鍵字（咖啡、濾杯、杯瓶、袋包）；目前選中的是深綠色 | `ProductListPage.jsx` |
+| 9 | 商品卡 | 示意圖＋名稱＋價格＋按鈕，點圖或名稱進 `/products/:id`；庫存 ≤ 5 顯示紅字「僅剩 N 件」，為 0 蓋上「已售完」印章 | `components/ProductCard.jsx`、`utils/productVisual.js` |
+| 10 | 價格 | 以 `NT$ 1,234` 格式顯示 | `utils/jwt.js`（`formatPrice`） |
+| 11 | 加入購物車 | 加入後徽章 +1；庫存為 0 時變灰「缺貨」且不可按 | `ProductCard.jsx` |
+| 12 | 分頁 | 上一頁／下一頁，到頭或到尾時按鈕停用 | `ProductListPage.jsx` |
+| 13 | 版本資訊 | 前端版本與 git commit、後端版本（呼叫 `GET /api/version`） | `components/VersionInfo.jsx` |
 
 > 想自己重新產生這張標註圖：在 `npm run build && npm run preview` 後，用 Playwright 對每個元素畫框即可（圖片只是文件用，不影響程式與測試）。
 
@@ -56,7 +59,7 @@
 
 ![全部畫面](docs/images/ui-overview.png)
 
-設計語彙：現代電商風——白底、近黑主色、單一珊瑚橘強調色、大圓角卡片、首頁橫幅、商品示意圖（依商品自動配圖示與漸層底色，之後可換成真正的圖片）、庫存徽章、購物車右側的訂單摘要欄。所有顏色與圓角集中在 `src/index.css` 的 `:root` 變數，改主題只要改這一處。
+設計語彙：專賣店的紙袋與吊牌——鼠尾草灰綠的底、深墨綠的字、單一的奶泡黃強調色；商品圖用低飽和的紙袋色塊，只有「已售完」印章敢用力，其餘版面安靜。所有顏色與圓角集中在 `src/index.css` 的 `:root` 變數，改主題只要改這一處。
 
 ## 這個範例有後端嗎？
 
@@ -110,7 +113,7 @@ src/
 │   └── mockAdapter.js          假後端（含 401/403/404/409、庫存扣減）
 ├── context/AuthContext.jsx     登入狀態、token 存取、過期處理
 ├── context/CartContext.jsx     購物車 reducer
-├── components/                 Navbar、RequireAuth、ProductCard、ErrorBoundary、useAsync
+├── components/                 Navbar、RequireAuth、ProductCard、ErrorBoundary、VersionInfo、useAsync
 ├── pages/                      七個頁面
 └── utils/jwt.js                JWT 解碼（僅供 UI）與金額格式化
 ```
@@ -131,6 +134,31 @@ npm run dev          # http://localhost:5173
 | 管理員 | `admin@demo.com` | `admin1234` |
 
 > ⚠️ 規格外的一支 API：後台列表要看到「已下架」商品，所以前端呼叫 `GET /api/admin/products`（unit-17c 已實作）。自己做期末專題後端時請一併補上。
+
+## 登入與權限：三種身分看到什麼
+
+| 項目 | 訪客（未登入） | 會員（USER） | 管理員（ADMIN） |
+|---|---|---|---|
+| 瀏覽、搜尋、商品詳情 | ✔ | ✔ | ✔ |
+| 加入購物車 | ✔ | ✔ | ✔ |
+| 結帳 | 按下去導向登入，登入後回購物車 | ✔ | ✔ |
+| 導覽列 | 商品、登入 | 加「我的訂單」，顯示姓名與「會員」標籤 | 再加「後台」，標籤變深綠色「管理員」 |
+| 我的訂單 `/orders` | 導向登入 | ✔（只看得到自己的） | ✔（只看得到自己的） |
+| 後台 `/admin/products` | 導向登入 | 顯示「403：你沒有管理員權限」 | ✔ 新增商品、補貨、上下架 |
+| 對應的後端回應 | 受保護 API 回 401 | 打後台 API 回 403 | 全部允許 |
+
+```mermaid
+flowchart TD
+    V["要進入受保護頁面"] --> L{"已登入？"}
+    L -- 否 --> G["導向 /login（記住原本要去的頁面）→ 登入後回來"]
+    L -- 是 --> A{"頁面需要管理員？"}
+    A -- 否 --> OK["顯示頁面"]
+    A -- 是 --> R{"角色是 ADMIN？"}
+    R -- 是 --> OK
+    R -- 否 --> F["403 畫面：沒有管理員權限"]
+```
+
+> 前端的導覽與 `RequireAuth` 只是讓畫面合理，**真正的權限由後端驗證 JWT 與角色**；就算有人手動改前端程式或直接呼叫 API，後端仍會回 401／403。
 
 ## 錯誤處理：發生錯誤時使用者看到什麼
 
@@ -158,6 +186,19 @@ localStorage.setItem('mock.fail', '500')      // 所有 API 回 500，畫面顯�
 localStorage.setItem('mock.fail', 'network')  // 模擬連不到伺服器
 localStorage.removeItem('mock.fail')          // 恢復
 ```
+
+## 版本顯示：回報問題時對得到程式碼
+
+頁尾（圖中編號 13）顯示兩行：
+
+```text
+前端 v0.1.0（285628b）      ← package.json 的版本 + 建置當下的 git commit
+後端 v0.0.1-SNAPSHOT（9f3c1a2）  ← 呼叫 GET /api/version 取得（mock 模式顯示 vmock）
+```
+
+- 前端：`vite.config.js` 在建置時用 `define` 注入 `__APP_VERSION__`、`__GIT_COMMIT__`、`__BUILD_TIME__`；沒有 git（例如下載 zip）時 commit 顯示 `unknown`。
+- 後端：Maven 建置時產生 `build-info.properties` 與 `git.properties`，`GET /api/version` 回傳 `{version, commit, branch, buildTime}`（公開，不需登入）；啟動時 console 也會印出版本與 commit。
+- 用途：使用者回報錯誤時附上頁尾兩行與「追蹤碼」，就能對應到正確的程式碼與 log。發版時改 `package.json`／`pom.xml` 的版本號並打 git tag（例如 `v0.2.0`）。
 
 ## 登入流程（JWT）
 

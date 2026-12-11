@@ -48,7 +48,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/auth/**", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**",
                         "/h2-console/**", "/error").permitAll()
                 // 公開：商品列表與詳情（只有 GET）
-                .requestMatchers(HttpMethod.GET, "/api/products", "/api/products/*").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/products", "/api/products/*", "/api/version").permitAll()
                 // 後台：只有 ADMIN
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated())

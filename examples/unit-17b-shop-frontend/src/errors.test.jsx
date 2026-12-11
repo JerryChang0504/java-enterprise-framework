@@ -55,3 +55,17 @@ describe('ErrorBoundary', () => {
     expect(screen.getByText('正常內容')).toBeInTheDocument();
   });
 });
+
+describe('版本資訊', () => {
+  it('頁尾顯示前端版本與（假）後端版本', async () => {
+    renderApp('/');
+    const box = await screen.findByTestId('version-info');
+    expect(box).toHaveTextContent(/前端 v\d+\.\d+\.\d+/);
+    expect(await screen.findByText(/後端 vmock/)).toBeInTheDocument();
+  });
+  it('後端連不上時頁尾顯示「無法取得」，頁面不受影響', async () => {
+    localStorage.setItem('mock.fail', 'network');
+    renderApp('/');
+    expect(await screen.findByText(/後端 無法取得/)).toBeInTheDocument();
+  });
+});

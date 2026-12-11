@@ -4,6 +4,8 @@ import { http } from './http.js';
  * 對應期末專題規格 §4 的 10 支 API，每個方法回傳 response.data。
  */
 export const shopApi = {
+  /** 後端版本資訊 { version, commit, branch, buildTime }。 */
+  version: () => http.get('/version').then((r) => r.data),
   /** 註冊。@param {{email:string,password:string,name:string}} body */
   register: (body) => http.post('/auth/register', body).then((r) => r.data),
   /** 登入，回傳 {token, expiresIn, user}。@param {{email:string,password:string}} body */

@@ -4,7 +4,7 @@
 
 ## 1. 這份測試在驗證什麼
 
-共 **24 個測試**：`JwtServiceTest`（4，token 簽發/過期）、`ErrorHandlingTest`（4，500 兜底、追蹤碼、log、400/404）、`OrderServiceTest`（4，Mockito，結帳規則）、`ShopApiTest`（12，MockMvc 整合：登入、401/403/409、結帳與回滾、他人訂單）。
+共 **25 個測試**：`JwtServiceTest`（4，token 簽發/過期）、`ErrorHandlingTest`（4，500 兜底、追蹤碼、log、400/404）、`OrderServiceTest`（4，Mockito，結帳規則）、`ShopApiTest`（13，MockMvc 整合：登入、401/403/409、結帳與回滾、他人訂單）。
 
 ```mermaid
 flowchart LR
@@ -23,7 +23,7 @@ cd examples/unit-17c-shop-backend
 mvn test
 ```
 
-預期：`Tests run: 24, Failures: 0, Errors: 0` 與 `BUILD SUCCESS`。只跑一個：`mvn test -Dtest=ShopApiTest#insufficientStockReturns409AndRollsBackEverything`。
+預期：`Tests run: 25, Failures: 0, Errors: 0` 與 `BUILD SUCCESS`。只跑一個：`mvn test -Dtest=ShopApiTest#insufficientStockReturns409AndRollsBackEverything`。
 
 ## 3. 重點案例：庫存不足整筆回滾
 

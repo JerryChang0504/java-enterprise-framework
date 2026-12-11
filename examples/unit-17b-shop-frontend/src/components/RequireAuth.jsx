@@ -1,4 +1,4 @@
-import { Navigate, useLocation } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 
 /**
@@ -12,6 +12,14 @@ export default function RequireAuth({ admin = false, children }) {
   const { user, isAdmin } = useAuth();
   const location = useLocation();
   if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
-  if (admin && !isAdmin) return <p className="alert error" role="alert">403：你沒有管理員權限</p>;
+  if (admin && !isAdmin) {
+    return (
+      <section className="empty" role="alert">
+        <h1>403：你沒有管理員權限</h1>
+        <p className="muted">這個頁面只開放給管理員。你目前以一般會員登入，如需使用請改用管理員帳號。</p>
+        <Link to="/" className="btn">回商品列表</Link>
+      </section>
+    );
+  }
   return children;
 }

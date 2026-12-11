@@ -4,7 +4,7 @@
 
 ## 1. 這份測試在驗證什麼
 
-驗證購物車邏輯、JWT 工具、登入與路由守衛、結帳流程（含庫存不足 409）、後台權限。共 **31 個測試**（4 個檔案）。
+驗證購物車邏輯、JWT 工具、登入與路由守衛、結帳流程（含庫存不足 409）、後台權限。共 **33 個測試**（4 個檔案）。
 
 ### 測試範圍圖
 
@@ -28,7 +28,7 @@ flowchart LR
 |---|---|---|
 | `src/cart.test.js` | 5 | 購物車 reducer：加入、重複加入不超庫存、數量邊界、移除/清空、總計 |
 | `src/jwt.test.js` | 3 | JWT 解碼、過期判斷、亂字串不丟例外 |
-| `src/errors.test.jsx` | 7 | 錯誤轉訊息（斷線/5xx 追蹤碼/4xx）、斷線與 500 的頁面提示、ErrorBoundary 備援畫面 |
+| `src/errors.test.jsx` | 9 | 錯誤轉訊息（斷線/5xx 追蹤碼/4xx）、斷線與 500 的頁面提示、ErrorBoundary 備援畫面、頁尾版本資訊 |
 | `src/shop.test.jsx` | 16 | 列表/搜尋/售完/404、登入驗證與失敗、導向、USER 403、ADMIN、結帳完整流程、庫存不足、後台下架 |
 
 ## 2. 測試流程
@@ -67,10 +67,10 @@ npm test
 ```text
  ✓ src/jwt.test.js (3 tests)
  ✓ src/cart.test.js (5 tests)
- ✓ src/errors.test.jsx (7 tests)
+ ✓ src/errors.test.jsx (9 tests)
  ✓ src/shop.test.jsx (16 tests)
  Test Files  4 passed (4)
-      Tests  31 passed (31)
+      Tests  33 passed (33)
 ```
 
 只跑某一個檔案或某個測試：

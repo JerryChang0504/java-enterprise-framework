@@ -99,6 +99,9 @@ export async function mockAdapter(config) {
   const me = authUser(config);
   let m;
 
+  if (method === 'get' && path === '/version') {
+    return reply(config, 200, { version: 'mock', commit: 'mock', branch: 'mock', buildTime: 'mock' });
+  }
   if (method === 'post' && path === '/auth/register') {
     if (!body.email || !body.password || !body.name) return fail(config, 400, 'VALIDATION_ERROR', '欄位不可為空');
     if (users.some((u) => u.email === body.email)) return fail(config, 409, 'EMAIL_DUPLICATED', '此 Email 已被註冊');

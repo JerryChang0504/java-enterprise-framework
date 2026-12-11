@@ -194,4 +194,13 @@ class ShopApiTest {
                 .andExpect(status().isForbidden());
         mvc.perform(get("/api/orders/" + id).header("Authorization", user)).andExpect(status().isOk());
     }
+
+    /** 版本資訊是公開的，且一定有 version 與 commit 欄位。 */
+    @Test
+    void versionEndpointIsPublic() throws Exception {
+        mvc.perform(get("/api/version"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.version").isNotEmpty())
+                .andExpect(jsonPath("$.commit").isNotEmpty());
+    }
 }

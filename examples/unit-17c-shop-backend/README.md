@@ -9,7 +9,7 @@
 | Method | Path | 權限 |
 |---|---|---|
 | POST | `/api/auth/register`、`/api/auth/login` | 公開 |
-| GET | `/api/products`、`/api/products/{id}` | 公開 |
+| GET | `/api/products`、`/api/products/{id}`、`/api/version` | 公開 |
 | POST/GET | `/api/orders`、`/api/orders/{id}` | 需登入（只能看自己的） |
 | GET/POST/PUT/PATCH | `/api/admin/products…` | ADMIN |
 
@@ -46,6 +46,10 @@ mvn spring-boot:run           # http://localhost:8080/swagger-ui.html
 | `JWT_SECRET` | 開發用字串 | 至少 32 字元；正式環境務必覆蓋 |
 | `JWT_EXPIRATION_MINUTES` | 60 | token 有效分鐘 |
 | `CORS_ALLOWED_ORIGINS` | http://localhost:5173 | 允許的前端網址 |
+
+## 版本資訊
+
+`GET /api/version` 回傳 `{version, commit, branch, buildTime}`：版本號與建置時間來自 `spring-boot-maven-plugin` 的 `build-info`，git commit 與分支來自 `git-commit-id-maven-plugin`（沒有 `.git` 資料夾時不報錯，顯示 `unknown`）。啟動時 console 會印出版本與 commit，前端頁尾也會顯示。
 
 ## 錯誤處理與 log：出事時查得到
 
