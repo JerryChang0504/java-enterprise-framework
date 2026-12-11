@@ -4,8 +4,11 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --mode mock",
+    "dev:mock": "vite --mode mock",
+    "dev:api": "vite --mode api",
     "build": "vite build",
+    "build:api": "vite build --mode api",
     "preview": "vite preview",
     "test": "vitest run"
   },

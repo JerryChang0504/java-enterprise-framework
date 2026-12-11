@@ -54,7 +54,31 @@
 
 ## 這個範例有後端嗎？
 
-**沒有。** 這個資料夾只有前端（React），預設搭配一個「瀏覽器內的假後端」（`src/api/mockAdapter.js`）回應 10 支 API，所以不用啟動任何伺服器就能操作；資料存在記憶體，重新整理即重置。要連真後端，見下方「接真後端」。真正的後端（Spring Boot + JWT + MySQL）是期末專題 `capstone-backend` 的工作，可參考 `unit-08b-security-jwt` 與 `unit-18-container-deploy`。
+這個資料夾只有前端；**後端是另一個範例 [`unit-17c-shop-backend`](../unit-17c-shop-backend)**（Spring Boot + JWT + JPA + MySQL）。前端用一個指令決定要連誰：
+
+| 指令 | 後端 | 資料 | 適合 |
+|---|---|---|---|
+| `npm run dev`（同 `npm run dev:mock`） | 內建假後端（`src/api/mockAdapter.js`） | 記憶體，重新整理即重置 | 只想看前端、後端還沒好 |
+| `npm run dev:api` | 真後端 `http://localhost:8080` | MySQL | 前後端整合 |
+
+```mermaid
+flowchart LR
+    M["npm run dev<br/>(--mode mock → .env.mock<br/>VITE_USE_MOCK=true)"] --> H["api/http.js"] --> MA["mockAdapter<br/>瀏覽器內假後端"]
+    A["npm run dev:api<br/>(--mode api → .env.api<br/>VITE_USE_MOCK=false)"] --> H2["api/http.js"] --> P["Vite 代理 /api"] --> BE["unit-17c 後端 :8080"] --> DB[("MySQL")]
+```
+
+### 切換 mock／真後端
+
+```bash
+# 模式 A：假後端（預設）
+npm run dev
+
+# 模式 B：真後端（另開終端機先啟動後端）
+cd ../unit-17c-shop-backend && docker compose up -d && mvn spring-boot:run
+cd ../unit-17b-shop-frontend && npm run dev:api
+```
+
+切換靠的是環境變數 `VITE_USE_MOCK`，由 Vite 的 `--mode` 決定載入哪個檔案：`.env.mock`（`true`）或 `.env.api`（`false`，另有 `VITE_API_TARGET` 指定後端網址）。後端不在本機 8080 時，建立不進版控的 `.env.api.local` 覆蓋 `VITE_API_TARGET`。`npm run build:api` 則是以真後端模式建置。
 
 ## 整體架構
 
@@ -93,20 +117,14 @@ npm install
 npm run dev          # http://localhost:5173
 ```
 
-**預設使用內建假後端，不需啟動任何後端**，直接就能操作全部頁面。示範帳號：
+**預設使用內建假後端，不需啟動任何後端**，直接就能操作全部頁面（連真後端見下節）。示範帳號(mock 與 unit-17c 後端相同)：
 
 | 角色 | Email | 密碼 |
 |---|---|---|
 | 一般會員 | `user@demo.com` | `user1234` |
 | 管理員 | `admin@demo.com` | `admin1234` |
 
-### 接真後端（期末專題 capstone-backend）
-
-1. 啟動符合規格 §4 的後端（預設 `http://localhost:8080`）。
-2. 複製 `.env.example` 為 `.env`，把 `VITE_USE_MOCK` 改成 `false`，重啟 `npm run dev`。
-3. Vite 會把 `/api` 代理到 `localhost:8080`（見 `vite.config.js`），瀏覽器看起來同源，不需處理 CORS。
-
-> ⚠️ **規格外的一支 API**：後台列表需要看到「已下架」商品，但規格 §4 只有公開的上架列表。本範例呼叫 `GET /api/admin/products`（回傳全部商品陣列），做期末專題時請在後端補上這支。
+> ⚠️ 規格外的一支 API：後台列表要看到「已下架」商品，所以前端呼叫 `GET /api/admin/products`（unit-17c 已實作）。自己做期末專題後端時請一併補上。
 
 ## 登入流程（JWT）
 

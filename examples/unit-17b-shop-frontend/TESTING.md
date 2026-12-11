@@ -121,3 +121,12 @@ sequenceDiagram
 3. 把「不鏽鋼保溫杯」（庫存 3）數量設 3 結帳成功後，再試一次同商品 → 看到「庫存不足」。
 4. 登出後以 `admin@demo.com / admin1234` 登入 → 導覽列出現「後台」→ 下架一項商品 → 回首頁確認該商品消失。
 5. 用 `user@demo.com` 登入後直接在網址列輸入 `/admin/products` → 看到 403。
+
+## 8. 手動驗證：連真後端（選做）
+
+1. 終端機 A：`cd examples/unit-17c-shop-backend && docker compose up -d && mvn spring-boot:run`（沒有 Docker 可改用 `-Dspring-boot.run.profiles=h2`）。
+2. 終端機 B：`cd examples/unit-17b-shop-frontend && npm run dev:api`。
+3. 重複第 7 節的步驟；差別：資料存在 MySQL，重新整理前端不會重置，重啟後端才會重置。
+4. 在瀏覽器開發者工具 Network 看 `/api/auth/login` 的回應，確認有 `token`；之後的請求標頭都有 `Authorization: Bearer …`。
+
+自動化測試（`npm test`）一律使用假後端，不受這個切換影響。
