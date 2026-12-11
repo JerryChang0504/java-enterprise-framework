@@ -63,7 +63,7 @@ http.interceptors.request.use((config) => {
 | 401（token 過期） | 自動登出並導向登入頁 | 回應攔截器 |
 | 渲染時丟例外（程式 bug） | 整頁備援畫面與「重新整理」 | `ErrorBoundary`（只能用 class 元件寫） |
 
-重點：**API 失敗**用 `try/catch`（或 `useAsync` 的 `error`）顯示在頁面上；**渲染錯誤**才由 `ErrorBoundary` 接。兩者互補，缺一不可。使用者把追蹤碼回報給你，你就能到後端 log 查（見 [unit-06 的補充](../unit-06-restful-api/README.md)）。
+重點：**API 失敗**用 `try/catch`（或 `useFetch`（unit-14）回傳的 `error`）顯示在頁面上；**渲染錯誤**才由 `ErrorBoundary` 接。兩者互補，缺一不可。使用者把追蹤碼回報給你，你就能到後端 log 查（見 [unit-06 的補充](../unit-06-restful-api/README.md)）。
 
 ### 3. 假後端與一鍵切換
 

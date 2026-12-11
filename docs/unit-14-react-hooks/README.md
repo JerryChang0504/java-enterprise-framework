@@ -43,7 +43,7 @@
 
 ## 補充：`useCallback`／`useMemo` 與 `useReducer`
 
-**問題**：自訂 Hook 如 `useAsync(fn)` 把 `fn` 放進 `useEffect` 的相依陣列。元件每次渲染都會產生「新的」函式物件，React 以為相依變了，又重新呼叫 API → 無限迴圈。
+**問題**：自訂 Hook 若像 `useFetch` 一樣接收「函式」當參數（例如 `useAsync(fn)`，由 `fn` 負責發請求），就會把 `fn` 放進 `useEffect` 的相依陣列。元件每次渲染都會產生「新的」函式物件，React 以為相依變了，又重新呼叫 API → 無限迴圈。
 
 ```jsx
 // ❌ 每次渲染都是新函式 → useEffect 一直重跑

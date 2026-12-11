@@ -27,7 +27,7 @@
 
 ## 補充：測試表單操作用 `userEvent`
 
-前面的測試用 `fireEvent` 直接丟一個事件；`@testing-library/user-event` 會模擬「真人」的操作（逐字輸入、點擊前先聚焦），更接近實際行為。它的操作都是非同步的，要 `await`：
+React 元件的測試（Vitest + React Testing Library）可以用 `fireEvent` 直接丟一個事件；`@testing-library/user-event` 會模擬「真人」的操作（逐字輸入、點擊前先聚焦），更接近實際行為。它的操作都是非同步的，要 `await`：
 
 ```jsx
 const user = userEvent.setup();
