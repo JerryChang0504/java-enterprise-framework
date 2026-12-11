@@ -59,7 +59,7 @@
 
 ![全部畫面](docs/images/ui-overview.png)
 
-樣式採用 **Bootstrap 5**（`npm install bootstrap`，在 `src/main.jsx` 引入 `bootstrap/dist/css/bootstrap.min.css`）：版面用 `navbar`、`row`/`col`、`card`、`list-group`、`input-group`、`badge`、`alert` 等元件與格線 class。品牌色（鼠尾草灰綠底、深墨綠字、奶泡黃強調色）集中在 `src/index.css`，以覆寫 Bootstrap 的 CSS 變數（`--bs-primary` 等）與少量自訂 class（`.btn-accent`、`.stamp`、`.thumb`）完成；改主題只要改這一處。手機版導覽列用 Bootstrap 的收合選單。
+樣式採用 **Bootstrap 5**；導覽列與商品卡片改用 **React-Bootstrap** 元件示範（`<Navbar>`、`<Card>`、`<Button>`、`<Badge>`，只換寫法、版面不變），其餘頁面仍用 Bootstrap class，兩種寫法可並存。其他套件（MUI、Ant Design、shadcn/ui、Chakra）的比較與官方連結見 [React UI 套件附錄](../../docs/appendix/react-ui-libraries/README.md)。Bootstrap 部分（`npm install bootstrap react-bootstrap`，在 `src/main.jsx` 引入 `bootstrap/dist/css/bootstrap.min.css`）：版面用 `navbar`、`row`/`col`、`card`、`list-group`、`input-group`、`badge`、`alert` 等元件與格線 class。品牌色（鼠尾草灰綠底、深墨綠字、奶泡黃強調色）集中在 `src/index.css`，以覆寫 Bootstrap 的 CSS 變數（`--bs-primary` 等）與少量自訂 class（`.btn-accent`、`.stamp`、`.thumb`）完成；改主題只要改這一處。手機版導覽列用 Bootstrap 的收合選單。
 
 ## 這個範例有後端嗎？
 

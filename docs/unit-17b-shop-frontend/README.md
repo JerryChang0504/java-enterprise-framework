@@ -84,7 +84,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';   // main.jsx，先於 index.css 
 :root { --bs-primary: #1f3d2f; --bs-body-bg: #f2f4ef; }  /* index.css 覆寫 Bootstrap 變數，改主題只改這裡 */
 ```
 
-導覽列的手機收合選單用 React state 控制 `collapse show`，不需要載入 Bootstrap 的 JS。
+導覽列與商品卡片已改用 **React-Bootstrap**（`<Navbar collapseOnSelect>`、`<Card>`、`<Button>`、`<Badge>`），手機收合選單由元件處理。各 UI 套件（React-Bootstrap、MUI、Ant Design、shadcn/ui、Chakra）的比較、官方連結與寫法對照見 [附錄：React UI 套件](../appendix/react-ui-libraries/README.md)。
 
 ## 7. 錯誤處理：使用者看到什麼
 
