@@ -59,7 +59,7 @@
 
 ![全部畫面](docs/images/ui-overview.png)
 
-設計語彙：專賣店的紙袋與吊牌——鼠尾草灰綠的底、深墨綠的字、單一的奶泡黃強調色；商品圖用低飽和的紙袋色塊，只有「已售完」印章敢用力，其餘版面安靜。所有顏色與圓角集中在 `src/index.css` 的 `:root` 變數，改主題只要改這一處。
+樣式採用 **Bootstrap 5**（`npm install bootstrap`，在 `src/main.jsx` 引入 `bootstrap/dist/css/bootstrap.min.css`）：版面用 `navbar`、`row`/`col`、`card`、`list-group`、`input-group`、`badge`、`alert` 等元件與格線 class。品牌色（鼠尾草灰綠底、深墨綠字、奶泡黃強調色）集中在 `src/index.css`，以覆寫 Bootstrap 的 CSS 變數（`--bs-primary` 等）與少量自訂 class（`.btn-accent`、`.stamp`、`.thumb`）完成；改主題只要改這一處。手機版導覽列用 Bootstrap 的收合選單。
 
 ## 這個範例有後端嗎？
 

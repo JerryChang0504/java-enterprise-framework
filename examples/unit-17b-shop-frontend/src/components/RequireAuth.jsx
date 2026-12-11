@@ -14,10 +14,10 @@ export default function RequireAuth({ admin = false, children }) {
   if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
   if (admin && !isAdmin) {
     return (
-      <section className="empty" role="alert">
-        <h1>403：你沒有管理員權限</h1>
-        <p className="muted">這個頁面只開放給管理員。你目前以一般會員登入，如需使用請改用管理員帳號。</p>
-        <Link to="/" className="btn">回商品列表</Link>
+      <section className="empty text-center py-5" role="alert">
+        <h1 className="h3 fw-bold">403：你沒有管理員權限</h1>
+        <p className="text-secondary">這個頁面只開放給管理員。你目前以一般會員登入，如需使用請改用管理員帳號。</p>
+        <Link to="/" className="btn btn-primary">回商品列表</Link>
       </section>
     );
   }

@@ -42,11 +42,11 @@ export default class ErrorBoundary extends React.Component {
   render() {
     if (!this.state.error) return this.props.children;
     return (
-      <section className="card form-card" role="alert">
-        <h1>糟糕，畫面出錯了</h1>
-        <p className="muted">這個問題不是你的操作造成的。請重新整理頁面；若仍發生，請把下面的訊息回報給管理員。</p>
-        <p className="hint">{String(this.state.error.message)}</p>
-        <button className="btn" onClick={() => window.location.reload()}>重新整理</button>
+      <section className="card card-body mx-auto my-4 text-center" style={{ maxWidth: 520 }} role="alert">
+        <h1 className="h3 fw-bold">糟糕，畫面出錯了</h1>
+        <p className="text-secondary">這個問題不是你的操作造成的。請重新整理頁面；若仍發生，請把下面的訊息回報給管理員。</p>
+        <p className="small text-secondary">{String(this.state.error.message)}</p>
+        <button className="btn btn-primary" onClick={() => window.location.reload()}>重新整理</button>
       </section>
     );
   }

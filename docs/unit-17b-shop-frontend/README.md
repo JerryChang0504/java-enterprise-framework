@@ -69,14 +69,22 @@ flowchart LR
 | `userEvent`、`findBy` | [unit-13](../unit-13-react-state-events/README.md) | `*.test.jsx` |
 | CSS 變數與 Grid（課程無 CSS 章節） | 見下 | `index.css` |
 
-### CSS 變數與 Grid
+### Bootstrap 5 與主題覆寫
+
+範例用 Bootstrap 的元件與格線，不自己從零寫版面：
+
+```jsx
+import 'bootstrap/dist/css/bootstrap.min.css';   // main.jsx，先於 index.css 引入
+<div className="row row-cols-2 row-cols-md-4 g-3">   {/* 響應式格線：手機 2 欄、桌機 4 欄 */}
+  <div className="col"><article className="card h-100">…</article></div>
+</div>
+```
 
 ```css
-:root { --accent: #f4511e; --radius: 16px; }       /* 顏色、圓角集中定義，改主題只改這裡 */
-.btn  { background: var(--accent); border-radius: var(--radius); }
-/* 商品格線：每欄至少 240px，放不下就自動換行，不需要媒體查詢 */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.25rem; }
+:root { --bs-primary: #1f3d2f; --bs-body-bg: #f2f4ef; }  /* index.css 覆寫 Bootstrap 變數，改主題只改這裡 */
 ```
+
+導覽列的手機收合選單用 React state 控制 `collapse show`，不需要載入 Bootstrap 的 JS。
 
 ## 7. 錯誤處理：使用者看到什麼
 

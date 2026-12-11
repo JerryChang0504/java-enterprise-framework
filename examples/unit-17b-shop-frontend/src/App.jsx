@@ -20,7 +20,7 @@ export default function App() {
   return (
     <>
       <Navbar />
-      <main className="container">
+      <main className="container py-4">
         <ErrorBoundary>
         <Routes>
           <Route path="/" element={<ProductListPage />} />
@@ -30,21 +30,21 @@ export default function App() {
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/orders" element={<RequireAuth><OrdersPage /></RequireAuth>} />
           <Route path="/admin/products" element={<RequireAuth admin><AdminProductsPage /></RequireAuth>} />
-          <Route path="*" element={<p className="muted">404：找不到頁面</p>} />
+          <Route path="*" element={<p className="text-secondary">404：找不到頁面</p>} />
         </Routes>
         </ErrorBoundary>
       </main>
-      <footer className="footer">
-        <div>
+      <footer className="footer container row py-4 mt-4 mx-auto small text-secondary">
+        <div className="col-md-6">
           <strong>迷你商店</strong>
           <p>教學用的電商範例，資料為虛構。</p>
         </div>
-        <div>
+        <div className="col-md-3">
           <strong>購物說明</strong>
           <p>配送與運費</p>
           <p>退換貨規則</p>
         </div>
-        <div>
+        <div className="col-md-3">
           <strong>課程</strong>
           <p>Unit 17b 前端 / Unit 17c 後端</p>
           <VersionInfo />

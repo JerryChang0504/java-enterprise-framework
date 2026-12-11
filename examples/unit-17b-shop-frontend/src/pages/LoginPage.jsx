@@ -49,24 +49,30 @@ export default function LoginPage() {
   const fill = (email, password) => { setForm({ email, password }); setError(''); };
 
   return (
-    <section className="auth">
-      <div className="auth-side" aria-hidden="true">
-        <span className="auth-icon">☕</span>
-        <p>登入後可以下單、查看自己的訂單。</p>
-      </div>
-      <div className="auth-form">
-        <h1>登入</h1>
-        {error && <p className="alert error" role="alert">{error}</p>}
-        <form onSubmit={submit} noValidate>
-          <label>Email<input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>
-          <label>密碼<input type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></label>
-          <button className="btn block" type="submit">登入</button>
-        </form>
-        <p className="muted">還沒有帳號？<Link to="/register">註冊</Link></p>
-        <div className="demo">
-          <p>教學用示範帳號</p>
-          <button type="button" className="btn ghost small" onClick={() => fill('user@demo.com', 'user1234')}>帶入會員帳號</button>
-          <button type="button" className="btn ghost small" onClick={() => fill('admin@demo.com', 'admin1234')}>帶入管理員帳號</button>
+    <section className="auth card mx-auto my-4 overflow-hidden" style={{ maxWidth: 820 }}>
+      <div className="row g-0">
+        <div className="auth-side col-md-5 d-none d-md-flex flex-column align-items-center justify-content-center text-center p-4" aria-hidden="true">
+          <span className="auth-icon">☕</span>
+          <p className="fw-bold mt-3 mb-0">登入後可以下單、查看自己的訂單。</p>
+        </div>
+        <div className="col-md-7 p-4 p-md-5">
+          <h1 className="h3 fw-bold mb-3">登入</h1>
+          {error && <div className="alert alert-danger" role="alert">{error}</div>}
+          <form onSubmit={submit} noValidate>
+            <div className="mb-3">
+              <label className="form-label w-100">Email<input className="form-control mt-1" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>
+            </div>
+            <div className="mb-3">
+              <label className="form-label w-100">密碼<input className="form-control mt-1" type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /></label>
+            </div>
+            <button className="btn btn-accent w-100 py-2" type="submit">登入</button>
+          </form>
+          <p className="text-secondary mt-3">還沒有帳號？<Link to="/register">註冊</Link></p>
+          <div className="demo border-top pt-3 d-flex flex-wrap align-items-center gap-2">
+            <span className="small text-secondary me-1">教學用示範帳號</span>
+            <button type="button" className="btn btn-outline-primary btn-sm" onClick={() => fill('user@demo.com', 'user1234')}>帶入會員帳號</button>
+            <button type="button" className="btn btn-outline-primary btn-sm" onClick={() => fill('admin@demo.com', 'admin1234')}>帶入管理員帳號</button>
+          </div>
         </div>
       </div>
     </section>
