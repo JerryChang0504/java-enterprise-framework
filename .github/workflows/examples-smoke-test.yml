@@ -143,6 +143,8 @@ jobs:
             database: google_login_demo
           - example: examples/supplementary-totp-2fa
             database: totp_demo
+          - example: examples/unit-17c-shop-backend
+            database: shop_demo
     services:
       mysql:
         image: mysql:8.0
@@ -228,6 +230,7 @@ jobs:
           - examples/unit-15-react-router
           - examples/unit-16-react-context
           - examples/unit-17-react-api-integration
+          - examples/unit-17b-shop-frontend
           - examples/unit-18-react-build-deploy
     steps:
       - name: Checkout

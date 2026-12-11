@@ -1,0 +1,75 @@
+/* 版面與元件用 Bootstrap 5（見 main.jsx 的 import）；這個檔案只做兩件事：
+   1) 用 Bootstrap 的 CSS 變數換成本專案的配色（鼠尾草灰綠底、墨綠主色、奶泡黃強調色）
+   2) 放 Bootstrap 沒有的幾個小元件（商品示意圖、已售完印章、吊牌、頁尾版本）。
+   改主題只要改下面 :root 的顏色。 */
+:root {
+  --bs-body-bg: #f2f4ef;
+  --bs-body-color: #17261f;
+  --bs-body-font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --bs-primary: #1f3d2f;
+  --bs-primary-rgb: 31, 61, 47;
+  --bs-link-color: #1f3d2f;
+  --bs-link-hover-color: #163023;
+  --bs-border-color: #dde2d8;
+  --bs-secondary-color: #667168;
+  --crema: #f0b83a;
+  --crema-ink: #3a2a00;
+}
+/* Bootstrap 的卡片、輸入框、清單預設底色等於 body 底色，這裡改成白色讓它們從灰綠底浮出來 */
+.card, .list-group-item { --bs-card-bg: #fff; --bs-list-group-bg: #fff; background-color: #fff; }
+.form-control { background-color: #fff; }
+body { line-height: 1.7; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .h6 { font-weight: 800; letter-spacing: -.01em; }
+.btn:focus-visible, .form-control:focus, .nav-link:focus-visible, a:focus-visible { outline: 3px solid var(--crema); outline-offset: 2px; box-shadow: none; }
+
+/* 把 Bootstrap 按鈕換成主題色 */
+.btn-primary { --bs-btn-bg: #1f3d2f; --bs-btn-border-color: #1f3d2f; --bs-btn-hover-bg: #163023; --bs-btn-hover-border-color: #163023; --bs-btn-active-bg: #102418; --bs-btn-active-border-color: #102418; --bs-btn-disabled-bg: #c9cec5; --bs-btn-disabled-border-color: #c9cec5; }
+.btn-outline-primary { --bs-btn-disabled-color: #9aa299; --bs-btn-disabled-border-color: #c9cec5; --bs-btn-color: #1f3d2f; --bs-btn-border-color: #1f3d2f; --bs-btn-hover-bg: #1f3d2f; --bs-btn-hover-border-color: #1f3d2f; --bs-btn-active-bg: #163023; --bs-btn-active-border-color: #163023; }
+.btn-accent { --bs-btn-color: var(--crema-ink); --bs-btn-bg: var(--crema); --bs-btn-border-color: var(--crema); --bs-btn-hover-color: var(--crema-ink); --bs-btn-hover-bg: #e6aa22; --bs-btn-hover-border-color: #e6aa22; --bs-btn-active-color: var(--crema-ink); --bs-btn-active-bg: #d99a14; --bs-btn-disabled-bg: #e9e2cc; --bs-btn-disabled-border-color: #e9e2cc; --bs-btn-disabled-color: #9a937c; font-weight: 700; }
+.bg-crema { background: var(--crema); color: var(--crema-ink); }
+.text-bg-success { background-color: #1f3d2f !important; }
+
+/* 導覽 */
+.promo { background: #1f3d2f; color: #e8efe9; }
+.navbar { --bs-navbar-padding-y: .6rem; }
+.navbar-brand { color: #1f3d2f; font-weight: 800; }
+.navbar .nav-link.active { font-weight: 700; color: #17261f; box-shadow: inset 0 -2px 0 var(--crema); }
+
+/* 首頁 */
+.hero h1 { color: #1f3d2f; }
+.hero-art { position: relative; height: 230px; }
+.tile { position: absolute; display: grid; place-items: center; width: 140px; height: 168px; border-radius: 10px; font-size: 3.6rem; }
+.tile::after { content: ""; position: absolute; top: 10px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--bs-body-bg); box-shadow: inset 0 0 0 1px var(--bs-border-color); }
+.t1 { left: 4%; top: 10px; background: #e9dcc3; transform: rotate(-7deg); }
+.t2 { left: 36%; top: 34px; background: #cfdccb; transform: rotate(3deg); z-index: 1; }
+.t3 { left: 66%; top: 6px; background: #d6dde8; transform: rotate(9deg); }
+.perk { display: flex; flex-direction: column; background: #fff; border-left: 3px solid var(--crema); border-radius: 0 .5rem .5rem 0; padding: .6rem 1rem; font-size: .85rem; color: var(--bs-secondary-color); }
+.perk strong { color: var(--bs-body-color); font-size: .95rem; }
+
+/* 商品 */
+.product { transition: border-color .15s, transform .15s; overflow: hidden; }
+.product:hover { border-color: #1f3d2f; transform: translateY(-3px); }
+.thumb { position: relative; display: grid; place-items: center; aspect-ratio: 5 / 4; text-decoration: none; }
+.thumb-icon { font-size: 3.8rem; transition: transform .2s; }
+.product:hover .thumb-icon { transform: scale(1.08); }
+.thumb.big { aspect-ratio: 1; }
+.thumb.big .thumb-icon { font-size: 8rem; }
+.sold-out .thumb-icon { opacity: .35; filter: grayscale(1); }
+.stamp { position: absolute; padding: .15rem .8rem; border: 3px solid #b42318; color: #b42318; font-weight: 800; font-size: 1.1rem; letter-spacing: .15em; border-radius: 6px; transform: rotate(-12deg); background: rgba(255,255,255,.55); }
+.price { font-weight: 800; font-size: 1.1rem; }
+.price.big { font-size: 1.8rem; color: #1f3d2f; }
+
+/* 購物車 */
+.cart-thumb { width: 56px; height: 56px; border-radius: 8px; display: grid; place-items: center; font-size: 1.8rem; }
+.stepper input { -moz-appearance: textfield; }
+.stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.summary { position: sticky; top: 84px; }
+
+/* 登入 / 註冊 */
+.auth-side { background: #e9dcc3; color: #1f3d2f; }
+.auth-icon { font-size: 5rem; line-height: 1; }
+
+.footer { border-top: 1px solid var(--bs-border-color); }
+.version { margin-top: .6rem; font-size: .8rem; }
+.version p { margin: .1rem 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
