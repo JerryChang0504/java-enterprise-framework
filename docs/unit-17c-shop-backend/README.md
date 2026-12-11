@@ -53,13 +53,35 @@ sequenceDiagram
 | 建表 | `sql/mysql/schema.sql`（啟動時重建） | `sql/h2/schema.sql` |
 | 帳密 | 環境變數 `DB_USERNAME`／`DB_PASSWORD` | 不需要 |
 
-## 5. 補充：課程可能沒教到的技巧
+## 5. 錯誤處理與 log：出事時查得到
 
-- **JPA 關聯**：`@ManyToOne`／`@OneToMany(mappedBy, cascade)`；`ShopOrder` 存檔時 `cascade = ALL` 會連同明細一起寫入。
-- **`spring.sql.init`**：啟動時自動執行 `schema.sql`／`data.sql`；搭配 `ddl-auto=validate` 讓 Hibernate 只檢查、不建表。
-- **`CommandLineRunner`**：啟動後建立示範帳號（BCrypt 雜湊每次不同，不能寫死在 SQL）。
-- **從 `Authentication` 取登入者**：Controller 參數直接宣告 `Authentication auth`，`auth.getName()` 就是 JWT 的 subject（會員 id）。
-- **`@ActiveProfiles("h2")`**：測試不需要 MySQL。
+後端所有錯誤都回 `{code, message}`；非預期錯誤回 500 與**追蹤碼**，完整堆疊寫進 `logs/app.log`，使用者把追蹤碼給你就能查：
+
+```mermaid
+sequenceDiagram
+    participant U as 使用者畫面
+    participant BE as 後端
+    participant LOG as logs/app.log
+    U->>BE: 請求
+    BE->>BE: TraceLogFilter 產生 traceId=a1b2c3d4
+    BE->>BE: Service 丟出非預期例外
+    BE->>LOG: ERROR [a1b2c3d4] 完整堆疊
+    BE-->>U: 500 { code: INTERNAL_ERROR, traceId: a1b2c3d4 }
+    U->>U: 顯示「系統發生錯誤（追蹤碼 a1b2c3d4）」
+    Note over LOG: 維運：grep a1b2c3d4 logs/app.log
+```
+
+詳細概念見 [unit-06 補充：統一錯誤處理、500 兜底與 log](../unit-06-restful-api/README.md)。
+
+## 補充內容在哪一章
+
+| 技巧 | 章節 |
+|---|---|
+| profile、環境變數、`spring.sql.init`、`CommandLineRunner`、log 設定 | [unit-02](../unit-02-springboot-intro/README.md) |
+| 統一錯誤處理、500 兜底、追蹤碼、log 層級 | [unit-06](../unit-06-restful-api/README.md) |
+| `@ActiveProfiles("h2")`、測試錯誤處理、驗證 log | [unit-06c](../unit-06c-testing/README.md) |
+| JPA 關聯與 cascade | [unit-07](../unit-07-db-access/README.md) |
+| 登入者只信 token、403 與 404 的判斷 | [unit-08b](../unit-08b-security-jwt/README.md) |
 
 ## 6. 自己動手
 

@@ -120,8 +120,8 @@
 | `unit-15-react-router` | `npm test` | 6 | [TESTING.md](unit-15-react-router/TESTING.md) |
 | `unit-16-react-context` | `npm test` | 4 | [TESTING.md](unit-16-react-context/TESTING.md) |
 | `unit-17-react-api-integration` | `npm test` | 8 | [TESTING.md](unit-17-react-api-integration/TESTING.md) |
-| `unit-17b-shop-frontend` | `npm test` | 24 | [TESTING.md](unit-17b-shop-frontend/TESTING.md) |
-| `unit-17c-shop-backend` | `mvn test` | 20 | [TESTING.md](unit-17c-shop-backend/TESTING.md) |
+| `unit-17b-shop-frontend` | `npm test` | 31 | [TESTING.md](unit-17b-shop-frontend/TESTING.md) |
+| `unit-17c-shop-backend` | `mvn test` | 24 | [TESTING.md](unit-17c-shop-backend/TESTING.md) |
 | `unit-18-react-build-deploy` | `npm test` | 5 | [TESTING.md](unit-18-react-build-deploy/TESTING.md) |
 | `unit-18-container-deploy` | `backend: mvn test／frontend: npm test` | 14 | [TESTING.md](unit-18-container-deploy/TESTING.md) |
 

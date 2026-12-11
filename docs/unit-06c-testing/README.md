@@ -106,6 +106,15 @@ flowchart TD
 
 React 的測試（Vitest + React Testing Library）放在 React 段，約 1.5 小時，建議併入 unit-17。每個 React 範例都已附 `npm test`，例如 `examples/unit-17-react-api-integration` 的 `api-integration.test.jsx`。
 
+## 補充：測試「錯誤處理」與 log、用 H2 取代 MySQL
+
+> 對應範例：[`unit-17c-shop-backend`](../../examples/unit-17c-shop-backend) 的 `ErrorHandlingTest`、`ShopApiTest`
+
+- **整合測試用 H2、正式用 MySQL**：測試類別加 `@ActiveProfiles("h2")`，不需要安裝資料庫就能跑完整的 `@SpringBootTest`。代價是 H2 與 MySQL 語法仍有細微差異，所以 CI 另外會用真的 MySQL 啟動一次。
+- **測試專用的 Controller**：在 `src/test/java` 放一個只給測試用的 `@RestController`，故意丟出例外，驗證「非預期錯誤 → 500＋追蹤碼、且不洩漏內部訊息」。這種「故意製造失敗」的測試就是在驗證錯誤處理本身。
+- **用 `OutputCaptureExtension` 驗證 log**：測試方法加上 `CapturedOutput output` 參數，就能斷言 log 裡有 `ERROR`、例外類別與追蹤碼：`assertThat(output.getAll()).contains("[" + traceId + "]")`。
+- **測試彼此獨立**：整合測試共用同一個資料庫，要讓各測試使用不同的商品／Email，或在測試前重建資料，避免「單獨跑會過、全部一起跑會失敗」。
+
 ## 常見問題
 
 | 問題 | 回答 |

@@ -79,6 +79,19 @@ function authUser(config) {
  */
 export async function mockAdapter(config) {
   await new Promise((r) => setTimeout(r, 120)); // 模擬網路延遲
+  // 故障模擬（練習錯誤畫面用）：在瀏覽器 Console 執行
+  //   localStorage.setItem('mock.fail', '500')      → 所有 API 回 500（含追蹤碼）
+  //   localStorage.setItem('mock.fail', 'network')  → 模擬連不到伺服器
+  //   localStorage.removeItem('mock.fail')          → 恢復正常
+  const simulate = localStorage.getItem('mock.fail');
+  if (simulate === 'network') {
+    const err = new Error('Network Error');
+    err.config = config;
+    return Promise.reject(err);
+  }
+  if (simulate === '500') {
+    return reply(config, 500, { code: 'INTERNAL_ERROR', message: '系統發生錯誤，請稍後再試', traceId: 'a1b2c3d4' });
+  }
   const method = config.method.toLowerCase();
   const path = config.url.replace(/^\/api/, '').split('?')[0];
   const body = config.data ? JSON.parse(config.data) : {};

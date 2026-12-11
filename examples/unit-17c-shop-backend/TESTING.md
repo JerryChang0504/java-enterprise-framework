@@ -4,7 +4,7 @@
 
 ## 1. 這份測試在驗證什麼
 
-共 **20 個測試**：`JwtServiceTest`（4，token 簽發/過期）、`OrderServiceTest`（4，Mockito，結帳規則）、`ShopApiTest`（12，MockMvc 整合：登入、401/403/409、結帳與回滾、他人訂單）。
+共 **24 個測試**：`JwtServiceTest`（4，token 簽發/過期）、`ErrorHandlingTest`（4，500 兜底、追蹤碼、log、400/404）、`OrderServiceTest`（4，Mockito，結帳規則）、`ShopApiTest`（12，MockMvc 整合：登入、401/403/409、結帳與回滾、他人訂單）。
 
 ```mermaid
 flowchart LR
@@ -23,7 +23,7 @@ cd examples/unit-17c-shop-backend
 mvn test
 ```
 
-預期：`Tests run: 20, Failures: 0, Errors: 0` 與 `BUILD SUCCESS`。只跑一個：`mvn test -Dtest=ShopApiTest#insufficientStockReturns409AndRollsBackEverything`。
+預期：`Tests run: 24, Failures: 0, Errors: 0` 與 `BUILD SUCCESS`。只跑一個：`mvn test -Dtest=ShopApiTest#insufficientStockReturns409AndRollsBackEverything`。
 
 ## 3. 重點案例：庫存不足整筆回滾
 
@@ -39,6 +39,10 @@ sequenceDiagram
     T->>DB: 查商品1 庫存 = 原本的值
 ```
 
+### 錯誤處理與 log 的案例
+
+`ErrorHandlingTest` 用測試專用的 `BoomController` 故意丟出 `IllegalStateException("secret-internal-detail")`，驗證：回 500 與 `traceId`；回應內容**不含** `secret-internal-detail`；`X-Trace-Id` 標頭與回應中的追蹤碼相同；log（用 `OutputCaptureExtension` 擷取）有 `ERROR`、堆疊與同一個 `[traceId]`。
+
 ## 4. 選做：故意弄壞一行
 
 | 弄壞什麼 | 預期失敗 |
@@ -46,12 +50,17 @@ sequenceDiagram
 | 把 `OrderService.checkout` 上的 `@Transactional` 拿掉 | 「庫存不足…整筆回滾」 |
 | `SecurityConfig` 把 `.hasRole("ADMIN")` 拿掉 | 「一般會員打後台 API 回 403」 |
 | `OrderService.getMine` 的 owner 檢查拿掉 | 「不能查看別人的訂單」 |
+| 把 `GlobalExceptionHandler.handleUnexpected` 裡的 `log.error(...)` 拿掉 | 「非預期錯誤…且被記錄」 |
 
 ## 5. 手動驗證 MySQL
 
 `docker compose up -d` → `mvn spring-boot:run` → 開 http://localhost:8080/swagger-ui.html ，用 `/api/auth/login` 取得 token，按右上角 Authorize 貼上後呼叫 `/api/orders`。
 
-## 6. 常見問題
+## 6. 手動驗證 log
+
+`mvn spring-boot:run` 後呼叫幾個 API，開 `logs/app.log`：每行有 `[追蹤碼]`；故意用錯誤密碼登入，會看到 `WARN ... POST /api/auth/login -> 401`。
+
+## 7. 常見問題
 
 | 現象 | 處理 |
 |---|---|

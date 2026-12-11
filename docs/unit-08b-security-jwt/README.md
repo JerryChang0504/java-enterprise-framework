@@ -130,6 +130,13 @@ flowchart LR
 
 用 MockMvc 測五種情況：登入成功、密碼錯誤回 401、沒帶 token 回 401、USER 打 ADMIN API 回 403、ADMIN 成功。測試寫法見 [unit-06c](../unit-06c-testing/README.md)。
 
+## 補充：商店專題的兩個安全細節
+
+> 對應範例：[`unit-17c-shop-backend`](../../examples/unit-17c-shop-backend)
+
+- **登入者身分只信 token，不信前端傳來的資料**：JWT 的 subject 放會員 id；Controller 參數直接宣告 `Authentication auth`，用 `auth.getName()` 取得。結帳請求裡**不收 `userId` 欄位**——否則任何人都能幫別人下單。
+- **「別人的資源」回 403、「不存在」回 404**：查訂單時先判斷訂單是否存在（404），再比對擁有者（403）。授權規則分兩層：`SecurityConfig` 管「哪些路徑要什麼角色」（`/api/admin/**` 只有 ADMIN），Service 管「這筆資料是不是你的」。
+
 ## 常見問題
 
 | 問題 | 回答 |

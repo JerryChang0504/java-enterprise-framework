@@ -104,7 +104,7 @@ src/
 │   └── mockAdapter.js          假後端（含 401/403/404/409、庫存扣減）
 ├── context/AuthContext.jsx     登入狀態、token 存取、過期處理
 ├── context/CartContext.jsx     購物車 reducer
-├── components/                 Navbar、RequireAuth、ProductCard、useAsync
+├── components/                 Navbar、RequireAuth、ProductCard、ErrorBoundary、useAsync
 ├── pages/                      七個頁面
 └── utils/jwt.js                JWT 解碼（僅供 UI）與金額格式化
 ```
@@ -125,6 +125,33 @@ npm run dev          # http://localhost:5173
 | 管理員 | `admin@demo.com` | `admin1234` |
 
 > ⚠️ 規格外的一支 API：後台列表要看到「已下架」商品，所以前端呼叫 `GET /api/admin/products`（unit-17c 已實作）。自己做期末專題後端時請一併補上。
+
+## 錯誤處理：發生錯誤時使用者看到什麼
+
+```mermaid
+flowchart TD
+    E["發生錯誤"] --> Q{"哪一種？"}
+    Q -- "API 失敗" --> A["頁面上的紅色提示 (role=alert)<br/>errorMessage() 轉成人話"]
+    Q -- "401 token 過期" --> B["回應攔截器：清 token → 自動登出 → 導向登入"]
+    Q -- "渲染時丟例外" --> C["ErrorBoundary：備援畫面 + 重新整理"]
+    A --> A1["連不到：無法連線到伺服器<br/>4xx：後端 message<br/>5xx：系統發生錯誤（追蹤碼 xxxx）"]
+```
+
+| 狀況 | 使用者看到 | 程式位置 |
+|---|---|---|
+| 後端沒開／斷線 | 「無法連線到伺服器…」 | `api/http.js` 的 `errorMessage` |
+| 密碼錯、庫存不足、找不到商品（4xx） | 後端回的訊息 | 各頁面的 `alert` |
+| 後端 500 | 「系統發生錯誤，請稍後再試（追蹤碼 xxxx）」，追蹤碼可到後端 `logs/app.log` 查 | `errorMessage`、`unit-17c` 的 `GlobalExceptionHandler` |
+| token 過期（401） | 自動登出 | `api/http.js` 回應攔截器 |
+| 程式 bug 造成渲染錯誤 | 「糟糕，畫面出錯了」＋重新整理 | `components/ErrorBoundary.jsx` |
+
+**自己試試看**（假後端模式，瀏覽器 Console）：
+
+```js
+localStorage.setItem('mock.fail', '500')      // 所有 API 回 500，畫面顯示追蹤碼
+localStorage.setItem('mock.fail', 'network')  // 模擬連不到伺服器
+localStorage.removeItem('mock.fail')          // 恢復
+```
 
 ## 登入流程（JWT）
 
@@ -162,7 +189,7 @@ sequenceDiagram
 
 ## 補充技巧（前面單元沒教的）
 
-`useCallback`/`useMemo`、`NavLink`/`Navigate`、axios 攔截器、假後端 adapter、Vite 代理、`userEvent`、CSS 變數與 Grid，逐項說明見 [講義第 6 節](../../docs/unit-17b-shop-frontend/README.md#6-補充前面單元沒教但這個專案會用到的技巧)。
+這些技巧已補進對應章節（unit-13 `userEvent`、unit-14 `useCallback`/`useReducer`、unit-15 `NavLink`/`state`、unit-17 攔截器與錯誤畫面），索引見 [講義第 6 節](../../docs/unit-17b-shop-frontend/README.md)。
 
 ## 練習（延伸）
 

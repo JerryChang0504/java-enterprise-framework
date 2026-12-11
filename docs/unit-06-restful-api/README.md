@@ -19,6 +19,39 @@
 - 統一回應格式：有些團隊固定回傳 HTTP 200，實際結果放在 body 裡，讓前端統一在成功分支處理；常見做法是設計通用的 `ApiResponse<T>` 包裝，搭配 success／error 靜態工廠方法
 - CORS：瀏覽器同源政策預設擋掉跨來源請求，需由伺服器端開放；出現「缺少 `Access-Control-Allow-Origin`」錯誤即是此問題；解法包含 `@CrossOrigin`、全域 `CorsRegistry` 設定、或 `CorsFilter`；若使用 Session Cookie，後端要開 `allowCredentials`、前端要設 `withCredentials`
 
+## 補充：統一錯誤處理、500 兜底與 log（可追查）
+
+> 對應範例：[`unit-17c-shop-backend`](../../examples/unit-17c-shop-backend)（`GlobalExceptionHandler`、`TraceLogFilter`）
+
+前端能顯示正確的錯誤畫面、維運能查到原因，靠的是後端「錯誤格式統一」＋「每個錯誤都留下紀錄」。
+
+```mermaid
+flowchart TD
+    R["請求進來"] --> F["TraceLogFilter<br/>產生追蹤碼 traceId → MDC、回應標頭 X-Trace-Id"]
+    F --> C["Controller / Service"]
+    C -- 業務例外 --> H1["@ExceptionHandler<br/>404 / 409 / 403 / 400<br/>log.warn（一行）"]
+    C -- 非預期例外 --> H2["@ExceptionHandler(Exception)<br/>500 + traceId<br/>log.error（完整堆疊）"]
+    H1 --> J["回應 { code, message }"]
+    H2 --> J
+    J --> L["TraceLogFilter 記一行<br/>方法 路徑 狀態碼 耗時"]
+```
+
+三個重點：
+
+1. **有預期的錯誤用自訂例外 + 對應狀態碼**：`NotFoundException`→404、`StockNotEnoughException`→409，訊息是給使用者看的。
+2. **沒預期的錯誤要有「最後一道防線」**：`@ExceptionHandler(Exception.class)` 回 500，**訊息只寫「系統發生錯誤」與追蹤碼，絕不回傳例外訊息或堆疊**（會洩漏內部資訊）；完整堆疊寫進 log。注意不要吞掉安全例外（`AccessDeniedException` 要交還 Spring Security 回 403），也不要把 Spring 本來就有狀態碼的例外（404 找不到路徑）誤報成 500。
+3. **追蹤碼（traceId）串起前後端**：使用者畫面看到「追蹤碼 a1b2c3d4」，維運人員在 `logs/app.log` 搜尋 `a1b2c3d4`，就能找到那一次請求的所有 log 與堆疊。實作用 SLF4J 的 **MDC**（每個執行緒一份的「log 附加欄位」），log 格式 `%X{traceId}` 取出。
+
+**log 層級怎麼選**：`INFO` 正常流程（存取紀錄）、`WARN` 使用者造成或可預期的問題（4xx）、`ERROR` 系統問題（5xx，要有人處理）。**不要把密碼、token、完整請求內容寫進 log。**
+
+查 log 的方式：
+
+```bash
+tail -f logs/app.log                 # 即時看
+grep "a1b2c3d4" logs/app.log          # 用追蹤碼查一次請求
+grep " ERROR " logs/app.log           # 只看錯誤
+```
+
 ## 常見問題
 
 - 前端回報「CORS 錯誤」時，先確認後端是否正確設定允許的來源與是否需要攜帶憑證

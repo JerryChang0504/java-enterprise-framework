@@ -13,7 +13,7 @@
 | POST/GET | `/api/orders`、`/api/orders/{id}` | 需登入（只能看自己的） |
 | GET/POST/PUT/PATCH | `/api/admin/products…` | ADMIN |
 
-重點：BCrypt、JWT 無狀態驗證、401／403 區分、結帳單一 Transaction（庫存不足 409 並整筆回滾）、統一錯誤格式 `{code, message}`、Swagger。
+重點：統一錯誤處理（500 兜底＋追蹤碼）與 log 檔、BCrypt、JWT 無狀態驗證、401／403 區分、結帳單一 Transaction（庫存不足 409 並整筆回滾）、統一錯誤格式 `{code, message}`、Swagger。
 
 ```mermaid
 flowchart LR
@@ -46,6 +46,25 @@ mvn spring-boot:run           # http://localhost:8080/swagger-ui.html
 | `JWT_SECRET` | 開發用字串 | 至少 32 字元；正式環境務必覆蓋 |
 | `JWT_EXPIRATION_MINUTES` | 60 | token 有效分鐘 |
 | `CORS_ALLOWED_ORIGINS` | http://localhost:5173 | 允許的前端網址 |
+
+## 錯誤處理與 log：出事時查得到
+
+| 層級 | 做法 | 位置 |
+|---|---|---|
+| 預期的錯誤 | 自訂例外 → 404／409／403／400，回 `{code, message}`，記 `WARN` 一行 | `exception/GlobalExceptionHandler` |
+| 非預期的錯誤 | 回 500 `{code: INTERNAL_ERROR, message, traceId}`，**訊息不含內部細節**；完整堆疊記 `ERROR` | 同上（`@ExceptionHandler(Exception.class)`） |
+| 追蹤碼 | 每個請求一個 8 碼 traceId，放進 log 每一行與回應標頭 `X-Trace-Id` | `config/TraceLogFilter` |
+| 存取紀錄 | `GET /api/orders -> 401 (3 ms)`，4xx 為 WARN、5xx 為 ERROR | `TraceLogFilter` |
+| 輸出 | console 與 `logs/app.log`（5MB 輪替、保留 7 份，`logs/` 不進版控） | `application.properties` |
+
+查 log：
+
+```bash
+grep "a1b2c3d4" logs/app.log     # 用前端畫面上的追蹤碼，找出那一次請求的所有紀錄
+grep " ERROR " logs/app.log      # 只看錯誤
+```
+
+不會寫進 log 的東西：密碼、token、請求本文（只記方法與路徑）。
 
 ## 對應講義
 

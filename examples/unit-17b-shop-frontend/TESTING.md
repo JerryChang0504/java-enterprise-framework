@@ -4,7 +4,7 @@
 
 ## 1. 這份測試在驗證什麼
 
-驗證購物車邏輯、JWT 工具、登入與路由守衛、結帳流程（含庫存不足 409）、後台權限。共 **24 個測試**（3 個檔案）。
+驗證購物車邏輯、JWT 工具、登入與路由守衛、結帳流程（含庫存不足 409）、後台權限。共 **31 個測試**（4 個檔案）。
 
 ### 測試範圍圖
 
@@ -28,6 +28,7 @@ flowchart LR
 |---|---|---|
 | `src/cart.test.js` | 5 | 購物車 reducer：加入、重複加入不超庫存、數量邊界、移除/清空、總計 |
 | `src/jwt.test.js` | 3 | JWT 解碼、過期判斷、亂字串不丟例外 |
+| `src/errors.test.jsx` | 7 | 錯誤轉訊息（斷線/5xx 追蹤碼/4xx）、斷線與 500 的頁面提示、ErrorBoundary 備援畫面 |
 | `src/shop.test.jsx` | 16 | 列表/搜尋/售完/404、登入驗證與失敗、導向、USER 403、ADMIN、結帳完整流程、庫存不足、後台下架 |
 
 ## 2. 測試流程
@@ -66,9 +67,10 @@ npm test
 ```text
  ✓ src/jwt.test.js (3 tests)
  ✓ src/cart.test.js (5 tests)
+ ✓ src/errors.test.jsx (7 tests)
  ✓ src/shop.test.jsx (16 tests)
- Test Files  3 passed (3)
-      Tests  24 passed (24)
+ Test Files  4 passed (4)
+      Tests  31 passed (31)
 ```
 
 只跑某一個檔案或某個測試：
@@ -101,6 +103,7 @@ sequenceDiagram
 |---|---|---|
 | 把 `Math.min(i.quantity + 1, i.stock)` 的 `Math.min` 拿掉 | `src/context/CartContext.jsx` | 「重複加入同商品…不超過庫存」 |
 | 把 `if (!user) return <Navigate …/>` 整行註解掉 | `src/components/RequireAuth.jsx` | 「未登入進 /orders 會被導向登入頁」 |
+| 把 `errorMessage` 裡 `if (!res) return …` 那行拿掉 | `src/api/http.js` | 「連不到伺服器」相關測試 |
 | 把請求攔截器的 `config.headers.Authorization = …` 註解掉 | `src/api/http.js` | 結帳、訂單、後台相關測試（401） |
 
 改完執行 `npm test` 應該變紅；還原後再跑一次應回到綠色。
@@ -122,11 +125,16 @@ sequenceDiagram
 4. 登出後以 `admin@demo.com / admin1234` 登入 → 導覽列出現「後台」→ 下架一項商品 → 回首頁確認該商品消失。
 5. 用 `user@demo.com` 登入後直接在網址列輸入 `/admin/products` → 看到 403。
 
+### 錯誤畫面的手動驗證
+
+在 `npm run dev`（假後端）開啟頁面，於瀏覽器 Console 執行 `localStorage.setItem('mock.fail','500')` 後重新整理：商品列表應顯示「系統發生錯誤，請稍後再試（追蹤碼 a1b2c3d4）」；改成 `'network'` 應顯示「無法連線到伺服器…」；`localStorage.removeItem('mock.fail')` 恢復。
+
 ## 8. 手動驗證：連真後端（選做）
 
 1. 終端機 A：`cd examples/unit-17c-shop-backend && docker compose up -d && mvn spring-boot:run`（沒有 Docker 可改用 `-Dspring-boot.run.profiles=h2`）。
 2. 終端機 B：`cd examples/unit-17b-shop-frontend && npm run dev:api`。
 3. 重複第 7 節的步驟；差別：資料存在 MySQL，重新整理前端不會重置，重啟後端才會重置。
-4. 在瀏覽器開發者工具 Network 看 `/api/auth/login` 的回應，確認有 `token`；之後的請求標頭都有 `Authorization: Bearer …`。
+4. 讓後端出錯：停掉後端後重新整理頁面，應看到「無法連線到伺服器」；後端 500 時畫面的追蹤碼，可到 `unit-17c-shop-backend/logs/app.log` 搜尋。
+5. 在瀏覽器開發者工具 Network 看 `/api/auth/login` 的回應，確認有 `token`；之後的請求標頭都有 `Authorization: Bearer …`。
 
 自動化測試（`npm test`）一律使用假後端，不受這個切換影響。
