@@ -143,6 +143,8 @@ jobs:
             database: google_login_demo
           - example: examples/supplementary-totp-2fa
             database: totp_demo
+          - example: examples/unit-17c-shop-backend
+            database: shop_demo
     services:
       mysql:
         image: mysql:8.0

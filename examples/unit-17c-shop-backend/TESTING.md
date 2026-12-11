@@ -1,0 +1,60 @@
+# Unit 17c 迷你商店後端：測試流程說明
+
+> 對應範例：[`examples/unit-17c-shop-backend`](README.md)
+
+## 1. 這份測試在驗證什麼
+
+共 **20 個測試**：`JwtServiceTest`（4，token 簽發/過期）、`OrderServiceTest`（4，Mockito，結帳規則）、`ShopApiTest`（12，MockMvc 整合：登入、401/403/409、結帳與回滾、他人訂單）。
+
+```mermaid
+flowchart LR
+    A["JUnit 5 + MockMvc"]:::tool --> B["Controller / Security / Service / Repository（真的執行）"]:::real --> C["H2 記憶體資料庫（取代 MySQL）"]:::fake
+    classDef tool fill:#dbeafe,stroke:#2563eb,color:#111
+    classDef real fill:#dcfce7,stroke:#16a34a,color:#111
+    classDef fake fill:#fef9c3,stroke:#ca8a04,color:#111
+```
+
+🟦 測試工具　🟩 真的執行　🟨 被取代（測試用 `@ActiveProfiles("h2")`，不需要 MySQL）。
+
+## 2. 逐步操作
+
+```bash
+cd examples/unit-17c-shop-backend
+mvn test
+```
+
+預期：`Tests run: 20, Failures: 0, Errors: 0` 與 `BUILD SUCCESS`。只跑一個：`mvn test -Dtest=ShopApiTest#insufficientStockReturns409AndRollsBackEverything`。
+
+## 3. 重點案例：庫存不足整筆回滾
+
+```mermaid
+sequenceDiagram
+    participant T as 測試
+    participant O as OrderService（@Transactional）
+    participant DB as H2
+    T->>O: 結帳 [商品1 ×1, 商品3 ×99]
+    O->>DB: 商品1 扣 1（尚未提交）
+    O-->>T: 商品3 庫存不足 → 丟出 StockNotEnoughException
+    O->>DB: 整個 Transaction 回滾
+    T->>DB: 查商品1 庫存 = 原本的值
+```
+
+## 4. 選做：故意弄壞一行
+
+| 弄壞什麼 | 預期失敗 |
+|---|---|
+| 把 `OrderService.checkout` 上的 `@Transactional` 拿掉 | 「庫存不足…整筆回滾」 |
+| `SecurityConfig` 把 `.hasRole("ADMIN")` 拿掉 | 「一般會員打後台 API 回 403」 |
+| `OrderService.getMine` 的 owner 檢查拿掉 | 「不能查看別人的訂單」 |
+
+## 5. 手動驗證 MySQL
+
+`docker compose up -d` → `mvn spring-boot:run` → 開 http://localhost:8080/swagger-ui.html ，用 `/api/auth/login` 取得 token，按右上角 Authorize 貼上後呼叫 `/api/orders`。
+
+## 6. 常見問題
+
+| 現象 | 處理 |
+|---|---|
+| `Communications link failure` | MySQL 沒啟動：`docker compose up -d` 並等健康檢查通過 |
+| `Access denied for user` | 檢查 `DB_USERNAME`/`DB_PASSWORD` |
+| 中文變亂碼 | 確認 `spring.sql.init.encoding=UTF-8` 與連線字串 `characterEncoding=UTF-8` |
