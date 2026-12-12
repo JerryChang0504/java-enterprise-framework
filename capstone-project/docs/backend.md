@@ -12,7 +12,7 @@
 
 ```mermaid
 flowchart TD
-    S["規格 §4 的 10 支 API"] --> C["controller/：Auth、Product、Order、AdminProduct"]
+    S["規格 §4 的 10 支 API"] --> C["controller/：Auth、Product、Order、AdminProduct、AdminOrder"]
     C --> V["service/：AuthService、ProductService、OrderService"]
     V --> R["repository/：ShopUser、Product、ShopOrder"]
     R --> E["entity/：ShopUser、Product、ShopOrder、OrderItem"]
@@ -68,7 +68,7 @@ sequenceDiagram
 | | MySQL（預設） | H2（`h2` profile／測試） |
 |---|---|---|
 | 啟動 | `docker compose up -d` 後 `mvn spring-boot:run` | `-Dspring-boot.run.profiles=h2` |
-| 建表 | `sql/mysql/schema.sql`（啟動時重建） | `sql/h2/schema.sql` |
+| 建表 | Hibernate `ddl-auto=update`（啟動時建立／補欄位，保留資料）；對應 DDL 在 `sql/mysql/schema.sql`（僅供參考，不會執行） | `sql/h2/schema.sql`（每次全新，啟動時執行） |
 | 帳密 | 環境變數 `DB_USERNAME`／`DB_PASSWORD` | 不需要 |
 
 ## 5. 錯誤處理與 log：出事時查得到

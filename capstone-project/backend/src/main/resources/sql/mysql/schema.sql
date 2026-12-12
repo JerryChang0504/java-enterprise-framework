@@ -1,4 +1,6 @@
--- 啟動時執行：先刪表（有外鍵，先刪子表），再重建
+-- 【參考用，啟動時不會執行】MySQL 預設改由 Hibernate（ddl-auto=update）建表，這份是對應的 DDL，
+-- 供閱讀、手動建表（例如自己用 MySQL 工具初始化）或正式環境改用 Flyway 時當基礎。
+-- 手動執行時：先刪表（有外鍵，先刪子表），再重建
 DROP TABLE IF EXISTS order_item;
 DROP TABLE IF EXISTS orders;
 DROP TABLE IF EXISTS product;

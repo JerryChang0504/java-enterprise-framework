@@ -1,5 +1,6 @@
 package com.juitlearn.capstone.service;
 
+import com.juitlearn.capstone.dto.AdminOrderResponse;
 import com.juitlearn.capstone.dto.OrderRequest;
 import com.juitlearn.capstone.dto.OrderResponse;
 import com.juitlearn.capstone.entity.OrderItem;
@@ -111,5 +112,15 @@ public class OrderService {
             throw new ForbiddenException("不能查看別人的訂單");
         }
         return OrderResponse.from(o);
+    }
+
+    /**
+     * 查詢所有會員的訂單，新的在前（後台用；授權由 SecurityConfig 保證只有 ADMIN）。
+     *
+     * @return 含下單會員資訊的訂單清單
+     */
+    @Transactional(readOnly = true)
+    public List<AdminOrderResponse> listAll() {
+        return orders.findAllByOrderByIdDesc().stream().map(AdminOrderResponse::from).toList();
     }
 }

@@ -19,8 +19,8 @@
 
 | 資料夾 | 內容 | 執行與測試 | 說明文件 |
 |---|---|---|---|
-| [`frontend/`](frontend/README.md) | React 18 + Vite + Bootstrap 5，7 個頁面、JWT、假後端／真後端切換 | `npm install && npm run dev`；`npm test`（33 個） | [`docs/frontend.md`](docs/frontend.md)、[TESTING.md](frontend/TESTING.md) |
-| [`backend/`](backend/README.md) | Spring Boot + JWT + JPA，預設 MySQL（`h2` profile 免資料庫） | `docker compose up -d` 後 `mvn spring-boot:run`；`mvn test`（29 個） | [`docs/backend.md`](docs/backend.md)、[TESTING.md](backend/TESTING.md) |
+| [`frontend/`](frontend/README.md) | React 18 + Vite + Bootstrap 5，8 個頁面（規格 7 頁＋後台訂單）、JWT、假後端／真後端切換 | `npm install && npm run dev`（假後端）；連真後端用 `npm run dev:api`（需先啟動 backend）；`npm test`（39 個） | [`docs/frontend.md`](docs/frontend.md)、[TESTING.md](frontend/TESTING.md) |
+| [`backend/`](backend/README.md) | Spring Boot + JWT + JPA，預設 MySQL（`h2` profile 免資料庫） | `docker compose up -d` 後 `mvn spring-boot:run`；`mvn test`（30 個） | [`docs/backend.md`](docs/backend.md)、[TESTING.md](backend/TESTING.md) |
 
 專題用到的技巧在哪一章學，見 [`docs/techniques.md`](docs/techniques.md)。
 

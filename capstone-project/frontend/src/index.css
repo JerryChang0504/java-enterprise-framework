@@ -27,6 +27,9 @@ h1, h2, h3, .h1, .h2, .h3, .h4, .h5, .h6 { font-weight: 800; letter-spacing: -.0
 .btn-outline-primary { --bs-btn-disabled-color: #9aa299; --bs-btn-disabled-border-color: #c9cec5; --bs-btn-color: #1f3d2f; --bs-btn-border-color: #1f3d2f; --bs-btn-hover-bg: #1f3d2f; --bs-btn-hover-border-color: #1f3d2f; --bs-btn-active-bg: #163023; --bs-btn-active-border-color: #163023; }
 .btn-accent { --bs-btn-color: var(--crema-ink); --bs-btn-bg: var(--crema); --bs-btn-border-color: var(--crema); --bs-btn-hover-color: var(--crema-ink); --bs-btn-hover-bg: #e6aa22; --bs-btn-hover-border-color: #e6aa22; --bs-btn-active-color: var(--crema-ink); --bs-btn-active-bg: #d99a14; --bs-btn-disabled-bg: #e9e2cc; --bs-btn-disabled-border-color: #e9e2cc; --bs-btn-disabled-color: #9a937c; font-weight: 700; }
 .bg-crema { background: var(--crema); color: var(--crema-ink); }
+/* React-Bootstrap 的 Badge 預設帶 bg-primary（深綠、!important），會蓋掉黃底而文字仍是深褐色，造成對比不足；
+   購物車徽章用 !important 強制「黃底＋深色粗體字」（對比約 8:1）。 */
+.badge.bg-crema { background-color: var(--crema) !important; color: var(--crema-ink) !important; font-weight: 700; }
 .text-bg-success { background-color: #1f3d2f !important; }
 
 /* 導覽 */

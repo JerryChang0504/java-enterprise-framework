@@ -35,7 +35,7 @@ flowchart LR
     U --> O["/orders"]
     AD["ADMIN"] --> Pub
     AD --> O
-    AD --> Adm["/admin/products"]
+    AD --> Adm["/admin/products、/admin/orders"]
 ```
 
 `RequireAuth` 只負責「導向登入」與「顯示 403」，**不是安全機制**：任何人都能改前端程式碼，所以後端一定要再驗證一次。
