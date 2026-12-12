@@ -10,6 +10,7 @@ import static org.mockito.Mockito.when;
 import com.juitlearn.capstone.dto.LoginRequest;
 import com.juitlearn.capstone.repository.ShopUserRepository;
 import com.juitlearn.capstone.security.JwtService;
+import com.juitlearn.capstone.service.LoginLogService;
 import com.juitlearn.capstone.service.AuthService;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
@@ -26,13 +27,13 @@ class AuthServiceTest {
         PasswordEncoder encoder = mock(PasswordEncoder.class);
         when(encoder.encode(anyString())).thenReturn("dummy-hash");
         when(users.findByEmail("nobody@demo.com")).thenReturn(Optional.empty());
-        AuthService service = new AuthService(users, encoder, mock(JwtService.class));
+        AuthService service = new AuthService(users, encoder, mock(JwtService.class), mock(LoginLogService.class));
 
         LoginRequest request = new LoginRequest();
         request.setEmail("Nobody@Demo.com");
         request.setPassword("whatever1");
 
-        assertThatThrownBy(() -> service.login(request))
+        assertThatThrownBy(() -> service.login(request, "127.0.0.1"))
                 .isInstanceOf(BadCredentialsException.class)
                 .hasMessage("Email 或密碼錯誤");
         verify(encoder, times(1)).matches("whatever1", "dummy-hash");

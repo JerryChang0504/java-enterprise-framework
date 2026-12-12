@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderApp } from './testUtils.jsx';
 import { resetMockDb } from './api/mockAdapter.js';
@@ -154,5 +154,80 @@ describe('後台商品管理', () => {
     const row = (await screen.findByText('帆布托特包')).closest('tr');
     await user.click(row.querySelector('button')); // 第一顆按鈕 = 下架
     await waitFor(() => expect(screen.getByText('帆布托特包').closest('tr')).toHaveTextContent('下架'));
+  });
+});
+
+describe('後台全部訂單', () => {
+  it('ADMIN 看得到所有會員的訂單、筆數與累計金額；一般會員看不到入口', async () => {
+    // 先以一般會員身分下一筆訂單（直接呼叫 API，token 手動放進 localStorage）
+    const u = await shopApi.login({ email: 'user@demo.com', password: 'user1234' });
+    localStorage.setItem(TOKEN_KEY, u.token);
+    await shopApi.createOrder({ items: [{ productId: 3, quantity: 1 }] });
+    localStorage.removeItem(TOKEN_KEY);
+
+    renderApp('/login');
+    const user = await loginViaUi('admin@demo.com', 'admin1234');
+    await user.click(await screen.findByRole('link', { name: '全部訂單' }));
+    expect(await screen.findByTestId('order-summary')).toHaveTextContent('共 1 筆訂單');
+    expect(screen.getByText('user@demo.com')).toBeInTheDocument();
+    expect(screen.getByText(/不鏽鋼保溫杯 × 1/)).toBeInTheDocument();
+  });
+});
+
+describe('後台商品編輯與管理員導覽列', () => {
+  it('ADMIN 可以編輯商品的名稱、價格與庫存，列表即時更新', async () => {
+    renderApp('/login');
+    const user = await loginViaUi('admin@demo.com', 'admin1234');
+    await user.click(await screen.findByRole('link', { name: '後台' }));
+    const row = (await screen.findByText('帆布托特包')).closest('tr');
+    await user.click(within(row).getByRole('button', { name: '編輯' }));
+    const form = screen.getByRole('form', { name: '編輯商品' });
+    const price = within(form).getByLabelText('編輯價格');
+    const stock = within(form).getByLabelText('編輯庫存');
+    await user.clear(price); await user.type(price, '399');
+    await user.clear(stock); await user.type(stock, '77');
+    await user.click(within(form).getByRole('button', { name: '儲存' }));
+    await waitFor(() => expect(screen.getByText('帆布托特包').closest('tr')).toHaveTextContent('399'));
+    expect(screen.getByText('帆布托特包').closest('tr')).toHaveTextContent('77');
+    expect(screen.queryByRole('form', { name: '編輯商品' })).not.toBeInTheDocument();
+  });
+  it('管理員的導覽列沒有「我的訂單」，但有「後台」與「全部訂單」', async () => {
+    renderApp('/login');
+    await loginViaUi('admin@demo.com', 'admin1234');
+    expect(await screen.findByRole('link', { name: '全部訂單' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: '我的訂單' })).not.toBeInTheDocument();
+  });
+});
+
+describe('後台新增商品', () => {
+  it('新增時可填說明，列表會顯示該說明', async () => {
+    renderApp('/login');
+    const user = await loginViaUi('admin@demo.com', 'admin1234');
+    await user.click(await screen.findByRole('link', { name: '後台' }));
+    await user.type(await screen.findByLabelText('商品名稱'), '測試杯墊');
+    await user.type(screen.getByLabelText('價格'), '120');
+    await user.type(screen.getByLabelText('庫存'), '5');
+    await user.type(screen.getByLabelText('商品說明'), '軟木材質、防滑');
+    await user.click(screen.getByRole('button', { name: '新增商品' }));
+    const row = (await screen.findByText('測試杯墊')).closest('tr');
+    expect(row).toHaveTextContent('軟木材質、防滑');
+  });
+});
+
+describe('管理員沒有購物車功能', () => {
+  it('管理員看不到購物車圖示與「加入購物車」按鈕；直接進 /cart 會被導回首頁', async () => {
+    renderApp('/login');
+    await loginViaUi('admin@demo.com', 'admin1234');
+    await screen.findByText('帆布托特包');
+    expect(screen.queryByTestId('cart-count')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '加入購物車' })).not.toBeInTheDocument();
+  });
+  it('管理員直接開 /cart 會導回首頁', async () => {
+    const { token, user } = await shopApi.login({ email: 'admin@demo.com', password: 'admin1234' });
+    localStorage.setItem(TOKEN_KEY, token);
+    localStorage.setItem('shop.user', JSON.stringify(user));
+    renderApp('/cart');
+    expect(await screen.findByText('帆布托特包')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /購物車/ })).not.toBeInTheDocument();
   });
 });

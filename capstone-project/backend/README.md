@@ -4,7 +4,7 @@
 
 ## 這個範例示範什麼
 
-實作期末專題規格 §4 的 10 支 API（加上後台列表 `GET /api/admin/products`），讓 前端可以切到真後端：
+實作期末專題規格 §4 的 10 支 API（加上後台列表 `GET /api/admin/products`、後台全部訂單 `GET /api/admin/orders`、後台登入紀錄 `GET /api/admin/login-logs`），讓 前端可以切到真後端：
 
 | Method | Path | 權限 |
 |---|---|---|
@@ -12,6 +12,8 @@
 | GET | `/api/products`、`/api/products/{id}`、`/api/version` | 公開 |
 | POST/GET | `/api/orders`、`/api/orders/{id}` | 需登入（只能看自己的） |
 | GET/POST/PUT/PATCH | `/api/admin/products…` | ADMIN |
+| GET | `/api/admin/orders`（全部會員的訂單，含下單會員） | ADMIN |
+| GET | `/api/admin/login-logs`（登入紀錄，成功與失敗都記；可用 `success`、`email`、`page`、`size` 篩選，新的在前） | ADMIN |
 
 重點：統一錯誤處理（500 兜底＋追蹤碼）與 log 檔、BCrypt、JWT 無狀態驗證、401／403 區分、結帳單一 Transaction（庫存不足 409 並整筆回滾）、統一錯誤格式 `{code, message}`、Swagger。
 
@@ -32,7 +34,7 @@ docker compose up -d          # 只啟動 MySQL（建立資料庫 shop_demo，ro
 mvn spring-boot:run           # http://localhost:8080/swagger-ui.html
 ```
 
-已有自己的 MySQL：建立空資料庫 `shop_demo`，並用環境變數 `DB_USERNAME`、`DB_PASSWORD` 提供帳密。資料表由 `sql/mysql/schema.sql` 在啟動時重建（每次啟動都會重置資料）。**這是教學用的設計：每次都從乾淨資料開始；正式系統不會在啟動時 DROP 資料表，應改用 Flyway 等遷移工具。** 登入頁的「帶入示範帳號」按鈕與 `user@demo.com`、`admin@demo.com` 也只供教學，正式環境不可內建預設帳密。
+已有自己的 MySQL：不必先建資料庫，啟動時 JDBC URL 的 `createDatabaseIfNotExist=true` 會自動建立 `shop_demo`（帳號需有 CREATE 權限），並用環境變數 `DB_USERNAME`、`DB_PASSWORD` 提供帳密。資料表由 Hibernate（`ddl-auto=update`）依 Entity 在啟動時建立或補欄位，重啟不會清掉資料；商品與示範帳號由 `DataInitializer` 在「尚無資料」時才寫入。**這是教學用的簡化：`update` 不會刪欄位也不會改型別，正式系統的結構變更應改用 Flyway 等遷移工具。** 對應的 MySQL DDL 仍保留在 `src/main/resources/sql/mysql/schema.sql`（資料表）與 `data.sql`（商品種子資料），**啟動時不會執行**，只供閱讀、手動建表或日後改用 Flyway 時參考。登入頁的「帶入示範帳號」按鈕與 `user@demo.com`、`admin@demo.com` 也只供教學，正式環境不可內建預設帳密。
 
 不想裝 MySQL：`mvn spring-boot:run -Dspring-boot.run.profiles=h2`（資料只在記憶體）。
 

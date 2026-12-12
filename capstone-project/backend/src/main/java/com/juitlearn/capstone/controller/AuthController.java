@@ -6,6 +6,7 @@ import com.juitlearn.capstone.dto.RegisterRequest;
 import com.juitlearn.capstone.service.AuthService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
@@ -52,12 +53,13 @@ public class AuthController {
      * 登入。
      *
      * @param request Email 與密碼
+     * @param http 原始請求（取得來源 IP 以寫入登入紀錄）
      * @return token 與會員資訊
      */
     @PostMapping("/login")
     @Operation(summary = "登入並取得 JWT")
-    public LoginResponse login(@Valid @RequestBody LoginRequest request) {
-        return authService.login(request);
+    public LoginResponse login(@Valid @RequestBody LoginRequest request, HttpServletRequest http) {
+        return authService.login(request, http.getRemoteAddr());
     }
 
     /**

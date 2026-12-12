@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { shopApi } from '../api/shopApi.js';
@@ -15,10 +15,13 @@ import { productVisual } from '../utils/productVisual.js';
  */
 export default function CartPage() {
   const { items, total, dispatch } = useCart();
-  const { user } = useAuth();
+  const { user, isAdmin } = useAuth();
   const navigate = useNavigate();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+
+  // 管理員不購物：直接輸入 /cart 也導回首頁
+  if (isAdmin) return <Navigate to="/" replace />;
 
   /** 結帳。 */
   async function checkout() {

@@ -146,6 +146,7 @@ java-enterprise-framework/
 - Spring Data JPA 關聯資料
 - Java HTTP 後端調用 API
 - EC
+- VS Code 差異比較的使用與設定（IDE 技巧）
 
 ## 給維護者：自動化測試（CI）
 

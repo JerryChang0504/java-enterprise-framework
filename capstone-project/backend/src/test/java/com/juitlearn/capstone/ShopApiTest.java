@@ -121,12 +121,16 @@ class ShopApiTest {
         bearer("new@demo.com", "abcdef");
     }
 
-    /** 商品列表不需要登入，且不含下架商品。 */
+    /**
+     * 商品列表不需要登入，且不含下架商品。
+     * 不比對總筆數：其他測試類別共用同一個 H2，可能已新增或下架商品，筆數會隨執行順序變動。
+     */
     @Test
     void productListIsPublicAndHidesOffline() throws Exception {
         mvc.perform(get("/api/products?size=50"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.totalElements").value(5));
+                .andExpect(jsonPath("$.content[?(@.name == '舊款杯墊（已下架）')]").isEmpty())
+                .andExpect(jsonPath("$.content[?(@.name == '帆布托特包')]").isNotEmpty());
     }
 
     /** 關鍵字搜尋。 */
@@ -142,6 +146,36 @@ class ShopApiTest {
     @Test
     void offlineProductDetailIs404() throws Exception {
         mvc.perform(get("/api/products/6")).andExpect(status().isNotFound());
+    }
+
+    /** 登入失敗（帳號不存在、密碼錯誤）與成功都會留下紀錄，ADMIN 可查、可依成功/失敗與 Email 篩選。 */
+    @Test
+    void loginAttemptsAreLoggedAndAdminCanQuery() throws Exception {
+        String body = "{\"email\":\"%s\",\"password\":\"%s\"}";
+        mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
+                .content(body.formatted("ghost.log@demo.com", "whatever1"))).andExpect(status().isUnauthorized());
+        mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
+                .content(body.formatted("user@demo.com", "wrong-pass"))).andExpect(status().isUnauthorized());
+        String admin = bearer("admin@demo.com", "admin1234");
+
+        mvc.perform(get("/api/admin/login-logs?success=false&email=ghost.log").header("Authorization", admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(1))
+                .andExpect(jsonPath("$.content[0].reason").value("UNKNOWN_EMAIL"))
+                .andExpect(jsonPath("$.content[0].success").value(false));
+        mvc.perform(get("/api/admin/login-logs?success=false&email=user@demo.com").header("Authorization", admin))
+                .andExpect(jsonPath("$.content[0].reason").value("BAD_PASSWORD"));
+        mvc.perform(get("/api/admin/login-logs?success=true&email=admin@demo.com").header("Authorization", admin))
+                .andExpect(jsonPath("$.content[0].success").value(true))
+                .andExpect(jsonPath("$.content[0].reason").doesNotExist());
+    }
+
+    /** 登入紀錄只有 ADMIN 能查：一般會員 403、沒登入 401。 */
+    @Test
+    void loginLogsAreAdminOnly() throws Exception {
+        mvc.perform(get("/api/admin/login-logs").header("Authorization", bearer("user@demo.com", "user1234")))
+                .andExpect(status().isForbidden());
+        mvc.perform(get("/api/admin/login-logs")).andExpect(status().isUnauthorized());
     }
 
     /** 沒帶 token 查訂單回 401。 */
@@ -211,6 +245,24 @@ class ShopApiTest {
         mvc.perform(get("/api/orders/" + id).header("Authorization", bearer("admin@demo.com", "admin1234")))
                 .andExpect(status().isForbidden());
         mvc.perform(get("/api/orders/" + id).header("Authorization", user)).andExpect(status().isOk());
+    }
+
+    /** 管理員看得到所有會員的訂單（含下單會員）；一般會員打這支回 403、未登入回 401。 */
+    @Test
+    void adminSeesAllOrdersButUserCannot() throws Exception {
+        String user = bearer("user@demo.com", "user1234");
+        String created = mvc.perform(post("/api/orders").header("Authorization", user)
+                        .contentType(MediaType.APPLICATION_JSON).content(order(4, 1)))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        long id = json.readTree(created).get("id").asLong();
+
+        mvc.perform(get("/api/admin/orders").header("Authorization", bearer("admin@demo.com", "admin1234")))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value(id))
+                .andExpect(jsonPath("$[0].userEmail").value("user@demo.com"))
+                .andExpect(jsonPath("$[0].items[0].productName").value("帆布托特包"));
+        mvc.perform(get("/api/admin/orders").header("Authorization", user)).andExpect(status().isForbidden());
+        mvc.perform(get("/api/admin/orders")).andExpect(status().isUnauthorized());
     }
 
     /** 版本資訊是公開的，且一定有 version 與 commit 欄位。 */

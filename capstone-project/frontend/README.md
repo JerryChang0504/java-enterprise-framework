@@ -14,6 +14,7 @@
 | `/login`、`/register` | 登入、註冊 | F1 | 公開 |
 | `/orders` | 我的訂單 | F6 | USER |
 | `/admin/products` | 後台商品管理 | F7 | ADMIN |
+| `/admin/orders` | 後台全部訂單（訂單數、累計金額、下單會員） | 規格外加項 | ADMIN |
 
 重點技術：React Router（`RequireAuth` 路由守衛）、`AuthContext`（JWT 登入狀態）、`CartContext`（`useReducer` 購物車）、axios 攔截器（自動帶 `Authorization: Bearer`、401 自動登出）、載入／錯誤狀態統一處理（`useAsync`）。
 
@@ -94,7 +95,7 @@ cd ../frontend && npm run dev:api
 ```mermaid
 flowchart LR
     subgraph Browser["瀏覽器（React）"]
-        P["pages/*<br/>7 個頁面"] --> C["Auth / Cart Context"]
+        P["pages/*<br/>8 個頁面"] --> C["Auth / Cart Context"]
         P --> A["api/shopApi.js<br/>10 支 API"]
         A --> H["api/http.js<br/>axios + 攔截器"]
     end
@@ -114,7 +115,7 @@ src/
 ├── context/AuthContext.jsx     登入狀態、token 存取、過期處理
 ├── context/CartContext.jsx     購物車 reducer
 ├── components/                 Navbar、RequireAuth、ProductCard、ErrorBoundary、VersionInfo、useAsync
-├── pages/                      七個頁面
+├── pages/                      八個頁面（規格七頁＋後台全部訂單）
 └── utils/jwt.js                JWT 解碼（僅供 UI）與金額格式化
 ```
 
@@ -123,28 +124,29 @@ src/
 ```bash
 cd capstone-project/frontend
 npm install
-npm run dev          # http://localhost:5173
+npm run dev          # 假後端（mock），http://localhost:5173
+npm run dev:api      # 連真後端（需先啟動 backend，步驟見上方「切換 mock／真後端」）
 ```
 
-**預設使用內建假後端，不需啟動任何後端**，直接就能操作全部頁面（連真後端見下節）。示範帳號(mock 與 backend 後端相同)：
+**`npm run dev` 使用內建假後端，不需啟動任何後端**，直接就能操作全部頁面；要連真後端請改用 `npm run dev:api`。示範帳號(mock 與 backend 後端相同)：
 
 | 角色 | Email | 密碼 |
 |---|---|---|
 | 一般會員 | `user@demo.com` | `user1234` |
 | 管理員 | `admin@demo.com` | `admin1234` |
 
-> ⚠️ 規格外的一支 API：後台列表要看到「已下架」商品，所以前端呼叫 `GET /api/admin/products`（backend 已實作）。自己做期末專題後端時請一併補上。
+> ⚠️ 規格外的兩支 API：後台列表要看到「已下架」商品，所以前端呼叫 `GET /api/admin/products`；後台要看到所有會員的訂單，所以呼叫 `GET /api/admin/orders`（backend 都已實作）。自己做期末專題後端時請一併補上。
 
 ## 登入與權限：三種身分看到什麼
 
 | 項目 | 訪客（未登入） | 會員（USER） | 管理員（ADMIN） |
 |---|---|---|---|
 | 瀏覽、搜尋、商品詳情 | ✔ | ✔ | ✔ |
-| 加入購物車 | ✔ | ✔ | ✔ |
-| 結帳 | 按下去導向登入，登入後回購物車 | ✔ | ✔ |
-| 導覽列 | 商品、登入 | 加「我的訂單」，顯示姓名與「會員」標籤 | 再加「後台」，標籤變深綠色「管理員」 |
-| 我的訂單 `/orders` | 導向登入 | ✔（只看得到自己的） | ✔（只看得到自己的） |
-| 後台 `/admin/products` | 導向登入 | 顯示「403：你沒有管理員權限」 | ✔ 新增商品、補貨、上下架 |
+| 加入購物車 | ✔ | ✔ | 無（管理員不購物，沒有購物車圖示與按鈕，進 `/cart` 會導回首頁） |
+| 結帳 | 按下去導向登入，登入後回購物車 | ✔ | 無 |
+| 導覽列 | 商品、登入 | 加「我的訂單」，顯示姓名與「會員」標籤 | 沒有「我的訂單」（管理員不購物），改為「後台」「全部訂單」，標籤變深綠色「管理員」 |
+| 我的訂單 `/orders` | 導向登入 | ✔（只看得到自己的） | 導覽列不顯示入口 |
+| 後台 `/admin/products` | 導向登入 | 顯示「403：你沒有管理員權限」 | ✔ 新增商品、編輯名稱/價格/庫存/說明、上下架 |
 | 對應的後端回應 | 受保護 API 回 401 | 打後台 API 回 403 | 全部允許 |
 
 ```mermaid
@@ -243,7 +245,7 @@ sequenceDiagram
 1. 商品詳情頁加上數量選擇器，再加入購物車。
 2. 購物車存到 `localStorage`，重新整理不消失。
 3. 訂單頁加上「訂單明細」頁 `/orders/:id`（用 `shopApi.getOrder`），並處理 403/404。
-4. 把後台「補貨 +10」改成可編輯價格與庫存的表單（`adminUpdateProduct`）。
+4. 後台商品編輯表單目前沒有欄位驗證提示（例如價格為負數時只靠後端 400）；請補上前端驗證，並處理商品名稱重複的情況。
 
 ## 對應講義
 

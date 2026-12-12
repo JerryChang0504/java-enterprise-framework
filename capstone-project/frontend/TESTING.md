@@ -4,7 +4,7 @@
 
 ## 1. 這份測試在驗證什麼
 
-驗證購物車邏輯、JWT 工具、登入與路由守衛、結帳流程（含庫存不足 409）、後台權限。共 **33 個測試**（4 個檔案）。
+驗證購物車邏輯、JWT 工具、登入與路由守衛、結帳流程（含庫存不足 409）、後台權限。共 **39 個測試**（4 個檔案）。
 
 ### 測試範圍圖
 
@@ -12,7 +12,7 @@
 flowchart LR
     A["Vitest"]:::tool
     B["React Testing Library + user-event"]:::tool
-    C["App / 7 個頁面 / Auth+Cart Context / axios 攔截器"]:::real
+    C["App / 8 個頁面 / Auth+Cart Context / axios 攔截器"]:::real
     D["mockAdapter（假後端，取代網路）"]:::fake
     A --> B --> C --> D
     classDef tool fill:#dbeafe,stroke:#2563eb,color:#111

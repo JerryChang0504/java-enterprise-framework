@@ -167,6 +167,13 @@ export async function mockAdapter(config) {
   if (path.startsWith('/admin/')) {
     if (me.role !== 'ADMIN') return fail(config, 403, 'FORBIDDEN', '需要管理員權限');
     if (method === 'get' && path === '/admin/products') return reply(config, 200, products);
+    if (method === 'get' && path === '/admin/orders') {
+      const withUser = (o) => {
+        const u = users.find((x) => x.id === o.userId);
+        return { ...o, userEmail: u?.email, userName: u?.name };
+      };
+      return reply(config, 200, [...orders].reverse().map(withUser));
+    }
     if (method === 'post' && path === '/admin/products') {
       if (!body.name || !(body.price >= 0)) return fail(config, 400, 'VALIDATION_ERROR', '名稱與價格必填');
       const p = { id: seq.product++, online: true, description: '', quantity: 0, ...body };

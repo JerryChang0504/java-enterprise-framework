@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Button, Card } from 'react-bootstrap';
+import { useAuth } from '../context/AuthContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { formatPrice } from '../utils/jwt.js';
 import { productVisual } from '../utils/productVisual.js';
@@ -12,6 +13,7 @@ import { productVisual } from '../utils/productVisual.js';
  */
 export default function ProductCard({ product }) {
   const { dispatch } = useCart();
+  const { isAdmin } = useAuth();
   const soldOut = product.quantity <= 0;
   const low = !soldOut && product.quantity <= 5;
   const { icon, background } = productVisual(product);
@@ -26,9 +28,11 @@ export default function ProductCard({ product }) {
         {low && <p className="text-danger fw-bold small mb-0">僅剩 {product.quantity} 件</p>}
         <div className="d-flex justify-content-between align-items-center mt-auto pt-3">
           <p className="price mb-0">{formatPrice(product.price)}</p>
+          {!isAdmin && (
           <Button size="sm" disabled={soldOut} onClick={() => dispatch({ type: 'add', product })}>
             {soldOut ? '缺貨' : '加入購物車'}
           </Button>
+          )}
         </div>
       </Card.Body>
     </Card>

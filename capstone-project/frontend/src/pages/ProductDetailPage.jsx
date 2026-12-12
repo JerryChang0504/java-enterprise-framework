@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useAsync } from '../components/useAsync.js';
+import { useAuth } from '../context/AuthContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import { shopApi } from '../api/shopApi.js';
 import { formatPrice } from '../utils/jwt.js';
@@ -13,6 +14,7 @@ import { productVisual } from '../utils/productVisual.js';
 export default function ProductDetailPage() {
   const { id } = useParams();
   const { dispatch } = useCart();
+  const { isAdmin } = useAuth();
   const load = useCallback(() => shopApi.getProduct(id), [id]);
   const { data: p, loading, error } = useAsync(load);
 
@@ -29,7 +31,7 @@ export default function ProductDetailPage() {
         <p className="price big mb-3">{formatPrice(p.price)}</p>
         <p>{p.description}</p>
         <p className={soldOut ? 'text-danger fw-bold' : 'text-success'}>{soldOut ? '已售完' : `庫存 ${p.quantity}`}</p>
-        <button className="btn btn-primary" disabled={soldOut} onClick={() => dispatch({ type: 'add', product: p })}>加入購物車</button>
+        {!isAdmin && <button className="btn btn-primary" disabled={soldOut} onClick={() => dispatch({ type: 'add', product: p })}>加入購物車</button>}
         <p className="mt-3"><Link to="/">← 回商品列表</Link></p>
       </div>
     </div></section>

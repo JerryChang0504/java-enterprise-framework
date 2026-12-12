@@ -14,4 +14,11 @@ public interface ShopOrderRepository extends JpaRepository<ShopOrder, Long> {
      * @return 訂單清單
      */
     List<ShopOrder> findByUserIdOrderByIdDesc(Long userId);
+
+    /**
+     * 查詢所有訂單，新的在前（後台用）。
+     *
+     * @return 訂單清單
+     */
+    List<ShopOrder> findAllByOrderByIdDesc();
 }

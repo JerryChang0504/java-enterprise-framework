@@ -29,4 +29,6 @@ export const shopApi = {
     http.patch(`/admin/products/${id}/online`, { online }).then((r) => r.data),
   /** 後台：列出全部商品（含下架）。規格未列此支，真後端需另提供，見 README。 */
   adminListProducts: () => http.get('/admin/products').then((r) => r.data),
+  /** 後台：全部會員的訂單（含下單會員）。規格未列此支，真後端需另提供，見 README。 */
+  adminListOrders: () => http.get('/admin/orders').then((r) => r.data),
 };
