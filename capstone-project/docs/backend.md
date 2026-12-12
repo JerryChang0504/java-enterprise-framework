@@ -43,6 +43,24 @@ sequenceDiagram
     OS->>DB: 整筆回滾（A 庫存回復）
 ```
 
+### 並行結帳：悲觀鎖防超賣
+
+兩個人同時買最後 1 件時，如果各自先「讀庫存」再「寫回」，兩邊都會讀到 1 而都成功，造成超賣。做法是讀商品時加鎖（`SELECT ... FOR UPDATE`，JPA 的 `@Lock(PESSIMISTIC_WRITE)`），讓同一商品的結帳排隊；多個品項依商品 id 排序逐筆上鎖，避免互相等待（死結）。
+
+```mermaid
+sequenceDiagram
+    participant A as 買家 A
+    participant B as 買家 B
+    participant DB as 資料庫
+    A->>DB: 鎖定商品 X（庫存 1）
+    B->>DB: 想鎖定商品 X → 等待
+    A->>DB: 扣庫存成功、commit、放鎖
+    DB-->>B: 取得鎖，讀到庫存 0
+    B-->>B: 庫存不足 → 409
+```
+
+`OrderConcurrencyTest` 用 8 個執行緒搶最後 1 件，驗證只有 1 個成功；拿掉鎖測試就會變紅。
+
 另外兩個設計重點：`order_item.unit_price` 記錄下單當下價格；會員 id 一律從 token 取，**不信任前端傳來的 userId**。
 
 ## 4. 資料庫：MySQL 為主、H2 輔助

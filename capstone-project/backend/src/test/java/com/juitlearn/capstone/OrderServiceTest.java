@@ -75,7 +75,7 @@ class OrderServiceTest {
     @Test
     void checkoutReducesStockAndComputesTotal() {
         Product p = product(1, "100.00", 5, true);
-        when(products.findById(1L)).thenReturn(Optional.of(p));
+        when(products.findByIdForUpdate(1L)).thenReturn(Optional.of(p));
 
         var result = service.checkout(1L, request(1, 3));
 
@@ -87,7 +87,7 @@ class OrderServiceTest {
     /** 庫存不足要丟出例外，而且不能儲存訂單。 */
     @Test
     void insufficientStockThrowsAndNothingIsSaved() {
-        when(products.findById(1L)).thenReturn(Optional.of(product(1, "100.00", 2, true)));
+        when(products.findByIdForUpdate(1L)).thenReturn(Optional.of(product(1, "100.00", 2, true)));
 
         assertThatThrownBy(() -> service.checkout(1L, request(1, 3)))
                 .isInstanceOf(StockNotEnoughException.class);
@@ -97,7 +97,7 @@ class OrderServiceTest {
     /** 下架商品不能購買。 */
     @Test
     void offlineProductCannotBeBought() {
-        when(products.findById(1L)).thenReturn(Optional.of(product(1, "100.00", 9, false)));
+        when(products.findByIdForUpdate(1L)).thenReturn(Optional.of(product(1, "100.00", 9, false)));
 
         assertThatThrownBy(() -> service.checkout(1L, request(1, 1))).isInstanceOf(NotFoundException.class);
     }
@@ -105,7 +105,7 @@ class OrderServiceTest {
     /** 商品不存在要丟 NotFound。 */
     @Test
     void unknownProductThrowsNotFound() {
-        when(products.findById(99L)).thenReturn(Optional.empty());
+        when(products.findByIdForUpdate(99L)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> service.checkout(1L, request(99, 1))).isInstanceOf(NotFoundException.class);
     }

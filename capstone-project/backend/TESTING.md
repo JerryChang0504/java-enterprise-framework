@@ -4,7 +4,7 @@
 
 ## 1. 這份測試在驗證什麼
 
-共 **28 個測試**：`JwtServiceTest`（4，token 簽發/過期）、`ErrorHandlingTest`（4，500 兜底、追蹤碼、log、400/404）、`OrderServiceTest`（4，Mockito，結帳規則）、`AuthServiceTest`（1，Mockito，帳號不存在也做 BCrypt 比對）、`ShopApiTest`（15，MockMvc 整合：登入、401/403/409、結帳與回滾、他人訂單、Email 不分大小寫、小寫 bearer）。
+共 **29 個測試**：`JwtServiceTest`（4，token 簽發/過期）、`ErrorHandlingTest`（4，500 兜底、追蹤碼、log、400/404）、`OrderServiceTest`（4，Mockito，結帳規則）、`AuthServiceTest`（1，Mockito，帳號不存在也做 BCrypt 比對）、`OrderConcurrencyTest`（1，8 人同時搶最後 1 件，驗證悲觀鎖不超賣；拿掉鎖會變紅）、`ShopApiTest`（15，MockMvc 整合：登入、401/403/409、結帳與回滾、他人訂單、Email 不分大小寫、小寫 bearer）。
 
 ```mermaid
 flowchart LR
@@ -23,7 +23,7 @@ cd capstone-project/backend
 mvn test
 ```
 
-預期：`Tests run: 28, Failures: 0, Errors: 0` 與 `BUILD SUCCESS`。只跑一個：`mvn test -Dtest=ShopApiTest#insufficientStockReturns409AndRollsBackEverything`。
+預期：`Tests run: 29, Failures: 0, Errors: 0` 與 `BUILD SUCCESS`。只跑一個：`mvn test -Dtest=ShopApiTest#insufficientStockReturns409AndRollsBackEverything`。
 
 ## 3. 重點案例：庫存不足整筆回滾
 
