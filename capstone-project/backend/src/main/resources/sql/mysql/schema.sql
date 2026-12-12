@@ -1,6 +1,7 @@
 -- 【參考用，啟動時不會執行】MySQL 預設改由 Hibernate（ddl-auto=update）建表，這份是對應的 DDL，
 -- 供閱讀、手動建表（例如自己用 MySQL 工具初始化）或正式環境改用 Flyway 時當基礎。
 -- 手動執行時：先刪表（有外鍵，先刪子表），再重建
+DROP TABLE IF EXISTS login_log;
 DROP TABLE IF EXISTS order_item;
 DROP TABLE IF EXISTS orders;
 DROP TABLE IF EXISTS product;
@@ -46,4 +47,15 @@ CREATE TABLE order_item (
     PRIMARY KEY (id),
     CONSTRAINT fk_item_order FOREIGN KEY (order_id) REFERENCES orders (id),
     CONSTRAINT fk_item_product FOREIGN KEY (product_id) REFERENCES product (id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+
+CREATE TABLE login_log (
+    id         BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主鍵',
+    email      VARCHAR(100) NOT NULL COMMENT '嘗試登入的 Email（不存在的帳號也會記，所以不設外鍵）',
+    success    TINYINT(1)   NOT NULL COMMENT '是否登入成功',
+    reason     VARCHAR(30)  NULL COMMENT '失敗原因：UNKNOWN_EMAIL 或 BAD_PASSWORD',
+    ip_address VARCHAR(45)  NULL COMMENT '來源 IP（IPv6 最長 45 字元）',
+    created_at DATETIME     NOT NULL COMMENT '嘗試時間',
+    PRIMARY KEY (id),
+    KEY idx_login_log_created_at (created_at)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;

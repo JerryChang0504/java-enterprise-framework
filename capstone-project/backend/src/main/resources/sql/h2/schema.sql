@@ -1,4 +1,5 @@
 -- 啟動時執行：先刪表（有外鍵，先刪子表），再重建
+DROP TABLE IF EXISTS login_log;
 DROP TABLE IF EXISTS order_item;
 DROP TABLE IF EXISTS orders;
 DROP TABLE IF EXISTS product;
@@ -45,3 +46,14 @@ CREATE TABLE order_item (
     CONSTRAINT fk_item_order FOREIGN KEY (order_id) REFERENCES orders (id),
     CONSTRAINT fk_item_product FOREIGN KEY (product_id) REFERENCES product (id)
 );
+
+CREATE TABLE login_log (
+    id         BIGINT       NOT NULL AUTO_INCREMENT,
+    email      VARCHAR(100) NOT NULL,
+    success    BOOLEAN      NOT NULL,
+    reason     VARCHAR(30)  NULL,
+    ip_address VARCHAR(45)  NULL,
+    created_at DATETIME     NOT NULL,
+    PRIMARY KEY (id)
+);
+CREATE INDEX idx_login_log_created_at ON login_log (created_at);

@@ -28,6 +28,7 @@ flowchart TD
 | `/api/orders/**` | 已登入；會員 id 取自 JWT | 401 |
 | 看別人的訂單 | 只能看自己的 | 403 |
 | `/api/admin/**` | ADMIN | 401（沒登入）／403（不是 ADMIN） |
+| 登入紀錄 | 每次 `POST /api/auth/login` 寫一筆 `login_log`（成功、`UNKNOWN_EMAIL`、`BAD_PASSWORD`、來源 IP）；查詢走 `GET /api/admin/login-logs` | 同 `/api/admin/**` |
 
 ## 3. 結帳為什麼要 Transaction
 

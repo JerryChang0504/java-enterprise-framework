@@ -4,7 +4,7 @@
 
 ## 這個範例示範什麼
 
-實作期末專題規格 §4 的 10 支 API（加上後台列表 `GET /api/admin/products`、後台全部訂單 `GET /api/admin/orders`），讓 前端可以切到真後端：
+實作期末專題規格 §4 的 10 支 API（加上後台列表 `GET /api/admin/products`、後台全部訂單 `GET /api/admin/orders`、後台登入紀錄 `GET /api/admin/login-logs`），讓 前端可以切到真後端：
 
 | Method | Path | 權限 |
 |---|---|---|
@@ -13,6 +13,7 @@
 | POST/GET | `/api/orders`、`/api/orders/{id}` | 需登入（只能看自己的） |
 | GET/POST/PUT/PATCH | `/api/admin/products…` | ADMIN |
 | GET | `/api/admin/orders`（全部會員的訂單，含下單會員） | ADMIN |
+| GET | `/api/admin/login-logs`（登入紀錄，成功與失敗都記；可用 `success`、`email`、`page`、`size` 篩選，新的在前） | ADMIN |
 
 重點：統一錯誤處理（500 兜底＋追蹤碼）與 log 檔、BCrypt、JWT 無狀態驗證、401／403 區分、結帳單一 Transaction（庫存不足 409 並整筆回滾）、統一錯誤格式 `{code, message}`、Swagger。
 

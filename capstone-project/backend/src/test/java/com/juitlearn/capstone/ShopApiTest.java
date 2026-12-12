@@ -148,6 +148,36 @@ class ShopApiTest {
         mvc.perform(get("/api/products/6")).andExpect(status().isNotFound());
     }
 
+    /** 登入失敗（帳號不存在、密碼錯誤）與成功都會留下紀錄，ADMIN 可查、可依成功/失敗與 Email 篩選。 */
+    @Test
+    void loginAttemptsAreLoggedAndAdminCanQuery() throws Exception {
+        String body = "{\"email\":\"%s\",\"password\":\"%s\"}";
+        mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
+                .content(body.formatted("ghost.log@demo.com", "whatever1"))).andExpect(status().isUnauthorized());
+        mvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
+                .content(body.formatted("user@demo.com", "wrong-pass"))).andExpect(status().isUnauthorized());
+        String admin = bearer("admin@demo.com", "admin1234");
+
+        mvc.perform(get("/api/admin/login-logs?success=false&email=ghost.log").header("Authorization", admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalElements").value(1))
+                .andExpect(jsonPath("$.content[0].reason").value("UNKNOWN_EMAIL"))
+                .andExpect(jsonPath("$.content[0].success").value(false));
+        mvc.perform(get("/api/admin/login-logs?success=false&email=user@demo.com").header("Authorization", admin))
+                .andExpect(jsonPath("$.content[0].reason").value("BAD_PASSWORD"));
+        mvc.perform(get("/api/admin/login-logs?success=true&email=admin@demo.com").header("Authorization", admin))
+                .andExpect(jsonPath("$.content[0].success").value(true))
+                .andExpect(jsonPath("$.content[0].reason").doesNotExist());
+    }
+
+    /** 登入紀錄只有 ADMIN 能查：一般會員 403、沒登入 401。 */
+    @Test
+    void loginLogsAreAdminOnly() throws Exception {
+        mvc.perform(get("/api/admin/login-logs").header("Authorization", bearer("user@demo.com", "user1234")))
+                .andExpect(status().isForbidden());
+        mvc.perform(get("/api/admin/login-logs")).andExpect(status().isUnauthorized());
+    }
+
     /** 沒帶 token 查訂單回 401。 */
     @Test
     void ordersWithoutTokenReturn401() throws Exception {
