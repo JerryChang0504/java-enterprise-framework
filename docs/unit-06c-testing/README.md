@@ -77,7 +77,7 @@ flowchart TD
 
 ### 1. `@WebMvcTest` + MockMvc 測 Controller（約 50 分鐘）
 
-只啟動 Web 層，用 MockMvc 假裝送出 HTTP 請求，驗證狀態碼與 JSON。Service 用 `@MockBean` 假造。
+只啟動 Web 層，用 MockMvc 假裝送出 HTTP 請求，驗證狀態碼與 JSON。Service 用 `@MockitoBean` 假造（Spring Boot 3.4 起 `@MockBean` 已標示過時，官方改用 `@MockitoBean`，用法相同）。
 
 參考：`examples/unit-02-springboot-intro` 的 `HelloControllerTest`（最簡單）、`examples/unit-06-restful-api` 的 `MemberApiTest`（完整走過新增、查詢、修改、刪除與錯誤格式）。
 
@@ -100,20 +100,26 @@ flowchart TD
 
 ### 4. 邊界情況（約 40 分鐘）
 
-空值、重複資料、交易回滾。最值得看的是 `examples/unit-08-transaction` 的 `TransferServiceTest.simulatedFailureRollsBackEverything`：它證明 `@Transactional` 真的有回滾，拿掉註解測試就會變紅。
+邊界情況就是「正常流程以外」的輸入。先學會三種最常見的：
+
+| 情況 | 測什麼 | 範例斷言 |
+|---|---|---|
+| 空值／空字串 | 輸入驗證有沒有擋住 | 回 400，或拋 `IllegalArgumentException` |
+| 重複資料 | 例如重複註冊同一個 Email | 回 409，且資料庫只有一筆 |
+| 查無資料 | 查一個不存在的 id | 回 404，而不是 200 加空內容 |
+
+> **交易回滾**要等學到 unit-08（Transaction）才有意義，屆時再看 `examples/unit-08-transaction` 的 `TransferServiceTest.simulatedFailureRollsBackEverything`：它證明 `@Transactional` 真的有回滾，拿掉註解測試就會變紅。這一週先不要求。
 
 ### 5. 前端測試簡介
 
-React 的測試（Vitest + React Testing Library）放在 React 段，約 1.5 小時，建議併入 unit-17。每個 React 範例都已附 `npm test`，例如 `examples/unit-17-react-api-integration` 的 `api-integration.test.jsx`。
+React 的測試（Vitest + React Testing Library）放在 [unit-17 的「前端測試入門」](../unit-17-react-api-integration/README.md)，約 1.5 小時。每個 React 範例都已附 `npm test`，例如 `examples/unit-17-react-api-integration` 的 `api-integration.test.jsx`。
 
 ## 補充：測試「錯誤處理」與 log、用 H2 取代 MySQL
-
-> 對應範例：[`unit-17c-shop-backend`](../../examples/unit-17c-shop-backend) 的 `ErrorHandlingTest`、`ShopApiTest`
 
 - **整合測試用 H2、正式用 MySQL**：測試類別加 `@ActiveProfiles("h2")`，不需要安裝資料庫就能跑完整的 `@SpringBootTest`。代價是 H2 與 MySQL 語法仍有細微差異，所以 CI 另外會用真的 MySQL 啟動一次。
 - **測試專用的 Controller**：在 `src/test/java` 放一個只給測試用的 `@RestController`，故意丟出例外，驗證「非預期錯誤 → 500＋追蹤碼、且不洩漏內部訊息」。這種「故意製造失敗」的測試就是在驗證錯誤處理本身。
 - **用 `OutputCaptureExtension` 驗證 log**：測試方法加上 `CapturedOutput output` 參數，就能斷言 log 裡有 `ERROR`、例外類別與追蹤碼：`assertThat(output.getAll()).contains("[" + traceId + "]")`。
-- **測試彼此獨立**：整合測試共用同一個資料庫，要讓各測試使用不同的商品／Email，或在測試前重建資料，避免「單獨跑會過、全部一起跑會失敗」。
+- **測試彼此獨立**：整合測試共用同一個資料庫，要讓各測試使用不同的資料（例如不同 Email），或在測試前重建資料，避免「單獨跑會過、全部一起跑會失敗」。
 
 ## 常見問題
 

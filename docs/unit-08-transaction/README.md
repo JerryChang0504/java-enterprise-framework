@@ -27,17 +27,40 @@
   - `SUPPORTS`／`NOT_SUPPORTED`／`NEVER`／`MANDATORY`：控制是否使用、可選、禁止或必須要有交易
   - `NESTED`：用儲存點（Savepoint）實現部分回滾，JPA 不支援
 
+## 最小範例：轉帳要嘛全成功、要嘛全回滾
+
+```java
+@Service
+public class TransferService {
+    private final AccountRepository accounts;
+    public TransferService(AccountRepository accounts) { this.accounts = accounts; }
+
+    @Transactional                                   // 方法開始 = 開啟交易；正常結束 = commit；丟 RuntimeException = rollback
+    public void transfer(Long fromId, Long toId, int amount) {
+        Account from = accounts.findById(fromId).orElseThrow();
+        Account to = accounts.findById(toId).orElseThrow();
+        from.setBalance(from.getBalance() - amount);   // ① 扣款
+        if (from.getBalance() < 0) throw new IllegalStateException("餘額不足");   // ② 這裡失敗，①會一起復原
+        to.setBalance(to.getBalance() + amount);       // ③ 入帳
+    }
+}
+```
+
+```mermaid
+flowchart TD
+    S["呼叫 transfer()"] --> B["開始交易"]
+    B --> D["① 扣款"] --> C{"② 餘額足夠？"}
+    C -- 是 --> I["③ 入帳"] --> OK["commit：兩筆都生效"]
+    C -- 否，丟例外 --> RB["rollback：扣款也復原"]
+```
+
+拿掉 `@Transactional` 再丟例外，扣款就留在資料庫裡了——這就是交易要保護的事。
+
 ## 常見問題
 
 - 想做「無論外層是否失敗都要記錄」的日誌，可以用 `REQUIRES_NEW` 讓日誌寫入獨立成另一個交易
 
 ## 範例對應
 
-`examples/unit-08-transaction` 除了 REST API（`/accounts`、`/transfer`），
-也加了一個瀏覽器可直接操作的 JSP 畫面（`/web/accounts`），把轉帳表單跟
-「模擬中途失敗」勾選框做在同一頁，送出後能直接在畫面上看到回滾後的
-餘額，是本單元「要嘛全部成功、要嘛全部回滾」最直接的視覺化示範。
-REST API 也依 unit-06b 的規則加上了 `springdoc-openapi`，可開
-`/swagger-ui.html` 查看。
-
-`Account` Entity 已改用 Lombok（`@Getter` 類別層級 + `balance` 欄位層級 `@Setter`）撰寫，詳見 `docs/unit-03b-lombok/README.md`。
+- 範例：`examples/unit-08-transaction`（`/accounts`、`/transfer`，JSP 畫面可勾選「模擬中途失敗」看回滾），執行方式與測試見該資料夾的 `README.md`、`TESTING.md`
+- 練習：[`exercises/README.md`](../../exercises/README.md) 第 8 週

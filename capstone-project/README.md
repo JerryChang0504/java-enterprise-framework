@@ -15,7 +15,14 @@
 - 後端（Java / Spring Boot）：[capstone-backend](https://github.com/JerryChang0504/capstone-backend)
 - 前端（React）：[capstone-frontend](https://github.com/JerryChang0504/capstone-frontend)
 
-本資料夾只放共用的專案文件，不放程式碼。
+以上是**學員自己的**專案 repo。本資料夾另外放**講師參考實作**（與課程章節、`examples/` 分開，章節不含專題程式碼）：
+
+| 資料夾 | 內容 | 執行與測試 | 說明文件 |
+|---|---|---|---|
+| [`frontend/`](frontend/README.md) | React 18 + Vite + Bootstrap 5，7 個頁面、JWT、假後端／真後端切換 | `npm install && npm run dev`；`npm test`（33 個） | [`docs/frontend.md`](docs/frontend.md)、[TESTING.md](frontend/TESTING.md) |
+| [`backend/`](backend/README.md) | Spring Boot + JWT + JPA，預設 MySQL（`h2` profile 免資料庫） | `docker compose up -d` 後 `mvn spring-boot:run`；`mvn test`（29 個） | [`docs/backend.md`](docs/backend.md)、[TESTING.md](backend/TESTING.md) |
+
+專題用到的技巧在哪一章學，見 [`docs/techniques.md`](docs/techniques.md)。
 
 ## 驗收一句話
 
@@ -31,5 +38,7 @@
 | 檔案 | 說明 | 狀態 |
 |---|---|---|
 | `spec.md` | 專案規格（含 ER 圖、API、評分） | 已提供 |
+| `frontend.md`、`backend.md` | 講師參考實作的講義（規格對應、權限、錯誤處理、練習） | 已提供 |
+| `techniques.md` | 專題用到的技巧索引（對應各單元章節） | 已提供 |
 | `api-spec.md` 或 `openapi.yaml` | 你自己這組實作後的 API 規格（前後端共用契約） | 由學員在第 14 週依 `spec.md` 草擬 |
 | `architecture.md` | 系統架構說明 | 由學員撰寫 |

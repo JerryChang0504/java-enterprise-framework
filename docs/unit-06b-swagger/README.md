@@ -62,11 +62,6 @@
 
 ## 範例對應
 
-`examples/unit-06b-swagger` 是本單元自己的教學範例（記憶體版 Task
-API）；`examples/unit-06-restful-api` 的 Member API 則是把同一套註解
-實際套用在「有資料庫、有驗證、前面單元已經建好」的真實案例上。從
-本單元開始，後續所有有對外 REST API 的範例（unit-07、unit-08、unit-09，
-以及未來的 `capstone-backend`）都會統一加上 `springdoc-openapi` 依賴，
-讓每個範例都能直接打開 Swagger UI。
-
-`Task` 是純 POJO（非 JPA Entity），已改用 Lombok `@Data` 撰寫，詳見 `docs/unit-03b-lombok/README.md`。
+- 範例：`examples/unit-06b-swagger`（記憶體版 Task API），執行方式與測試見該資料夾的 `README.md`、`TESTING.md`
+- 練習：[`exercises/README.md`](../../exercises/README.md) 第 6 週
+- 備註：從本單元起，所有對外 REST API 範例都加上 `springdoc-openapi`，可開 `/swagger-ui.html`。

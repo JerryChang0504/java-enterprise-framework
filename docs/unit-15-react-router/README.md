@@ -36,10 +36,7 @@
   ```
   把需要登入才能看的頁面包在 `<RequireAuth>` 裡即可；真正的登入驗證會在 `unit-17-react-api-integration` 串接後端後進一步完善。
 
-
 ## 補充：`NavLink`、導向時夾帶 `state`、登入後回原頁面
-
-> 對應範例：[`unit-17b-shop-frontend`](../../examples/unit-17b-shop-frontend)
 
 - **`NavLink`**：跟 `Link` 一樣，但「目前所在頁面」會自動加上 `active` class，用來做導覽列選取樣式。
 - **導向時夾帶資料**：`<Navigate to="/login" replace state={{ from: location.pathname }} />`；登入頁用 `useLocation().state?.from` 讀出，登入成功後 `navigate(from || '/', { replace: true })`，使用者就會**回到原本要去的頁面**（例如從購物車按「登入後結帳」，登入完回購物車）。

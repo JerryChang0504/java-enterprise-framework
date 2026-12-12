@@ -1,6 +1,6 @@
 # 附錄：React UI 套件怎麼選、怎麼用
 
-> 對應範例：[`examples/unit-17b-shop-frontend`](../../../examples/unit-17b-shop-frontend)（導覽列與商品卡片已改用 React-Bootstrap）。
+> 對應範例：[`capstone-project/frontend`](../../../capstone-project/frontend)（期末專題前端的導覽列與商品卡片已改用 React-Bootstrap）。
 
 ## 1. 先決定：要不要用 UI 套件？
 
@@ -50,7 +50,7 @@ import { Button } from '@chakra-ui/react';
 <Button colorPalette="blue" size="sm" onClick={add}>加入購物車</Button>
 ```
 
-## 4. 本專案的導入範例：class → 元件
+## 4. 期末專題前端的導入範例：class → 元件
 
 只換寫法，版面與測試結果不變（33 個測試全過）。
 

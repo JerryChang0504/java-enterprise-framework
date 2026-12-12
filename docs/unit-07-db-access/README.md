@@ -21,11 +21,37 @@
 - 選型依據：專案特性、資料模型複雜度、效能需求
 - 實務上常混合使用：例如核心 CRUD 用 Spring Data JPA，複雜查詢與報表用 MyBatis
 
+## 同一個查詢，三種寫法對照
+
+需求：依姓名關鍵字查詢客戶。
+
+```java
+// ① Spring Data JPA：只宣告方法，SQL 由框架產生（本課堂主要練習）
+public interface CustomerRepository extends JpaRepository<Customer, Long> {
+    List<Customer> findByNameContaining(String keyword);
+}
+
+// ② JdbcTemplate：自己寫 SQL，自己把每一列轉成物件
+List<Customer> list = jdbcTemplate.query(
+    "SELECT id, name, phone FROM customer WHERE name LIKE ?",
+    (rs, rowNum) -> new Customer(rs.getLong("id"), rs.getString("name"), rs.getString("phone")),
+    "%" + keyword + "%");
+
+// ③ MyBatis：SQL 寫在 Mapper，物件對應交給框架
+@Select("SELECT * FROM customer WHERE name LIKE CONCAT('%', #{keyword}, '%')")
+List<Customer> findByName(@Param("keyword") String keyword);
+```
+
+| | Spring Data JPA | JdbcTemplate | MyBatis |
+|---|---|---|---|
+| 要自己寫 SQL | 不用（複雜查詢才用 `@Query`） | 要 | 要 |
+| 程式碼量 | 最少 | 中 | 中 |
+| 複雜報表查詢 | 較吃力 | 好處理 | 好處理 |
+| 本課堂 | **主要練習** | 看講義與子檔案 | 看講義與子檔案 |
+
 ## 補充：JPA 關聯與 cascade（訂單與明細）
 
-> 對應範例：[`unit-17c-shop-backend`](../../examples/unit-17c-shop-backend)；完整的關聯說明見 [jpa-relations.md](jpa-relations.md)
-
-一張訂單有很多筆明細：「多」的那一邊（`OrderItem`）用 `@ManyToOne` 持有外鍵，「一」的那一邊（`ShopOrder`）用 `@OneToMany(mappedBy = "order")` 反向對應。
+一張訂單有很多筆明細：「多」的那一邊（`OrderItem`）用 `@ManyToOne` 持有外鍵，「一」的那一邊（`Order`）用 `@OneToMany(mappedBy = "order")` 反向對應。
 
 ```java
 @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
@@ -35,7 +61,7 @@ private List<OrderItem> items = new ArrayList<>();
 - **`mappedBy`**：表示外鍵欄位在對方（`OrderItem.order`）那邊，這一邊只是「反向導覽」，不會多一個欄位。
 - **`cascade = ALL`**：對訂單做存檔／刪除，會連同明細一起處理。所以結帳只要 `orders.save(order)`，不用逐筆存明細。
 - **關聯一定要「兩邊都設」**：把明細加進 `order.getItems()` 之前，要先 `item.setOrder(order)`，否則外鍵是 null。
-- **`LAZY` 與 `EAGER`**：`LAZY` 用到才查（要在 Transaction 內，否則 LazyInitializationException）；`EAGER` 一次載入。範例的明細用 EAGER 是為了回傳訂單時不用再開 Transaction，資料量大時要改用 fetch join。
+- **`LAZY` 與 `EAGER`**：`LAZY` 用到才查（要在 Transaction 內，否則 LazyInitializationException）；`EAGER` 一次載入。明細用 EAGER 是為了回傳訂單時不用再開 Transaction，資料量大時要改用 fetch join。
 - **外鍵與刪表順序**：建表腳本要先建被參考的表，刪表則相反（先刪明細、再刪訂單）。
 
 ## 常見問題
@@ -44,9 +70,5 @@ private List<OrderItem> items = new ArrayList<>();
 
 ## 範例對應
 
-`examples/unit-07-db-access` 除了原本的 REST API（`/customers`），也加了
-一組瀏覽器可直接操作的 JSP 畫面（`/web/customers`），共用同一個以
-JdbcTemplate 手寫 SQL 實作的 `CustomerRepository`，兩組 Controller 都經由 `CustomerService` 呼叫它。REST API 也依
-unit-06b 的規則加上了 `springdoc-openapi`，可開 `/swagger-ui.html` 查看。
-
-`Customer` 已改用 Lombok（`@Getter` + `@NoArgsConstructor`/`@AllArgsConstructor`）撰寫，詳見 `docs/unit-03b-lombok/README.md`。
+- 範例：`examples/unit-07-db-access`（`/customers` 與 JSP 畫面，以 JdbcTemplate 實作 Repository），執行方式與測試見該資料夾的 `README.md`、`TESTING.md`
+- 練習：[`exercises/README.md`](../../exercises/README.md) 第 7 週
