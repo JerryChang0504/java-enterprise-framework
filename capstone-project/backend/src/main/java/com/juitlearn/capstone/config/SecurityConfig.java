@@ -47,8 +47,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/**", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**",
                         "/h2-console/**", "/error").permitAll()
-                // 公開：商品列表與詳情（只有 GET）
-                .requestMatchers(HttpMethod.GET, "/api/products", "/api/products/*", "/api/version").permitAll()
+                // 公開：商品列表與詳情、分類清單（只有 GET）
+                .requestMatchers(HttpMethod.GET, "/api/products", "/api/products/*", "/api/categories", "/api/version").permitAll()
                 // 後台：只有 ADMIN
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated())
@@ -74,7 +74,7 @@ public class SecurityConfig {
     }
 
     /**
-     * CORS：只允許設定檔列出的前端網址呼叫 API。
+     * CORS：只允許設定檔列出的前端網址呼叫 API；網址可含萬用字元埠（例如 http://localhost:*），讓 Vite 自動換埠時不用改設定。
      *
      * @param allowedOrigins 以逗號分隔的允許來源
      * @return CORS 設定來源
@@ -83,7 +83,7 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource(
             @Value("${app.cors.allowed-origins}") String allowedOrigins) {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(Arrays.asList(allowedOrigins.split(",")));
+        config.setAllowedOriginPatterns(Arrays.asList(allowedOrigins.split(",")));
         config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type"));
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

@@ -12,10 +12,10 @@
 
 ```mermaid
 flowchart TD
-    S["規格 §4 的 10 支 API"] --> C["controller/：Auth、Product、Order、AdminProduct、AdminOrder"]
-    C --> V["service/：AuthService、ProductService、OrderService"]
-    V --> R["repository/：ShopUser、Product、ShopOrder"]
-    R --> E["entity/：ShopUser、Product、ShopOrder、OrderItem"]
+    S["規格 §4 的 10 支 API（＋規格外加項）"] --> C["controller/：Auth、Product、Category、Order、AdminProduct、AdminCategory、AdminOrder、AdminLoginLog"]
+    C --> V["service/：AuthService、PasswordResetService、ProductService、CategoryService、OrderService、LoginLogService"]
+    V --> R["repository/：ShopUser、Product、Category、ShopOrder、LoginLog、PasswordResetToken"]
+    R --> E["entity/：ShopUser、Product、Category、ShopOrder、OrderItem、LoginLog、PasswordResetToken"]
     SEC["security/：JwtService、JwtAuthenticationFilter + config/SecurityConfig"] --> C
     EX["exception/：GlobalExceptionHandler（{code,message}）"] --> C
 ```
@@ -24,11 +24,25 @@ flowchart TD
 
 | 路徑 | 規則 | 沒達成時 |
 |---|---|---|
-| `/api/auth/**`、`GET /api/products/**` | 公開 | — |
+| `/api/auth/**`、`GET /api/products/**`、`GET /api/categories` | 公開 | — |
 | `/api/orders/**` | 已登入；會員 id 取自 JWT | 401 |
 | 看別人的訂單 | 只能看自己的 | 403 |
 | `/api/admin/**` | ADMIN | 401（沒登入）／403（不是 ADMIN） |
 | 登入紀錄 | 每次 `POST /api/auth/login` 寫一筆 `login_log`（成功、`UNKNOWN_EMAIL`、`BAD_PASSWORD`、來源 IP）；查詢走 `GET /api/admin/login-logs` | 同 `/api/admin/**` |
+| 商品分類 | 商品與分類是**多對多**（一個商品多個標籤）：`category` 表存名稱（不可重複），`product_category` 中間表只存兩邊的 id，所以分類改名會同步反映到所有商品；刪除分類會先刪中間表的對應列，商品不受影響。查詢 `GET /api/products?category=id`，管理走 `/api/admin/categories`（ADMIN） | 同 `/api/admin/**` |
+| 忘記密碼（教學版） | `POST /api/auth/forgot-password` 不論 Email 有沒有註冊都回同一句話（不洩漏帳號是否存在）；有註冊時產生一次性 token（32 位元組隨機、**資料庫只存 SHA-256 雜湊**、15 分鐘有效、重新申請後舊連結失效），**重設連結印在後端 log 代替寄信**。`POST /api/auth/reset-password` 用 token 設新密碼，成功後 token 作廢（無效、用過、過期都回 400 `INVALID_RESET_TOKEN`）。正式系統要改成寄 Email，且連結不能出現在 log 或 API 回應 | 公開 |
+
+### 密碼的保護：為什麼開發者工具的 Network 看得到明碼？
+
+在瀏覽器開發者工具打開登入請求，會看到 payload 裡的密碼是明碼。**這是正常的**：瀏覽器必須把密碼送給伺服器，伺服器才有東西可以比對；你看到的是自己瀏覽器裡的資料，別人看不到。
+
+| 階段 | 怎麼保護 | 本專案 |
+|---|---|---|
+| 傳輸中（瀏覽器 → 伺服器） | **HTTPS**（加密連線） | 本機開發是 `http://localhost`，資料不會離開你的電腦；**正式上線一定要 HTTPS**（由 nginx 或雲端負載平衡器處理憑證），否則同一個 Wi-Fi 的人可以攔截登入請求 |
+| 存放（資料庫） | 只存 **BCrypt 雜湊**，不存明碼 | `users.password_hash`；登入用 `PasswordEncoder.matches` 比對，回應不含雜湊 |
+| 記錄（log） | 密碼不能進 log | 請求物件只有 `@Getter/@Setter`，沒有 `@Data`／`toString`，且程式沒有把密碼寫進 log |
+
+**常見誤解：在前端先把密碼雜湊再送會更安全。** 不會：那個雜湊就變成「新的密碼」，攔截到的人照樣拿它登入，只是多此一舉。真正該做的是 HTTPS。
 
 ## 3. 結帳為什麼要 Transaction
 
@@ -71,6 +85,18 @@ sequenceDiagram
 | 啟動 | `docker compose up -d` 後 `mvn spring-boot:run` | `-Dspring-boot.run.profiles=h2` |
 | 建表 | Hibernate `ddl-auto=update`（啟動時建立／補欄位，保留資料）；對應 DDL 在 `sql/mysql/schema.sql`（僅供參考，不會執行） | `sql/h2/schema.sql`（每次全新，啟動時執行） |
 | 帳密 | 環境變數 `DB_USERNAME`／`DB_PASSWORD` | 不需要 |
+
+資料表關係（商品與分類多對多，其餘表見 `schema.sql`）：
+
+```mermaid
+erDiagram
+    users ||--o{ orders : 下單
+    orders ||--|{ order_item : 包含
+    product ||--o{ order_item : 被購買
+    product }o--o{ category : product_category
+    users ||--o{ password_reset_token : 忘記密碼
+    users ||--o{ login_log : 登入紀錄
+```
 
 ## 5. 錯誤處理與 log：出事時查得到
 

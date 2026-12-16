@@ -3,10 +3,14 @@ package com.juitlearn.capstone.service;
 import com.juitlearn.capstone.dto.PageResponse;
 import com.juitlearn.capstone.dto.ProductRequest;
 import com.juitlearn.capstone.dto.ProductResponse;
+import com.juitlearn.capstone.entity.Category;
 import com.juitlearn.capstone.entity.Product;
 import com.juitlearn.capstone.exception.NotFoundException;
+import com.juitlearn.capstone.repository.CategoryRepository;
 import com.juitlearn.capstone.repository.ProductRepository;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -19,26 +23,32 @@ public class ProductService {
     /** 商品資料存取。 */
     private final ProductRepository products;
 
+    /** 分類資料存取。 */
+    private final CategoryRepository categories;
+
     /**
      * 建立服務。
      *
      * @param products 商品資料存取
+     * @param categories 分類資料存取
      */
-    public ProductService(ProductRepository products) {
+    public ProductService(ProductRepository products, CategoryRepository categories) {
         this.products = products;
+        this.categories = categories;
     }
 
     /**
      * 上架商品分頁搜尋。
      *
      * @param keyword 關鍵字，可為 null
+     * @param categoryId 只看這個分類；null 為不限
      * @param page 頁碼（從 0 開始）
      * @param size 每頁筆數
      * @return 分頁結果
      */
     @Transactional(readOnly = true)
-    public PageResponse<ProductResponse> search(String keyword, int page, int size) {
-        var result = products.findByOnlineTrueAndNameContainingIgnoreCase(keyword == null ? "" : keyword,
+    public PageResponse<ProductResponse> search(String keyword, Long categoryId, int page, int size) {
+        var result = products.search(keyword == null ? "" : keyword, categoryId,
                 PageRequest.of(Math.max(page, 0), Math.min(Math.max(size, 1), 50), Sort.by("id")));
         return PageResponse.from(result.map(ProductResponse::from));
     }
@@ -75,6 +85,7 @@ public class ProductService {
     @Transactional
     public ProductResponse create(ProductRequest req) {
         Product p = new Product(null, req.getName(), req.getPrice(), req.getQuantity(), true, req.getDescription());
+        p.setCategories(resolveCategories(req.getCategoryIds()));
         return ProductResponse.from(products.save(p));
     }
 
@@ -93,7 +104,27 @@ public class ProductService {
         p.setPrice(req.getPrice());
         p.setQuantity(req.getQuantity());
         p.setDescription(req.getDescription());
+        p.setCategories(resolveCategories(req.getCategoryIds()));
         return ProductResponse.from(p);
+    }
+
+    /**
+     * 把請求裡的分類 id 換成分類 Entity；null 或空清單代表沒有標籤。
+     *
+     * @param ids 分類 id 清單
+     * @return 分類集合
+     * @throws NotFoundException 有 id 找不到對應分類時
+     */
+    private Set<Category> resolveCategories(List<Long> ids) {
+        if (ids == null || ids.isEmpty()) {
+            return new HashSet<>();
+        }
+        Set<Long> wanted = new HashSet<>(ids);
+        List<Category> found = categories.findAllById(wanted);
+        if (found.size() != wanted.size()) {
+            throw new NotFoundException("有些分類不存在");
+        }
+        return new HashSet<>(found);
     }
 
     /**

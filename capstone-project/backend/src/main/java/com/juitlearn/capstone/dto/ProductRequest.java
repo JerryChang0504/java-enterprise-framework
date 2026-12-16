@@ -5,6 +5,7 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -32,4 +33,7 @@ public class ProductRequest {
 
     /** 商品說明。 */
     private String description;
+
+    /** 要掛上的分類 id；null 或空清單代表不掛任何標籤（修改時會清掉原有標籤）。 */
+    private List<Long> categoryIds;
 }

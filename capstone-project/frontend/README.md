@@ -12,9 +12,11 @@
 | `/products/:id` | 商品詳情 | F3 | 公開 |
 | `/cart` | 購物車＋結帳 | F4、F5 | 結帳需登入 |
 | `/login`、`/register` | 登入、註冊 | F1 | 公開 |
+| `/forgot-password`、`/reset-password?token=…` | 忘記密碼（申請重設連結、用連結設定新密碼） | 規格外加項 | 公開 |
 | `/orders` | 我的訂單 | F6 | USER |
 | `/admin/products` | 後台商品管理 | F7 | ADMIN |
 | `/admin/orders` | 後台全部訂單（訂單數、累計金額、下單會員） | 規格外加項 | ADMIN |
+| `/admin/categories` | 後台分類管理（新增、改名、刪除；商品可複選多個分類） | 規格外加項 | ADMIN |
 
 重點技術：React Router（`RequireAuth` 路由守衛）、`AuthContext`（JWT 登入狀態）、`CartContext`（`useReducer` 購物車）、axios 攔截器（自動帶 `Authorization: Bearer`、401 自動登出）、載入／錯誤狀態統一處理（`useAsync`）。
 
@@ -30,6 +32,16 @@
 
 ![後台](docs/images/05-admin.png)
 
+分類篩選、編輯視窗（前置視窗，商品可複選分類）、分類管理，以及忘記密碼流程：
+
+| 分類篩選 | 編輯商品（Modal） |
+|---|---|
+| ![分類篩選](docs/images/10-category-filter.png) | ![編輯視窗](docs/images/06-admin-edit-modal.png) |
+| **分類管理** | **忘記密碼** |
+| ![分類管理](docs/images/07-admin-categories.png) | ![忘記密碼](docs/images/08-forgot-password.png) |
+| **重設密碼（用連結）** | |
+| ![重設密碼](docs/images/09-reset-password.png) | |
+
 ## 主畫面說明（商品列表 `/`）
 
 下圖是登入前的首頁，紅色編號對應下表。表中的「程式位置」可以直接打開對照。
@@ -39,14 +51,14 @@
 | 編號 | 區塊 | 做什麼 | 程式位置 |
 |---|---|---|---|
 | 1 | 商標 | 點擊回首頁 | `components/Navbar.jsx` |
-| 2 | 導覽連結 | 「商品」；登入後多出「我的訂單」，管理員再多出「後台」；目前頁面有黃色底線 | `Navbar.jsx`（`NavLink`） |
+| 2 | 導覽連結 | 「商品」；登入後多出「我的訂單」，管理員再多出「後台」「分類」「全部訂單」；目前頁面有黃色底線 | `Navbar.jsx`（`NavLink`） |
 | 3 | 購物車 | 右上角黃色徽章顯示總件數，點擊進入 `/cart` | `Navbar.jsx`、`context/CartContext.jsx` |
 | 4 | 登入按鈕 | 未登入顯示「登入」；登入後換成姓名、角色標籤（會員／管理員）與「登出」 | `Navbar.jsx`、`context/AuthContext.jsx` |
 | 5 | 首頁橫幅 | 標語與吊牌風格的商品圖 | `pages/ProductListPage.jsx` |
 | 6 | 搜尋列 | 輸入關鍵字按「搜尋」，呼叫 `GET /api/products?keyword=` 並回到第 1 頁 | `ProductListPage.jsx` |
 | 7 | 購物保障 | 免運、鑑賞期、即時庫存（靜態說明） | `ProductListPage.jsx` |
-| 8 | 分類快選 | 一鍵帶入關鍵字（咖啡、濾杯、杯瓶、袋包）；目前選中的是深綠色 | `ProductListPage.jsx` |
-| 9 | 商品卡 | 示意圖＋名稱＋價格＋按鈕，點圖或名稱進 `/products/:id`；庫存 ≤ 5 顯示紅字「僅剩 N 件」，為 0 蓋上「已售完」印章 | `components/ProductCard.jsx`、`utils/productVisual.js` |
+| 8 | 分類快選 | 分類來自後端 `GET /api/categories`，點選後以 `?category=` 篩選（再點一次取消）；目前選中的是深綠色 | `ProductListPage.jsx` |
+| 9 | 商品卡 | 示意圖＋名稱＋分類標籤＋價格＋按鈕，點圖或名稱進 `/products/:id`；庫存 ≤ 5 顯示紅字「僅剩 N 件」，為 0 蓋上「已售完」印章 | `components/ProductCard.jsx`、`utils/productVisual.js` |
 | 10 | 價格 | 以 `NT$ 1,234` 格式顯示 | `utils/jwt.js`（`formatPrice`） |
 | 11 | 加入購物車 | 加入後徽章 +1；庫存為 0 時變灰「缺貨」且不可按 | `ProductCard.jsx` |
 | 12 | 分頁 | 上一頁／下一頁，到頭或到尾時按鈕停用 | `ProductListPage.jsx` |
@@ -95,7 +107,7 @@ cd ../frontend && npm run dev:api
 ```mermaid
 flowchart LR
     subgraph Browser["瀏覽器（React）"]
-        P["pages/*<br/>8 個頁面"] --> C["Auth / Cart Context"]
+        P["pages/*<br/>11 個頁面"] --> C["Auth / Cart Context"]
         P --> A["api/shopApi.js<br/>10 支 API"]
         A --> H["api/http.js<br/>axios + 攔截器"]
     end
@@ -115,7 +127,7 @@ src/
 ├── context/AuthContext.jsx     登入狀態、token 存取、過期處理
 ├── context/CartContext.jsx     購物車 reducer
 ├── components/                 Navbar、RequireAuth、ProductCard、ErrorBoundary、VersionInfo、useAsync
-├── pages/                      八個頁面（規格七頁＋後台全部訂單）
+├── pages/                      十一個頁面（規格七頁＋後台全部訂單、後台分類、忘記密碼、重設密碼）
 └── utils/jwt.js                JWT 解碼（僅供 UI）與金額格式化
 ```
 
@@ -135,7 +147,7 @@ npm run dev:api      # 連真後端（需先啟動 backend，步驟見上方「�
 | 一般會員 | `user@demo.com` | `user1234` |
 | 管理員 | `admin@demo.com` | `admin1234` |
 
-> ⚠️ 規格外的兩支 API：後台列表要看到「已下架」商品，所以前端呼叫 `GET /api/admin/products`；後台要看到所有會員的訂單，所以呼叫 `GET /api/admin/orders`（backend 都已實作）。自己做期末專題後端時請一併補上。
+> ⚠️ 規格外的 API：`GET /api/admin/products`（後台看「已下架」商品）、`GET /api/admin/orders`（所有會員訂單）、`/api/categories` 與 `/api/admin/categories`（分類）、`POST /api/auth/forgot-password`、`/reset-password`（忘記密碼，教學版連結印在後端 log）（backend 都已實作）。自己做期末專題後端時請一併補上。
 
 ## 登入與權限：三種身分看到什麼
 
@@ -146,7 +158,7 @@ npm run dev:api      # 連真後端（需先啟動 backend，步驟見上方「�
 | 結帳 | 按下去導向登入，登入後回購物車 | ✔ | 無 |
 | 導覽列 | 商品、登入 | 加「我的訂單」，顯示姓名與「會員」標籤 | 沒有「我的訂單」（管理員不購物），改為「後台」「全部訂單」，標籤變深綠色「管理員」 |
 | 我的訂單 `/orders` | 導向登入 | ✔（只看得到自己的） | 導覽列不顯示入口 |
-| 後台 `/admin/products` | 導向登入 | 顯示「403：你沒有管理員權限」 | ✔ 新增商品、編輯名稱/價格/庫存/說明、上下架 |
+| 後台 `/admin/products` | 導向登入 | 顯示「403：你沒有管理員權限」 | ✔ 新增商品、編輯名稱/價格/庫存/說明（前置視窗 Modal）、上下架 |
 | 對應的後端回應 | 受保護 API 回 401 | 打後台 API 回 403 | 全部允許 |
 
 ```mermaid
@@ -245,7 +257,7 @@ sequenceDiagram
 1. 商品詳情頁加上數量選擇器，再加入購物車。
 2. 購物車存到 `localStorage`，重新整理不消失。
 3. 訂單頁加上「訂單明細」頁 `/orders/:id`（用 `shopApi.getOrder`），並處理 403/404。
-4. 後台商品編輯表單目前沒有欄位驗證提示（例如價格為負數時只靠後端 400）；請補上前端驗證，並處理商品名稱重複的情況。
+4. 後台商品編輯視窗目前沒有欄位驗證提示（例如價格為負數時只靠後端 400）；請補上前端驗證，並處理商品名稱重複的情況。
 
 ## 對應講義
 

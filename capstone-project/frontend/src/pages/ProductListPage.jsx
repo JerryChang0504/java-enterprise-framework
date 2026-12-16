@@ -11,9 +11,16 @@ export default function ProductListPage() {
   const [keyword, setKeyword] = useState('');
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(0);
-  /** 分類快選：沒有分類欄位，所以用「名稱關鍵字」模擬。 */
-  const load = useCallback(() => shopApi.listProducts({ keyword: query, page, size: 6 }), [query, page]);
+  /** 目前選的分類 id；null 代表全部。 */
+  const [categoryId, setCategoryId] = useState(null);
+  const load = useCallback(
+    () => shopApi.listProducts({ keyword: query, category: categoryId ?? undefined, page, size: 6 }),
+    [query, categoryId, page],
+  );
   const { data, loading, error } = useAsync(load);
+  /** 分類快選的選項來自後端的分類清單。 */
+  const loadCategories = useCallback(() => shopApi.listCategories(), []);
+  const { data: categories } = useAsync(loadCategories);
 
   /**
    * 送出搜尋：套用關鍵字並回到第一頁。
@@ -22,10 +29,10 @@ export default function ProductListPage() {
   const search = (e) => { e.preventDefault(); setPage(0); setQuery(keyword.trim()); };
 
   /**
-   * 點選分類快選：把關鍵字填入並立即搜尋（空字串代表全部）。
-   * @param {string} word 關鍵字
+   * 點選分類快選：切換分類並回到第一頁（null 代表全部）；可與關鍵字搜尋一起使用。
+   * @param {number|null} id 分類 id
    */
-  const pick = (word) => { setKeyword(word); setPage(0); setQuery(word); };
+  const pick = (id) => { setCategoryId(id); setPage(0); };
 
   return (
     <section>
@@ -53,9 +60,9 @@ export default function ProductListPage() {
 
       <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-5 mb-3">
         <h2 className="h4 mb-0">所有商品</h2>
-        <div className="chips d-flex flex-wrap gap-2" role="group" aria-label="快速分類">
-          {[['全部', ''], ['咖啡', '咖啡'], ['濾杯', '濾'], ['杯瓶', '杯'], ['袋包', '包']].map(([label, word]) => (
-            <button key={label} type="button" className={query === word ? 'btn btn-sm rounded-pill btn-primary' : 'btn btn-sm rounded-pill btn-outline-secondary'} onClick={() => pick(word)}>{label}</button>
+        <div className="chips d-flex flex-wrap gap-2" role="group" aria-label="商品分類">
+          {[{ id: null, name: '全部' }, ...(categories || [])].map((c) => (
+            <button key={c.id ?? 'all'} type="button" aria-pressed={categoryId === c.id} className={categoryId === c.id ? 'btn btn-sm rounded-pill btn-primary' : 'btn btn-sm rounded-pill btn-outline-secondary'} onClick={() => pick(c.id)}>{c.name}</button>
           ))}
         </div>
       </div>

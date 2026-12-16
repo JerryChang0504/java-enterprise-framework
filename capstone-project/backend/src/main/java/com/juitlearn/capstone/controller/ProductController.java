@@ -35,6 +35,7 @@ public class ProductController {
      * 上架商品分頁搜尋。
      *
      * @param keyword 關鍵字
+     * @param category 只看這個分類 id；不帶為不限
      * @param page 頁碼（從 0 開始）
      * @param size 每頁筆數
      * @return 分頁結果
@@ -42,9 +43,10 @@ public class ProductController {
     @GetMapping
     @Operation(summary = "上架商品分頁搜尋")
     public PageResponse<ProductResponse> list(@RequestParam(defaultValue = "") String keyword,
+                                              @RequestParam(required = false) Long category,
                                               @RequestParam(defaultValue = "0") int page,
                                               @RequestParam(defaultValue = "6") int size) {
-        return productService.search(keyword, page, size);
+        return productService.search(keyword, category, page, size);
     }
 
     /**

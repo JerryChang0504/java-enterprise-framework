@@ -61,6 +61,7 @@ export default function LoginPage() {
         </div>
         <div className="col-md-7 p-4 p-md-5">
           <h1 className="h3 fw-bold mb-3">登入</h1>
+          {location.state?.notice && !error && <div className="alert alert-success" role="status">{location.state.notice}</div>}
           {error && <div className="alert alert-danger" role="alert">{error}</div>}
           <form onSubmit={submit} noValidate>
             <div className="mb-3">
@@ -71,6 +72,7 @@ export default function LoginPage() {
             </div>
             <button className="btn btn-accent w-100 py-2" type="submit" disabled={busy}>登入</button>
           </form>
+          <p className="mt-3 mb-0 small"><Link to="/forgot-password">忘記密碼？</Link></p>
           <p className="text-secondary mt-3">還沒有帳號？<Link to="/register">註冊</Link></p>
           <div className="demo border-top pt-3 d-flex flex-wrap align-items-center gap-2">
             <span className="small text-secondary me-1">教學用示範帳號</span>

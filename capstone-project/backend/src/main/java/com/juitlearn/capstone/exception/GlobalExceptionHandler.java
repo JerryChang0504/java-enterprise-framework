@@ -37,6 +37,19 @@ public class GlobalExceptionHandler {
     }
 
     /**
+     * 重設密碼的 token 無效或過期。
+     *
+     * @param ex 無效 token 例外
+     * @return 400 與錯誤內容
+     */
+    @ExceptionHandler(InvalidResetTokenException.class)
+    public ResponseEntity<Map<String, String>> handleInvalidResetToken(InvalidResetTokenException ex) {
+        log.warn("重設密碼失敗：{}", ex.getMessage());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(Map.of("code", "INVALID_RESET_TOKEN", "message", ex.getMessage()));
+    }
+
+    /**
      * 查無資料。
      *
      * @param ex 查無資料例外

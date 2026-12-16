@@ -11,6 +11,9 @@ import RegisterPage from './pages/RegisterPage.jsx';
 import OrdersPage from './pages/OrdersPage.jsx';
 import AdminProductsPage from './pages/AdminProductsPage.jsx';
 import AdminOrdersPage from './pages/AdminOrdersPage.jsx';
+import AdminCategoriesPage from './pages/AdminCategoriesPage.jsx';
+import ForgotPasswordPage from './pages/ForgotPasswordPage.jsx';
+import ResetPasswordPage from './pages/ResetPasswordPage.jsx';
 
 /**
  * 根元件：導覽列 + 路由表（規格 §5 的 7 個頁面，另加後台全部訂單 /admin/orders）。
@@ -29,9 +32,12 @@ export default function App() {
           <Route path="/cart" element={<CartPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="/orders" element={<RequireAuth><OrdersPage /></RequireAuth>} />
           <Route path="/admin/products" element={<RequireAuth admin><AdminProductsPage /></RequireAuth>} />
           <Route path="/admin/orders" element={<RequireAuth admin><AdminOrdersPage /></RequireAuth>} />
+          <Route path="/admin/categories" element={<RequireAuth admin><AdminCategoriesPage /></RequireAuth>} />
           <Route path="*" element={<p className="text-secondary">404：找不到頁面</p>} />
         </Routes>
         </ErrorBoundary>

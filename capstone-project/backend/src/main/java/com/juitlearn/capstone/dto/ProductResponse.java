@@ -1,7 +1,10 @@
 package com.juitlearn.capstone.dto;
 
+import com.juitlearn.capstone.entity.Category;
 import com.juitlearn.capstone.entity.Product;
 import java.math.BigDecimal;
+import java.util.Comparator;
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -28,6 +31,9 @@ public class ProductResponse {
     /** 商品說明。 */
     private String description;
 
+    /** 分類標籤（依 id 排序）。 */
+    private List<CategoryResponse> categories;
+
     /**
      * 由 Entity 轉成回應。
      *
@@ -36,6 +42,8 @@ public class ProductResponse {
      */
     public static ProductResponse from(Product p) {
         return new ProductResponse(p.getId(), p.getName(), p.getPrice(), p.getQuantity(), p.isOnline(),
-                p.getDescription());
+                p.getDescription(),
+                p.getCategories().stream().sorted(Comparator.comparing(Category::getId))
+                        .map(CategoryResponse::from).toList());
     }
 }

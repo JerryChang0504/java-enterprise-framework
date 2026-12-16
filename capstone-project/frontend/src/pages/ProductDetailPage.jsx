@@ -29,6 +29,11 @@ export default function ProductDetailPage() {
       <div className="col-md-7">
         <h1 className="h2 fw-bold">{p.name}</h1>
         <p className="price big mb-3">{formatPrice(p.price)}</p>
+        {p.categories?.length > 0 && (
+          <div className="d-flex flex-wrap gap-2 mb-3" aria-label="商品分類">
+            {p.categories.map((c) => <span key={c.id} className="badge rounded-pill text-bg-light border">{c.name}</span>)}
+          </div>
+        )}
         <p>{p.description}</p>
         <p className={soldOut ? 'text-danger fw-bold' : 'text-success'}>{soldOut ? '已售完' : `庫存 ${p.quantity}`}</p>
         {!isAdmin && <button className="btn btn-primary" disabled={soldOut} onClick={() => dispatch({ type: 'add', product: p })}>加入購物車</button>}

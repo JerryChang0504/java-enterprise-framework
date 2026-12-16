@@ -1,9 +1,12 @@
 package com.juitlearn.capstone.controller;
 
+import com.juitlearn.capstone.dto.ForgotPasswordRequest;
 import com.juitlearn.capstone.dto.LoginRequest;
 import com.juitlearn.capstone.dto.LoginResponse;
 import com.juitlearn.capstone.dto.RegisterRequest;
+import com.juitlearn.capstone.dto.ResetPasswordRequest;
 import com.juitlearn.capstone.service.AuthService;
+import com.juitlearn.capstone.service.PasswordResetService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
@@ -27,13 +30,18 @@ public class AuthController {
     /** 註冊登入業務邏輯。 */
     private final AuthService authService;
 
+    /** 忘記密碼業務邏輯。 */
+    private final PasswordResetService passwordResetService;
+
     /**
      * 建立 Controller。
      *
      * @param authService 註冊登入服務
+     * @param passwordResetService 忘記密碼服務
      */
-    public AuthController(AuthService authService) {
+    public AuthController(AuthService authService, PasswordResetService passwordResetService) {
         this.authService = authService;
+        this.passwordResetService = passwordResetService;
     }
 
     /**
@@ -60,6 +68,32 @@ public class AuthController {
     @Operation(summary = "登入並取得 JWT")
     public LoginResponse login(@Valid @RequestBody LoginRequest request, HttpServletRequest http) {
         return authService.login(request, http.getRemoteAddr());
+    }
+
+    /**
+     * 申請重設密碼。不論 Email 有沒有註冊都回同一句話，避免被拿來試探帳號；教學版的重設連結只印在後端 log。
+     *
+     * @param request Email
+     * @return 固定的提示訊息
+     */
+    @PostMapping("/forgot-password")
+    @Operation(summary = "申請重設密碼（教學版：重設連結印在後端 log，不寄信）")
+    public Map<String, String> forgotPassword(@Valid @RequestBody ForgotPasswordRequest request) {
+        passwordResetService.requestReset(request.getEmail());
+        return Map.of("message", "若此 Email 已註冊，重設連結已產生（教學版請看後端 log）");
+    }
+
+    /**
+     * 用重設連結裡的 token 設定新密碼。
+     *
+     * @param request token 與新密碼
+     * @return 成功訊息
+     */
+    @PostMapping("/reset-password")
+    @Operation(summary = "用 token 設定新密碼（token 一次性、15 分鐘內有效）")
+    public Map<String, String> resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
+        passwordResetService.resetPassword(request.getToken(), request.getPassword());
+        return Map.of("message", "密碼已更新，請用新密碼登入");
     }
 
     /**

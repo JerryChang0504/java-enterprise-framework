@@ -4,15 +4,17 @@
 
 ## 這個範例示範什麼
 
-實作期末專題規格 §4 的 10 支 API（加上後台列表 `GET /api/admin/products`、後台全部訂單 `GET /api/admin/orders`、後台登入紀錄 `GET /api/admin/login-logs`），讓 前端可以切到真後端：
+實作期末專題規格 §4 的 10 支 API（加上後台列表 `GET /api/admin/products`、後台全部訂單 `GET /api/admin/orders`、後台登入紀錄 `GET /api/admin/login-logs`、後台分類管理 `/api/admin/categories`），讓 前端可以切到真後端：
 
 | Method | Path | 權限 |
 |---|---|---|
 | POST | `/api/auth/register`、`/api/auth/login` | 公開 |
-| GET | `/api/products`、`/api/products/{id}`、`/api/version` | 公開 |
+| POST | `/api/auth/forgot-password`、`/api/auth/reset-password`（忘記密碼；教學版重設連結印在後端 log，不寄信） | 公開 |
+| GET | `/api/products`（可加 `category=分類id` 篩選）、`/api/products/{id}`、`/api/categories`、`/api/version` | 公開 |
 | POST/GET | `/api/orders`、`/api/orders/{id}` | 需登入（只能看自己的） |
 | GET/POST/PUT/PATCH | `/api/admin/products…` | ADMIN |
 | GET | `/api/admin/orders`（全部會員的訂單，含下單會員） | ADMIN |
+| POST/PUT/DELETE | `/api/admin/categories…`（新增、改名、刪除分類；名稱重複回 409；刪除只是從商品上拿掉標籤，商品不受影響） | ADMIN |
 | GET | `/api/admin/login-logs`（登入紀錄，成功與失敗都記；可用 `success`、`email`、`page`、`size` 篩選，新的在前） | ADMIN |
 
 重點：統一錯誤處理（500 兜底＋追蹤碼）與 log 檔、BCrypt、JWT 無狀態驗證、401／403 區分、結帳單一 Transaction（庫存不足 409 並整筆回滾）、統一錯誤格式 `{code, message}`、Swagger。
@@ -47,7 +49,9 @@ mvn spring-boot:run           # http://localhost:8080/swagger-ui.html
 | `DB_USERNAME` / `DB_PASSWORD` | root / root | MySQL 帳密 |
 | `JWT_SECRET` | 開發用字串 | 至少 32 字元；正式環境務必覆蓋 |
 | `JWT_EXPIRATION_MINUTES` | 60 | token 有效分鐘 |
-| `CORS_ALLOWED_ORIGINS` | http://localhost:5173 | 允許的前端網址 |
+| `CORS_ALLOWED_ORIGINS` | http://localhost:*（任何 localhost 埠） | 允許的前端網址，可用 `*` 當埠的萬用字元；正式環境請改成實際網域 |
+| `FRONTEND_URL` | http://localhost:5173 | 忘記密碼的重設連結裡的前端網址（Vite 換埠時改這裡，連結才會對） |
+| `PASSWORD_RESET_EXPIRATION_MINUTES` | 15 | 重設連結有效分鐘數 |
 
 ## 版本資訊
 

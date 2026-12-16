@@ -19,8 +19,24 @@
 
 | 資料夾 | 內容 | 執行與測試 | 說明文件 |
 |---|---|---|---|
-| [`frontend/`](frontend/README.md) | React 18 + Vite + Bootstrap 5，8 個頁面（規格 7 頁＋後台訂單）、JWT、假後端／真後端切換 | `npm install && npm run dev`（假後端）；連真後端用 `npm run dev:api`（需先啟動 backend）；`npm test`（39 個） | [`docs/frontend.md`](docs/frontend.md)、[TESTING.md](frontend/TESTING.md) |
-| [`backend/`](backend/README.md) | Spring Boot + JWT + JPA，預設 MySQL（`h2` profile 免資料庫） | `docker compose up -d` 後 `mvn spring-boot:run`；`mvn test`（30 個） | [`docs/backend.md`](docs/backend.md)、[TESTING.md](backend/TESTING.md) |
+| [`frontend/`](frontend/README.md) | React 18 + Vite + Bootstrap 5，11 個頁面（規格 7 頁＋後台訂單、後台分類、忘記密碼、重設密碼）、JWT、假後端／真後端切換 | `npm install && npm run dev`（假後端）；連真後端用 `npm run dev:api`（需先啟動 backend）；`npm test`（54 個） | [`docs/frontend.md`](docs/frontend.md)、[TESTING.md](frontend/TESTING.md) |
+| [`backend/`](backend/README.md) | Spring Boot + JWT + JPA，預設 MySQL（`h2` profile 免資料庫） | `docker compose up -d` 後 `mvn spring-boot:run`；`mvn test`（40 個） | [`docs/backend.md`](docs/backend.md)、[TESTING.md](backend/TESTING.md) |
+
+### 一個指令同時啟動前後端（Windows）
+
+在 `capstone-project/` 執行 [`start-dev.ps1`](start-dev.ps1)，它會各開一個 PowerShell 視窗，分別啟動後端（`mvn spring-boot:run`）與前端（`npm run dev:api`，連真後端）：
+
+```powershell
+.\start-dev.ps1          # 後端連本機 MySQL（資料庫 shop_demo 會自動建立）
+.\start-dev.ps1 -H2      # 後端改用記憶體資料庫，不需要安裝 MySQL
+```
+
+- 自動尋找 JDK 17（`JAVA_HOME` 或 `C:\Program Files` 下的 `jdk-17*`）與 Maven（`PATH` 或 `~/.m2/wrapper/dists`）；前端第一次會先 `npm install`。
+- 後端 Swagger：http://localhost:8080/swagger-ui.html；前端網址以前端視窗顯示為準（預設 http://localhost:5173）。示範帳號 `admin@demo.com / admin1234`、`user@demo.com / user1234`。
+- 停止：關閉那兩個視窗（或在視窗內按 Ctrl+C）。
+- 若 8080 已被佔用（例如上次的後端還在跑），腳本會先中止並提示，避免後端起不來。
+- 若 5173 被佔用，Vite 會自動換埠；後端預設允許任何 `localhost` 埠跨來源（`CORS_ALLOWED_ORIGINS`），不用額外設定。
+- 第一次執行若被 PowerShell 的執行原則擋下，改用 `powershell -ExecutionPolicy Bypass -File .\start-dev.ps1`。
 
 專題用到的技巧在哪一章學，見 [`docs/techniques.md`](docs/techniques.md)。
 

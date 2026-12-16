@@ -10,7 +10,13 @@ export const shopApi = {
   register: (body) => http.post('/auth/register', body).then((r) => r.data),
   /** 登入，回傳 {token, expiresIn, user}。@param {{email:string,password:string}} body */
   login: (body) => http.post('/auth/login', body).then((r) => r.data),
-  /** 上架商品分頁搜尋。@param {{keyword?:string,page?:number,size?:number}} params */
+  /** 全部分類（公開）。 */
+  listCategories: () => http.get('/categories').then((r) => r.data),
+  /** 申請重設密碼（教學版：後端把重設連結印在 log）。@param {string} email */
+  forgotPassword: (email) => http.post('/auth/forgot-password', { email }).then((r) => r.data),
+  /** 用重設連結裡的 token 設定新密碼。@param {string} token @param {string} password */
+  resetPassword: (token, password) => http.post('/auth/reset-password', { token, password }).then((r) => r.data),
+  /** 上架商品分頁搜尋。@param {{keyword?:string,category?:number,page?:number,size?:number}} params */
   listProducts: (params) => http.get('/products', { params }).then((r) => r.data),
   /** 商品詳情。@param {number|string} id */
   getProduct: (id) => http.get(`/products/${id}`).then((r) => r.data),
@@ -29,6 +35,12 @@ export const shopApi = {
     http.patch(`/admin/products/${id}/online`, { online }).then((r) => r.data),
   /** 後台：列出全部商品（含下架）。規格未列此支，真後端需另提供，見 README。 */
   adminListProducts: () => http.get('/admin/products').then((r) => r.data),
+  /** 後台：新增分類。@param {{name:string}} body */
+  adminCreateCategory: (body) => http.post('/admin/categories', body).then((r) => r.data),
+  /** 後台：修改分類名稱。@param {number} id @param {{name:string}} body */
+  adminUpdateCategory: (id, body) => http.put(`/admin/categories/${id}`, body).then((r) => r.data),
+  /** 後台：刪除分類（商品不受影響，只是少了這個標籤）。@param {number} id */
+  adminDeleteCategory: (id) => http.delete(`/admin/categories/${id}`).then((r) => r.data),
   /** 後台：全部會員的訂單（含下單會員）。規格未列此支，真後端需另提供，見 README。 */
   adminListOrders: () => http.get('/admin/orders').then((r) => r.data),
 };

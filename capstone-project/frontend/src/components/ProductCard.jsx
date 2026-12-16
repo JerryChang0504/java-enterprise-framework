@@ -26,6 +26,11 @@ export default function ProductCard({ product }) {
       <Card.Body className="d-flex flex-column">
         <Card.Title as="h3" className="h6 mb-1"><Link to={`/products/${product.id}`} className="text-reset text-decoration-none">{product.name}</Link></Card.Title>
         {low && <p className="text-danger fw-bold small mb-0">僅剩 {product.quantity} 件</p>}
+        {product.categories?.length > 0 && (
+          <div className="d-flex flex-wrap gap-1 mt-1" aria-label="商品分類">
+            {product.categories.map((c) => <span key={c.id} className="badge rounded-pill text-bg-light border">{c.name}</span>)}
+          </div>
+        )}
         <div className="d-flex justify-content-between align-items-center mt-auto pt-3">
           <p className="price mb-0">{formatPrice(product.price)}</p>
           {!isAdmin && (

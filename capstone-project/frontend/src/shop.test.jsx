@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderApp } from './testUtils.jsx';
-import { resetMockDb } from './api/mockAdapter.js';
+import { peekResetToken, resetMockDb } from './api/mockAdapter.js';
 import { shopApi } from './api/shopApi.js';
 import { TOKEN_KEY } from './api/http.js';
 
@@ -229,5 +229,176 @@ describe('管理員沒有購物車功能', () => {
     renderApp('/cart');
     expect(await screen.findByText('帆布托特包')).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: /購物車/ })).not.toBeInTheDocument();
+  });
+});
+
+describe('商品分類（多重標籤）', () => {
+  it('首頁的分類快選會依分類篩選商品，「全部」可以還原', async () => {
+    renderApp('/');
+    const user = userEvent.setup();
+    await screen.findByText('帆布托特包');
+    await user.click(await screen.findByRole('button', { name: '咖啡' }));
+    expect(await screen.findByText('陶瓷濾杯組')).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByText('帆布托特包')).not.toBeInTheDocument());
+    expect(screen.getByText('手沖咖啡豆 200g')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '全部' }));
+    expect(await screen.findByText('帆布托特包')).toBeInTheDocument();
+  });
+  it('商品可以同時屬於多個分類：濾杯組同時出現在「咖啡」與「器具」', async () => {
+    renderApp('/');
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole('button', { name: '器具' }));
+    await waitFor(() => expect(screen.queryByText('手沖咖啡豆 200g')).not.toBeInTheDocument());
+    expect(screen.getByText('陶瓷濾杯組')).toBeInTheDocument();
+    expect(screen.getByText('不鏽鋼保溫杯')).toBeInTheDocument();
+  });
+  it('ADMIN 新增商品時可複選分類，列表顯示所有標籤', async () => {
+    renderApp('/login');
+    const user = await loginViaUi('admin@demo.com', 'admin1234');
+    await user.click(await screen.findByRole('link', { name: '後台' }));
+    await user.type(await screen.findByLabelText('商品名稱'), '測試濾紙');
+    await user.type(screen.getByLabelText('價格'), '99');
+    const group = await screen.findByRole('group', { name: '新增分類' });
+    await user.click(within(group).getByRole('checkbox', { name: '咖啡' }));
+    await user.click(within(group).getByRole('checkbox', { name: '器具' }));
+    await user.click(screen.getByRole('button', { name: '新增商品' }));
+    const row = (await screen.findByText('測試濾紙')).closest('tr');
+    expect(row).toHaveTextContent('咖啡');
+    expect(row).toHaveTextContent('器具');
+  });
+  it('編輯視窗可以改標籤：把「帆布托特包」的「配件」拿掉', async () => {
+    renderApp('/login');
+    const user = await loginViaUi('admin@demo.com', 'admin1234');
+    await user.click(await screen.findByRole('link', { name: '後台' }));
+    const row = (await screen.findByText('帆布托特包')).closest('tr');
+    expect(row).toHaveTextContent('配件');
+    await user.click(within(row).getByRole('button', { name: '編輯' }));
+    const form = screen.getByRole('form', { name: '編輯商品' });
+    await user.click(within(within(form).getByRole('group', { name: '編輯分類' })).getByRole('checkbox', { name: '配件' }));
+    await user.click(within(form).getByRole('button', { name: '儲存' }));
+    await waitFor(() => expect(screen.getByText('帆布托特包').closest('tr')).not.toHaveTextContent('配件'));
+    expect(screen.getByText('帆布托特包').closest('tr')).toHaveTextContent('生活');
+  });
+});
+
+describe('後台分類管理', () => {
+  /** 以管理員身分登入並進入分類管理頁。 */
+  async function openCategoryAdmin() {
+    renderApp('/login');
+    const user = await loginViaUi('admin@demo.com', 'admin1234');
+    await user.click(await screen.findByRole('link', { name: '分類' }));
+    await screen.findByRole('heading', { name: '後台：分類管理' });
+    return user;
+  }
+  it('可以新增分類；名稱重複會顯示錯誤', async () => {
+    const user = await openCategoryAdmin();
+    await user.type(screen.getByLabelText('新分類名稱'), '節慶');
+    await user.click(screen.getByRole('button', { name: '新增分類' }));
+    expect(await screen.findByText('節慶')).toBeInTheDocument();
+    await user.type(screen.getByLabelText('新分類名稱'), '節慶');
+    await user.click(screen.getByRole('button', { name: '新增分類' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('已存在');
+  });
+  it('可以改名', async () => {
+    const user = await openCategoryAdmin();
+    const row = (await screen.findByText('配件')).closest('tr');
+    await user.click(within(row).getByRole('button', { name: '改名' }));
+    const form = screen.getByRole('form', { name: '修改分類' });
+    const input = within(form).getByLabelText('分類名稱');
+    await user.clear(input); await user.type(input, '包袋');
+    await user.click(within(form).getByRole('button', { name: '儲存' }));
+    expect(await screen.findByText('包袋')).toBeInTheDocument();
+    expect(screen.queryByText('配件')).not.toBeInTheDocument();
+    // 已掛這個標籤的商品，在後台列表也跟著顯示新名稱
+    await user.click(screen.getByRole('link', { name: '後台' }));
+    const product = (await screen.findByText('帆布托特包')).closest('tr');
+    expect(product).toHaveTextContent('包袋');
+    expect(product).not.toHaveTextContent('配件');
+  });
+  it('刪除要二次確認；刪除後商品還在，只是少了這個標籤', async () => {
+    const user = await openCategoryAdmin();
+    const row = (await screen.findByText('配件')).closest('tr');
+    await user.click(within(row).getByRole('button', { name: '刪除' }));
+    expect(screen.getByText('配件')).toBeInTheDocument();
+    await user.click(within(row).getByRole('button', { name: '確定刪除' }));
+    await waitFor(() => expect(screen.queryByText('配件')).not.toBeInTheDocument());
+    await user.click(screen.getByRole('link', { name: '後台' }));
+    const product = (await screen.findByText('帆布托特包')).closest('tr');
+    expect(product).not.toHaveTextContent('配件');
+  });
+  it('一般會員進不去分類管理頁', async () => {
+    renderApp('/login');
+    await loginViaUi('user@demo.com', 'user1234');
+    expect(screen.queryByRole('link', { name: '分類' })).not.toBeInTheDocument();
+  });
+});
+
+describe('忘記密碼', () => {
+  it('登入頁有「忘記密碼？」連結；送出 Email 後顯示統一的提示（教學版連結不寄信）', async () => {
+    renderApp('/login');
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('link', { name: '忘記密碼？' }));
+    await user.type(await screen.findByLabelText('Email'), 'user@demo.com');
+    await user.click(screen.getByRole('button', { name: '產生重設連結' }));
+    expect(await screen.findByRole('status')).toHaveTextContent('重設連結已產生');
+  });
+  it('Email 沒註冊時畫面提示完全一樣，不洩漏帳號是否存在', async () => {
+    renderApp('/forgot-password');
+    const user = userEvent.setup();
+    await user.type(await screen.findByLabelText('Email'), 'nobody@demo.com');
+    await user.click(screen.getByRole('button', { name: '產生重設連結' }));
+    expect(await screen.findByRole('status')).toHaveTextContent('若此 Email 已註冊，重設連結已產生');
+    expect(peekResetToken('nobody@demo.com')).toBeUndefined();
+  });
+  it('Email 格式不對時，前端先擋下並顯示錯誤', async () => {
+    renderApp('/forgot-password');
+    const user = userEvent.setup();
+    await user.type(await screen.findByLabelText('Email'), 'abc');
+    await user.click(screen.getByRole('button', { name: '產生重設連結' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('請輸入正確的 Email');
+  });
+  it('用連結裡的 token 設定新密碼後，可以用新密碼登入，舊密碼不能', async () => {
+    await shopApi.forgotPassword('user@demo.com');
+    const token = peekResetToken('user@demo.com');
+    renderApp(`/reset-password?token=${token}`);
+    const user = userEvent.setup();
+    await user.type(await screen.findByLabelText('新密碼'), 'brandnew1');
+    await user.type(screen.getByLabelText('再輸入一次'), 'brandnew1');
+    await user.click(screen.getByRole('button', { name: '更新密碼' }));
+    expect(await screen.findByRole('status')).toHaveTextContent('密碼已更新');
+    await user.type(screen.getByLabelText('Email'), 'user@demo.com');
+    await user.type(screen.getByLabelText('密碼'), 'user1234');
+    await user.click(screen.getByRole('button', { name: '登入' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Email 或密碼錯誤');
+    await user.clear(screen.getByLabelText('密碼'));
+    await user.type(screen.getByLabelText('密碼'), 'brandnew1');
+    await user.click(screen.getByRole('button', { name: '登入' }));
+    expect(await screen.findByRole('link', { name: '我的訂單' })).toBeInTheDocument();
+  });
+  it('兩次輸入的密碼不一致、或密碼太短，前端先擋下', async () => {
+    renderApp('/reset-password?token=whatever');
+    const user = userEvent.setup();
+    await user.type(await screen.findByLabelText('新密碼'), 'abc');
+    await user.type(screen.getByLabelText('再輸入一次'), 'abc');
+    await user.click(screen.getByRole('button', { name: '更新密碼' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('密碼至少 6 碼');
+    await user.clear(screen.getByLabelText('新密碼')); await user.type(screen.getByLabelText('新密碼'), 'abcdef');
+    await user.clear(screen.getByLabelText('再輸入一次')); await user.type(screen.getByLabelText('再輸入一次'), 'abcdeX');
+    await user.click(screen.getByRole('button', { name: '更新密碼' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('兩次輸入的密碼不一致');
+  });
+  it('token 無效（或已用過）會顯示後端訊息並提供重新申請；沒有 token 時提示缺少', async () => {
+    renderApp('/reset-password?token=bad-token');
+    const user = userEvent.setup();
+    await user.type(await screen.findByLabelText('新密碼'), 'abcdef');
+    await user.type(screen.getByLabelText('再輸入一次'), 'abcdef');
+    await user.click(screen.getByRole('button', { name: '更新密碼' }));
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('重設連結無效或已過期');
+    expect(within(alert).getByRole('link', { name: '重新申請' })).toBeInTheDocument();
+  });
+  it('網址沒有 token 時提示缺少', async () => {
+    renderApp('/reset-password');
+    expect(await screen.findByRole('alert')).toHaveTextContent('缺少重設連結的 token');
   });
 });

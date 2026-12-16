@@ -27,6 +27,7 @@ export default function Navbar() {
               <Nav.Link as={NavLink} to="/" end eventKey="home">商品</Nav.Link>
               {user && !isAdmin && <Nav.Link as={NavLink} to="/orders" eventKey="orders">我的訂單</Nav.Link>}
               {isAdmin && <Nav.Link as={NavLink} to="/admin/products" eventKey="admin">後台</Nav.Link>}
+              {isAdmin && <Nav.Link as={NavLink} to="/admin/categories" eventKey="admin-categories">分類</Nav.Link>}
               {isAdmin && <Nav.Link as={NavLink} to="/admin/orders" eventKey="admin-orders">全部訂單</Nav.Link>}
             </Nav>
             <div className="d-flex align-items-center gap-3">

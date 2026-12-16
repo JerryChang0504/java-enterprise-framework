@@ -4,7 +4,7 @@
 
 ## 1. 這份測試在驗證什麼
 
-共 **32 個測試**：`JwtServiceTest`（4，token 簽發/過期）、`ErrorHandlingTest`（4，500 兜底、追蹤碼、log、400/404）、`OrderServiceTest`（4，Mockito，結帳規則）、`AuthServiceTest`（1，Mockito，帳號不存在也做 BCrypt 比對）、`OrderConcurrencyTest`（1，8 人同時搶最後 1 件，驗證悲觀鎖不超賣；拿掉鎖會變紅）、`ShopApiTest`（18，MockMvc 整合：登入、401/403/409、結帳與回滾、他人訂單、後台全部訂單（ADMIN 才可看）、Email 不分大小寫、小寫 bearer、登入紀錄（成功/失敗都記，只有 ADMIN 能查））。
+共 **40 個測試**：`JwtServiceTest`（4，token 簽發/過期）、`ErrorHandlingTest`（4，500 兜底、追蹤碼、log、400/404）、`OrderServiceTest`（4，Mockito，結帳規則）、`AuthServiceTest`（1，Mockito，帳號不存在也做 BCrypt 比對）、`PasswordResetServiceTest`（1，Mockito，過期 token 被拒且不動密碼）、`OrderConcurrencyTest`（1，8 人同時搶最後 1 件，驗證悲觀鎖不超賣；拿掉鎖會變紅）、`ShopApiTest`（25，MockMvc 整合：登入、401/403/409、結帳與回滾、他人訂單、後台全部訂單（ADMIN 才可看）、Email 不分大小寫、小寫 bearer、登入紀錄（成功/失敗都記，只有 ADMIN 能查）、CORS 允許任何 localhost 埠、商品分類：多重標籤、依分類篩選、分類管理僅 ADMIN、名稱不可重複、改名同步反映到商品、刪除分類不刪商品、忘記密碼：Email 有無註冊回應一致、完整重設流程、token 只能用一次、重新申請後舊連結失效、無效 token 與太短密碼被拒）。
 
 ```mermaid
 flowchart LR
@@ -23,7 +23,7 @@ cd capstone-project/backend
 mvn test
 ```
 
-預期：`Tests run: 32, Failures: 0, Errors: 0` 與 `BUILD SUCCESS`。只跑一個：`mvn test -Dtest=ShopApiTest#insufficientStockReturns409AndRollsBackEverything`。
+預期：`Tests run: 40, Failures: 0, Errors: 0` 與 `BUILD SUCCESS`。只跑一個：`mvn test -Dtest=ShopApiTest#insufficientStockReturns409AndRollsBackEverything`。
 
 ## 3. 重點案例：庫存不足整筆回滾
 

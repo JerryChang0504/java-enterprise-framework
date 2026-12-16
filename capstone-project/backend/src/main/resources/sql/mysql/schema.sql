@@ -1,10 +1,13 @@
 -- 【參考用，啟動時不會執行】MySQL 預設改由 Hibernate（ddl-auto=update）建表，這份是對應的 DDL，
 -- 供閱讀、手動建表（例如自己用 MySQL 工具初始化）或正式環境改用 Flyway 時當基礎。
 -- 手動執行時：先刪表（有外鍵，先刪子表），再重建
+DROP TABLE IF EXISTS password_reset_token;
 DROP TABLE IF EXISTS login_log;
+DROP TABLE IF EXISTS product_category;
 DROP TABLE IF EXISTS order_item;
 DROP TABLE IF EXISTS orders;
 DROP TABLE IF EXISTS product;
+DROP TABLE IF EXISTS category;
 DROP TABLE IF EXISTS users;
 
 CREATE TABLE users (
@@ -58,4 +61,32 @@ CREATE TABLE login_log (
     created_at DATETIME     NOT NULL COMMENT '嘗試時間',
     PRIMARY KEY (id),
     KEY idx_login_log_created_at (created_at)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+
+CREATE TABLE category (
+    id   BIGINT      NOT NULL AUTO_INCREMENT COMMENT '主鍵',
+    name VARCHAR(30) NOT NULL COMMENT '分類名稱',
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_category_name (name)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+
+-- 商品與分類是多對多：一個商品可以有多個標籤，一個標籤可以掛在多個商品上
+CREATE TABLE product_category (
+    product_id  BIGINT NOT NULL COMMENT '商品',
+    category_id BIGINT NOT NULL COMMENT '分類',
+    PRIMARY KEY (product_id, category_id),
+    CONSTRAINT fk_pc_product FOREIGN KEY (product_id) REFERENCES product (id),
+    CONSTRAINT fk_pc_category FOREIGN KEY (category_id) REFERENCES category (id)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+
+-- 忘記密碼的一次性 token：只存 SHA-256 雜湊，原文只出現在重設連結裡
+CREATE TABLE password_reset_token (
+    id         BIGINT      NOT NULL AUTO_INCREMENT COMMENT '主鍵',
+    user_id    BIGINT      NOT NULL COMMENT '要重設密碼的會員',
+    token_hash VARCHAR(64) NOT NULL COMMENT 'token 的 SHA-256 雜湊（十六進位）',
+    expires_at DATETIME    NOT NULL COMMENT '到期時間',
+    created_at DATETIME    NOT NULL COMMENT '建立時間',
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_reset_token_hash (token_hash),
+    CONSTRAINT fk_reset_user FOREIGN KEY (user_id) REFERENCES users (id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;

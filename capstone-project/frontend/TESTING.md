@@ -4,7 +4,7 @@
 
 ## 1. 這份測試在驗證什麼
 
-驗證購物車邏輯、JWT 工具、登入與路由守衛、結帳流程（含庫存不足 409）、後台權限。共 **39 個測試**（4 個檔案）。
+驗證購物車邏輯、JWT 工具、登入與路由守衛、結帳流程（含庫存不足 409）、後台權限。共 **54 個測試**（4 個檔案）。
 
 ### 測試範圍圖
 
@@ -12,7 +12,7 @@
 flowchart LR
     A["Vitest"]:::tool
     B["React Testing Library + user-event"]:::tool
-    C["App / 8 個頁面 / Auth+Cart Context / axios 攔截器"]:::real
+    C["App / 11 個頁面 / Auth+Cart Context / axios 攔截器"]:::real
     D["mockAdapter（假後端，取代網路）"]:::fake
     A --> B --> C --> D
     classDef tool fill:#dbeafe,stroke:#2563eb,color:#111
@@ -29,7 +29,7 @@ flowchart LR
 | `src/cart.test.js` | 5 | 購物車 reducer：加入、重複加入不超庫存、數量邊界、移除/清空、總計 |
 | `src/jwt.test.js` | 3 | JWT 解碼、過期判斷、亂字串不丟例外 |
 | `src/errors.test.jsx` | 9 | 錯誤轉訊息（斷線/5xx 追蹤碼/4xx）、斷線與 500 的頁面提示、ErrorBoundary 備援畫面、頁尾版本資訊 |
-| `src/shop.test.jsx` | 16 | 列表/搜尋/售完/404、登入驗證與失敗、導向、USER 403、ADMIN、結帳完整流程、庫存不足、後台下架 |
+| `src/shop.test.jsx` | 31 | 列表/搜尋/售完/404、登入驗證與失敗、導向、USER 403、ADMIN、結帳完整流程、庫存不足、後台下架、商品分類（首頁依分類篩選、一商品多標籤、後台複選與編輯標籤）、後台分類管理（新增、重名錯誤、改名、二次確認刪除）、忘記密碼（統一提示、重設流程、舊密碼失效、前端驗證、無效 token）|
 
 ## 2. 測試流程
 
